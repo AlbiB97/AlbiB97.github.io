@@ -18,7 +18,7 @@
     $('meta[name=theme-color]').content = document.body.classList.contains('selva') ?
       (dark?'#06171e':'#f8f6ec') : (dark?'#0e211f':'#fcf8ee');
   }
-  setTheme(read('theme')!=='light');
+  setTheme(read('theme')==='dark');
   theme.onclick=()=>{setTheme(root.dataset.theme!=='dark');write('theme',root.dataset.theme);if(menu)queue()};
   const labels=all('[data-en]').map(el=>[el,el.textContent]);
   function translate(en) {
