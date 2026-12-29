@@ -756,7 +756,7 @@
         "type": "text",
         "title": "1. Introduzione & Formula dei 4 Mattoni",
         "badge": "Livello 1 · Le 4 regole d'oro",
-        "text": "<p>Tutti oggi usiamo l'<strong>Intelligenza Artificiale</strong> al lavoro per risparmiare tempo, ma spesso otteniamo risposte generiche o rischiamo di esporre dati aziendali riservati.</p><p>Un prompt efficace si fonda sulla <strong>Formula dei 4 Mattoni</strong>:</p><ul><li><strong>1. Contesto:</strong> l'insieme delle informazioni di sfondo che spiegano la situazione e l'obiettivo.</li><li><strong>2. Ruolo:</strong> il punto di vista o la figura professionale che chiediamo all'AI di assumere.</li><li><strong>3. Formato:</strong> la struttura visiva in cui vogliamo ricevere l'output (es. elenco puntato, tabella).</li><li><strong>4. Vincoli:</strong> i limiti precisi da rispettare (lunghezza massima, tono di voce, uso esclusivo dei dati forniti).</li></ul><div class='callout-quote'>🎮 <strong>Vuoi provare la versione completa del gioco?</strong> Puoi giocarla anche nel <a href='moduli-formativi/corso-ai-prompting/gioco-interattivo.html' target='_blank'>Simulatore Interattivo</a> o leggere lo <a href='moduli-formativi/corso-ai-prompting/storyboard-ai-prompting.html'>Storyboard integrale</a>.</div>"
+        "text": "<p>Devi preparare una presentazione per il tuo gruppo di lavoro. Come chiedi aiuto a un assistente IA senza condividere dati riservati?</p><p>Un prompt efficace si fonda sulla <strong>Formula dei 4 Mattoni</strong>:</p><ul><li><strong>1. Contesto:</strong> l'insieme delle informazioni di sfondo che spiegano la situazione e l'obiettivo.</li><li><strong>2. Ruolo:</strong> il punto di vista o la figura professionale che chiediamo all'AI di assumere.</li><li><strong>3. Formato:</strong> la struttura visiva in cui vogliamo ricevere l'output (es. elenco puntato, tabella).</li><li><strong>4. Vincoli:</strong> i limiti precisi da rispettare (lunghezza massima, tono di voce, uso esclusivo dei dati forniti).</li></ul><div class='callout-quote'>🎮 <strong>Vuoi provare la versione completa del gioco?</strong> Puoi giocarla anche nel <a href='moduli-formativi/corso-ai-prompting/gioco-interattivo.html' target='_blank'>Simulatore Interattivo</a> o leggere lo <a href='moduli-formativi/corso-ai-prompting/storyboard-ai-prompting.html'>Storyboard integrale</a>.</div>"
       },
       {
         "id": "ai-02-flashcard-4-mattoni",
@@ -796,7 +796,7 @@
         "type": "text",
         "title": "4. Sicurezza dei Dati, Shadow AI & Allucinazioni",
         "badge": "Livello 2 · Quando condividere dati?",
-        "text": "<p>In uno studio sul campo condotto da ricercatori della <strong>Harvard Business School</strong>, del <strong>MIT</strong> e di <strong>BCG</strong> (<em>Dell’Acqua et al., 2023, Navigating the Jagged Technological Frontier</em>), sui compiti fuori dai limiti affidabili del modello chi si è affidato all’AI senza verifica critica ha avuto circa <strong>19 punti percentuali in meno</strong> di probabilità di produrre una soluzione corretta rispetto a chi lavorava senza AI.</p><ul><li><strong>Shadow AI &amp; GDPR:</strong> caricare file con nomi, email o dati finanziari su servizi esterni non autorizzati o su account personali espone l’azienda a rischi di riservatezza.</li><li><strong>Anonimizzazione preventiva:</strong> sostituisci sempre i nomi reali con sigle generiche come <code>[CLIENTE A]</code> prima di inviare il prompt.</li><li><strong>Grounding contro le allucinazioni:</strong> vincola l’AI a usare <em>esclusivamente il testo fornito</em> e verifica sempre cifre, citazioni e fonti.</li></ul>"
+        "text": "<p>In un esperimento di <a href=\"https://www.hbs.edu/ris/download.aspx?name=24-013.pdf#page=4\" target=\"_blank\" rel=\"noopener noreferrer\">Dell’Acqua et al. (2023, PDF)</a>, i consulenti hanno svolto un compito che il modello di IA utilizzato faticava a risolvere. Tra chi aveva accesso all’IA, la quota di soluzioni corrette è stata di <strong>19 punti percentuali inferiore</strong> rispetto al gruppo senza IA. Il risultato riguarda quel compito specifico. Quando una decisione dipende da un dato, confrontalo con la fonte.</p><ul><li><strong>Strumenti autorizzati.</strong> Prima di usare un documento di lavoro verifica quali dati puoi trattare e con quali strumenti.</li><li><strong>Dati personali.</strong> Sostituire il nome con una sigla non basta se è possibile riconoscere una persona da altri dettagli. Vedi la distinzione tra anonimizzazione e pseudonimizzazione del <a href=\"https://www.edpb.europa.eu/topics/ai-and-technology/anonymisation-pseudonymisation_en\" target=\"_blank\" rel=\"noopener noreferrer\">Comitato europeo per la protezione dei dati</a>.</li><li><strong>Verifica.</strong> Chiedi all’assistente di usare solo il testo fornito. Ricontrolla numeri e citazioni nell’originale e segnala eventuali informazioni mancanti.</li></ul>"
       },
       {
         "id": "ai-05-scenario-andrea",
@@ -811,9 +811,9 @@
             "feedback": "❌ <strong>Rischio Shadow AI:</strong> anche con un account personale o a pagamento, caricare dati riservati e contatti di terzi fuori dagli strumenti aziendali approvati espone informazioni sensibili."
           },
           {
-            "text": "B) Usare l’assistente AI aziendale approvato, incollando solo i parametri tecnici ed economici anonimizzati (Fornitore A, B e C) e chiedendo una tabella basata solo sul testo fornito.",
+            "text": "B) Verificare che l’assistente aziendale sia autorizzato per questi dati, usare solo i parametri necessari senza elementi identificativi e confrontare la tabella con le offerte originali.",
             "correct": true,
-            "feedback": "🎉 <strong>Scelta ottimale!</strong> Unisce ambiente autorizzato, anonimizzazione dei dati sensibili e grounding esclusivo sui dati reali delle offerte."
+            "feedback": "<strong>Scelta corretta.</strong> Andrea controlla prima cosa può condividere, limita i dati e verifica il confronto sulle fonti."
           },
           {
             "text": "C) Usare l’assistente AI aziendale approvato senza inserire i PDF riservati, chiedendogli di stimare prezzi medi di mercato e condizioni tipiche per ciascun fornitore.",
@@ -3760,10 +3760,32 @@
     wireMediaListeners(bodyEl);
   }
 
+  let previewOrigin = null;
+  window.showActivityPreview = function (idx, button) {
+    const compact = matchMedia('(max-width:1023px)').matches;
+    if (compact) {
+      previewOrigin = button;
+      mobilePreviewOpen = true;
+    }
+    selectPreviewStep(idx);
+    const panel = el('editorLivePreview');
+    if (compact) {
+      el('btnTogglePreviewOpen').focus({preventScroll:true});
+      panel.scrollIntoView({block:'start'});
+    } else if (el('stepEditModal').open) {
+      panel.scrollIntoView({block:'start'});
+    }
+  };
+
   window.toggleMobileEditorPreview = function () {
     mobilePreviewOpen = !mobilePreviewOpen;
     const course = courses[activeCourseIndex];
     if (course) renderEditorLivePreview(course);
+    if (!mobilePreviewOpen && previewOrigin?.isConnected) {
+      previewOrigin.focus({preventScroll:true});
+      previewOrigin.scrollIntoView({block:'center'});
+      previewOrigin = null;
+    }
   };
 
   window.selectPreviewStep = function (idx) {
@@ -4078,7 +4100,7 @@
           <button type="button" class="btn btn-secondary btn-xs" onclick="moveStep(${idx}, 1)" ${isLast ? 'disabled' : ''} title="Sposta giù" aria-label="Sposta giù">
             <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg>
           </button>
-          <button type="button" class="btn btn-secondary btn-xs" onclick="selectPreviewStep(${idx})" title="Mostra nell’anteprima" aria-label="Mostra anteprima attività">
+          <button type="button" class="btn btn-secondary btn-xs" onclick="showActivityPreview(${idx},this)" aria-controls="editorLivePreview" title="Mostra nell’anteprima" aria-label="Mostra anteprima attività">
             <svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg>
           </button>
           <button type="button" class="btn btn-secondary btn-xs" onclick="duplicateStep(${idx})" title="Duplica" aria-label="Duplica passaggio">

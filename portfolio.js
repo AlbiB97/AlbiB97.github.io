@@ -15,6 +15,10 @@
   function setTheme(dark) {
     root.dataset.theme = dark ? 'dark' : 'light';
     press(theme,dark);
+    all('img[data-light][data-dark]').forEach(img=>{
+      const src=img.dataset[root.dataset.theme];
+      if(img.getAttribute('src')!==src)img.src=src;
+    });
     $('meta[name=theme-color]').content = document.body.classList.contains('selva') ?
       (dark?'#06171e':'#f8f6ec') : (dark?'#0e211f':'#fcf8ee');
   }
@@ -25,6 +29,7 @@
     root.lang = en?'en':'it';
     labels.forEach(([el,it])=>{el.textContent=en?el.dataset.en:it});
     all('[data-label]').forEach(el=>el.setAttribute('aria-label',el.dataset.label.split('|')[+en]));
+    all('img[data-alt]').forEach(img=>img.alt=img.dataset.alt.split('|')[+en]);
     lang.lang = en?'it':'en';
     lang.textContent = lang.lang.toUpperCase();
     lang.setAttribute('aria-label',en?'Italiano':'English');

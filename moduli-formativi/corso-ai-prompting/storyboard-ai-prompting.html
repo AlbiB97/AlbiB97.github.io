@@ -4,14 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Storyboard &amp; Progettazione Didattica · Lavorare con l'AI | Alberto Bedeschi</title>
-  <meta name="description" content="Documento di Instructional Design e Storyboard completo (26 blocchi su 3 livelli) del percorso Game-Based Learning 'Lavorare con l'AI: Prompting Efficace e Sicuro' a cura di Alberto Bedeschi.">
-  <meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="Documento di Instructional Design e Storyboard completo (26 blocchi su 3 livelli) del percorso Game-Based Learning 'Lavorare con l’IA: scrivere e verificare un prompt' a cura di Alberto Bedeschi.">
+  <meta name="theme-color" content="#faf8f4">
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 
 
 
-  <script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('ab-theme')}catch(e){}if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t)})();</script>
+  <script>
+    try {
+      if(localStorage.getItem('ab-theme')==='dark'){
+        document.documentElement.dataset.theme='dark';
+        document.querySelector('meta[name=theme-color]').content='#121614';
+      }else document.documentElement.dataset.theme='light';
+    }catch{document.documentElement.dataset.theme='light'}
+  </script>
   <style>
     :root {
       --bg: #faf8f4;
@@ -237,17 +243,17 @@
 </head>
 <body>
   <div class="toolbar-nav">
-    <a href="../../progetti.html" class="btn-back">← Torna ai Casi Studio</a>
+    <a href="../../progetti.html#case-gamindo-ai" class="btn-back">← Torna al progetto</a>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <a href="https://go.gamindo.com/?cd=OU5MQXY7KD-PA_01OX-aN-A_010DHYHHIMEMOPH7Q0ANPNIM76H7DCA94-HY9Q8P-aPQL8AN-aOWOPaG56OXSUFI.1F8" target="_blank" rel="noopener noreferrer" class="btn-action">🎮 Gioca il Percorso su Gamindo</a>
-      <button type="button" class="btn-action btn-primary" onclick="window.print()">🖨️ Stampa / Salva PDF</button>
+      <a href="https://go.gamindo.com/?cd=OU5MQXY7KD-PA_01OX-aN-A_010DHYHHIMEMOPH7Q0ANPNIM76H7DCA94-HY9Q8P-aPQL8AN-aOWOPaG56OXSUFI.1F8" target="_blank" rel="noopener noreferrer" class="btn-action">Apri su Gamindo ↗</a>
+      <button type="button" class="btn-action btn-primary" onclick="window.print()">Stampa o salva in PDF</button>
     </div>
   </div>
 
   <article class="sheet">
-    <span class="doc-tag">Instructional Design Blueprint &amp; Storyboard Completo</span>
-    <h1>Lavorare con l'AI: Prompting Efficace e Sicuro</h1>
-    <p>Progettazione didattica e sceneggiatura integrale di un modulo di <strong>Game-Based Microlearning aziendale</strong> (Introduzione + 3 livelli, 26 blocchi complessivi) dedicato all'uso consapevole, efficace e conforme al GDPR dell'Intelligenza Artificiale Generativa in contesti corporate.</p>
+    <span class="doc-tag">Instructional Design · Storyboard</span>
+    <h1>Lavorare con l’IA: scrivere e verificare un prompt</h1>
+    <p>Un percorso in tre livelli e 26 blocchi per esercitarsi a scrivere prompt, controllare le risposte e proteggere i dati al lavoro. Questa versione commentata aggiorna alcuni esempi rispetto al gioco pubblicato su Gamindo.</p>
 
     <div class="meta-grid">
       <div class="meta-card">
@@ -356,7 +362,7 @@
 
     <div class="block-item">
       <div class="block-head"><span class="block-num">Blocco 13</span><span class="block-type">Testo informativo · Evidenza Scientifica</span></div>
-      <p>Uno studio della <strong>Harvard Business School</strong> e del <strong>MIT</strong> ha dimostrato che chi usa l'AI lavorando con il "pilota automatico" commette il <strong>19% di errori in più</strong> nei compiti complessi, perché smette di controllare se l'AI ha inventato un dato (<em>allucinazione</em>) o se ha esposto informazioni riservate!</p>
+      <p>In un esperimento di <a href="https://www.hbs.edu/ris/download.aspx?name=24-013.pdf#page=4" target="_blank" rel="noopener noreferrer">Dell’Acqua et al. (2023, PDF)</a>, i consulenti hanno svolto un compito che il modello di IA utilizzato faticava a risolvere. Tra chi aveva accesso all’IA, la quota di soluzioni corrette è stata di <strong>19 punti percentuali inferiore</strong> rispetto al gruppo senza IA. Il risultato riguarda quel compito specifico. Quando una decisione dipende da un dato, confrontalo con la fonte.</p>
     </div>
 
     <div class="block-item">
@@ -372,8 +378,8 @@
 
     <div class="block-item challenge">
       <div class="block-head"><span class="block-num">Blocco 17 · Caso Luca</span><span class="block-type">Sfida · Vero o Falso</span></div>
-      <p>Luca deve riassumere gli appunti di una riunione interna sul lancio di un nuovo progetto. Prima di incollare il testo nel prompt, sostituisce i nomi reali delle persone e dei clienti con sigle generiche come [CLIENTE A]. → <strong><code>VERO</code></strong></p>
-      <div class="fb-note"><strong>Feedback:</strong> Anonimizzare i testi rimuovendo nomi propri, riferimenti contrattuali e dati sensibili PRIMA di inviare il prompt è una delle regole d'oro per proteggere la riservatezza.</div>
+      <p>Luca sostituisce i nomi con sigle e considera così anonimi gli appunti di una riunione, anche se incarichi e dettagli consentono di riconoscere i partecipanti. → <strong><code>FALSO</code></strong></p>
+      <div class="fb-note"><strong>Feedback:</strong> Le sigle da sole non garantiscono l’anonimato. Controlla se altre informazioni permettono di risalire alle persone. Il <a href="https://www.edpb.europa.eu/topics/ai-and-technology/anonymisation-pseudonymisation_en" target="_blank" rel="noopener noreferrer">Comitato europeo per la protezione dei dati</a> spiega la differenza tra anonimizzazione e pseudonimizzazione.</div>
     </div>
 
     <div class="block-item challenge">
@@ -385,7 +391,7 @@
     <div class="block-item challenge">
       <div class="block-head"><span class="block-num">Blocco 19 · Caso Francesco</span><span class="block-type">Sfida · Vero o Falso</span></div>
       <p>Francesco incolla nel prompt un articolo pubblico di settore e scrive: "Riassumi in 4 punti solo le informazioni presenti in questo testo, senza aggiungere dati esterni". → <strong><code>VERO</code></strong></p>
-      <div class="fb-note"><strong>Feedback:</strong> Chiedere all'AI di basarsi esclusivamente sul testo fornito (tecnica chiamata "Grounding") è il modo migliore per evitare che il modello inventi informazioni non verificate.</div>
+      <div class="fb-note"><strong>Feedback:</strong> Indicare il testo da usare delimita il compito. Verifica comunque ciascun punto del riassunto nel documento originale.</div>
     </div>
 
     <div class="block-item challenge">
@@ -422,7 +428,7 @@
 
     <div class="block-item challenge">
       <div class="block-head"><span class="block-num">Blocco 25 · Caso Andrea (Acquisti)</span><span class="block-type">Sfida · Scenario Decisionale</span></div>
-      <p>Andrea deve confrontare entro domani tre offerte economiche riservate in PDF contenenti nomi, contatti e clausole di riservatezza. Scelta corretta: <strong>usare l'assistente AI aziendale approvato, incollando solo i dati tecnici ed economici anonimizzati (Fornitore A, B e C) e chiedendo una tabella basata solo sul testo fornito.</strong></p>
+      <p>Andrea confronta tre offerte riservate. Prima verifica quali dati può trattare con lo strumento aziendale. Usa soltanto i parametri ammessi e necessari, esclude nominativi e riferimenti identificativi e controlla la tabella prodotta sui documenti originali.</p>
     </div>
 
     <div class="block-item">

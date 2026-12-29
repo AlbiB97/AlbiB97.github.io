@@ -3,22 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Radura LMS · Alberto Bedeschi</title>
-<meta name="description" content="Un laboratorio per creare e seguire corsi brevi">
+<title>Radura LMS 2.0 · Alberto Bedeschi</title>
+<meta name="description" content="Dallo storyboard alla lezione. Esplora tre corsi, prova lo Studio autore e scopri come ho progettato Radura LMS.">
 <meta name="theme-color" content="#f8f6ec">
-<meta property="og:title" content="Radura LMS · Alberto Bedeschi">
-<meta property="og:description" content="Un laboratorio per creare e seguire corsi brevi">
+<meta property="og:title" content="Radura LMS 2.0 · Alberto Bedeschi">
+<meta property="og:description" content="Dallo storyboard alla lezione. Esplora tre corsi, prova lo Studio autore e scopri come ho progettato Radura LMS.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
 <meta property="og:site_name" content="Alberto Bedeschi · Portfolio">
+<link rel="canonical" href="https://albib97.github.io/radura.html">
 <meta property="og:url" content="https://albib97.github.io/radura.html">
-<meta property="og:image" content="https://albib97.github.io/og-card.png">
+<meta property="og:image" content="https://albib97.github.io/og-radura.png">
+<meta property="og:image:alt" content="Radura LMS 2.0 di Alberto Bedeschi e le copertine dei tre corsi">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Radura LMS · Alberto Bedeschi">
-<meta name="twitter:description" content="Un laboratorio per creare e seguire corsi brevi">
-<meta name="twitter:image" content="https://albib97.github.io/og-card.png">
+<meta name="twitter:title" content="Radura LMS 2.0 · Alberto Bedeschi">
+<meta name="twitter:description" content="Dallo storyboard alla lezione. Esplora tre corsi, prova lo Studio autore e scopri come ho progettato Radura LMS.">
+<meta name="twitter:image" content="https://albib97.github.io/og-radura.png">
+<meta name="twitter:image:alt" content="Radura LMS 2.0 di Alberto Bedeschi e le copertine dei tre corsi">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <script>
 try{if(localStorage.getItem('ab-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}
@@ -64,34 +67,34 @@ try{if(localStorage.getItem('ab-theme')==='dark')document.documentElement.datase
 <div>
 <p class="eyebrow"><span data-en="Personal prototype · E-learning &amp; Authoring">Prototipo personale · E-learning &amp; Authoring</span></p>
 <h1>Radura LMS<em>.</em></h1>
-<p class="case-intro"><span data-en="A lab to design, reorder and export short learning modules with local media and accessible checks, without writing HTML.">Un laboratorio per progettare, riordinare ed esportare brevi moduli formativi con media locali e verifiche accessibili, senza scrivere HTML.</span></p>
+<p class="case-intro"><span data-en="I designed Radura LMS to create short lessons with audio, images and assessments. Take a course or edit a lesson in the authoring demo.">Ho progettato Radura LMS per creare lezioni brevi con audio, immagini e verifiche. Prova un corso o modifica una lezione nella demo dello Studio autore.</span></p>
 <div class="actions">
   <a href="lms.html" class="pill primary"><span data-en="Open library">Apri la biblioteca</span> <svg aria-hidden="true" class="pic"><use href="#ab-out"/></svg></a>
-  <a class="underline" href="lms.html?edit=1&amp;demo=1"><span data-en="Try the studio (isolated demo)">Prova lo studio (demo isolata)</span> <svg aria-hidden="true" class="pic"><use href="#ab-out"/></svg></a>
+  <a class="underline" href="lms.html?edit=1&amp;demo=1"><span data-en="Try the authoring demo">Prova lo Studio autore</span> <svg aria-hidden="true" class="pic"><use href="#ab-out"/></svg></a>
 </div>
 </div>
-<a href="lms.html"><img src="assets/biblioteca.webp" width="1440" height="900" alt="Biblioteca di Radura LMS con i tre corsi reali"></a>
+<a href="lms.html"><img src="assets/biblioteca.webp" data-light="assets/biblioteca.webp" data-dark="assets/biblioteca-scuro.webp" width="1440" height="900" alt="Apri la biblioteca di Radura LMS con i tre corsi" data-alt="Apri la biblioteca di Radura LMS con i tre corsi|Open the Radura LMS library to see all three courses"></a>
 </div>
 
 <div class="case-rows">
 <section>
-  <h2><span data-en="The problem solved">Il problema risolto</span></h2>
-  <p><span data-en="Building short courses often forces a choice between heavy platforms and fragile static pages. In version 1, reordering steps shifted progress and notes, text required manual HTML and media files had to be placed in folders by hand. In Radura LMS 2.0 every activity has a stable ID, uploaded media live in IndexedDB and the studio shows readiness, accessibility and live preview.">Chi progetta un modulo breve spesso deve scegliere tra strumenti pesanti da configurare e pagine statiche difficili da aggiornare. Nella prima versione bastava riordinare un’attività per far slittare progressi e note, i testi richiedevano HTML manuale e i file audio o immagine andavano copiati a mano nelle cartelle. In Radura LMS 2.0 ogni attività ha un identificativo stabile, i media caricati dal dispositivo vivono in IndexedDB e lo studio autore mostra subito stato, accessibilità e anteprima.</span></p>
+  <h2><span data-en="Why I built Radura">Perché ho creato Radura</span></h2>
+  <p><span data-en="I wanted to move a lesson without losing a learner’s notes. In the first version, notes followed the lesson’s position. Each activity now has a stable ID, so notes and progress stay with the right activity when the sequence changes.">Volevo spostare una lezione senza perdere le note di chi aveva già iniziato il corso. Nella prima versione le note seguivano la posizione della lezione. Ora ogni attività ha un identificativo che resta lo stesso quando cambia l’ordine. Anche le note e i progressi restano associati all’attività giusta.</span></p>
 </section>
 
 <section>
-  <h2><span data-en="Real case: from author to learner">Caso reale: dall’autore allo studente</span></h2>
+  <h2><span data-en="From storyboard to lesson">Dallo storyboard alla lezione</span></h2>
   <div>
-    <p><span data-en="In the AI Prompting course the studio lets you edit text, scenarios and feedback with live preview, reorder activities via drag-and-drop or keyboard without losing written reflections, and guide self-review through a transparent rubric with no simulated AI grading.">Nel percorso “Lavorare con l’AI: Prompting Efficace e Sicuro” lo studio permette di modificare testi, scenari e feedback con anteprima sincronizzata, riordinare la sequenza con trascinamento o tastiera senza perdere le riflessioni già scritte e verificare la qualità didattica con una rubrica di autovalutazione priva di finte valutazioni automatiche.</span></p>
+    <p><span data-en="In “Working with AI”, learners choose a prompt and then write one. The quiz gives feedback on each choice. For the writing task, I chose a self-assessment rubric and a worked example. You can try both activities without affecting your progress.">In «Lavorare con l’IA» chiedo a chi studia di scegliere un prompt e poi di scriverne uno. Il quiz spiega cosa manca in ogni risposta. Per il testo libero ho scelto una griglia di autovalutazione e un esempio commentato. Puoi provare entrambe le attività senza cambiare i tuoi progressi.</span></p>
     <div class="case-steps-flow">
-      <div class="case-flow-item"><strong>1. <span data-en="Author in Studio">Progetta nello Studio</span></strong><p><span data-en="Visual sequence with readiness pills, quick formatting, device media pickers and undo.">Sequenza visiva con stato di prontezza, formattazione rapida, media dal dispositivo e undo.</span></p></div>
-      <div class="case-flow-item"><strong>2. <span data-en="Export .radura.zip">Esporta .radura.zip</span></strong><p><span data-en="Portable package containing course data, images, audio, VTT captions and attachments.">Pacchetto portabile con dati del modulo, immagini, audio, sottotitoli VTT e allegati.</span></p></div>
-      <div class="case-flow-item"><strong>3. <span data-en="Learn with focus">Studia in concentrazione</span></strong><p><span data-en="Focused library, smart resume, self-assessment rubric and dedicated badge.">Biblioteca essenziale, ripresa automatica, rubrica di autovalutazione e badge dedicato.</span></p></div>
+      <div class="case-flow-item"><strong>1. <span data-en="Design">Progetta</span></strong><p><span data-en="Combine explanations, media and questions. Preview the result.">Combina spiegazioni, media e domande. Controlla il risultato in anteprima.</span></p></div>
+      <div class="case-flow-item"><strong>2. <span data-en="Export">Esporta</span></strong><p><span data-en="Bundle the course and its local files into a .radura.zip package.">Riunisci il corso e i file locali in un pacchetto .radura.zip.</span></p></div>
+      <div class="case-flow-item"><strong>3. <span data-en="Try it">Prova</span></strong><p><span data-en="Open the lesson, read the feedback and resume where you left off.">Apri la lezione, leggi il feedback e riprendi da dove ti sei fermato.</span></p></div>
     </div>
     <div class="case-shot-grid">
       <figure class="case-shot-card">
-        <a href="lms.html?edit=1&amp;demo=1&amp;course=corso-ai-prompting"><img src="assets/studio-radura.webp" width="1440" height="900" alt="Studio autore di Radura LMS 2.0 con sequenza attività, badge di prontezza e anteprima live sincronizzata"></a>
-        <figcaption><span data-en="Author Studio 2.0: drag-and-drop sequence, readiness badges and synchronized live preview.">Studio autore 2.0 in modalità reale: sequenza con drag-and-drop, indicatori di prontezza e anteprima live.</span></figcaption>
+        <a href="lms.html?edit=1&amp;demo=1&amp;course=corso-ai-prompting"><img src="assets/studio-radura.webp" data-light="assets/studio-radura.webp" data-dark="assets/studio-radura-scuro.webp" width="1440" height="900" alt="Prova lo Studio autore con la sequenza delle attività e la relativa anteprima" data-alt="Prova lo Studio autore con la sequenza delle attività e la relativa anteprima|Try the authoring demo with the lesson sequence and live preview"></a>
+        <figcaption><span data-en="The authoring studio shows the sequence and lesson preview. Open the demo to try editing.">Lo Studio autore mostra la sequenza delle attività e l’anteprima della lezione. Apri la demo per provare le modifiche.</span></figcaption>
       </figure>
     </div>
     <div class="actions">
@@ -104,24 +107,24 @@ try{if(localStorage.getItem('ab-theme')==='dark')document.documentElement.datase
 </section>
 
 <section>
-  <h2><span data-en="Personal role and agents">Contributo personale e agenti</span></h2>
-  <p><span data-en="I’m Alberto Bedeschi. I defined the product direction, learning objectives, critical review of quizzes and sources, accessibility criteria and real-flow validation. I directed development with Codex and Antigravity agents supporting UI prototyping, coding and automated tests. Illustrations for the dinosaur module are by Zoe Pinzuti.">Sono Alberto Bedeschi. Ho definito la visione del prodotto, gli obiettivi didattici, la revisione critica dei quiz e delle fonti, i criteri di accessibilità e la verifica dei flussi reali. Ho diretto lo sviluppo insieme agli agenti Codex e Antigravity, che hanno supportato prototipazione dell’interfaccia, scrittura del codice e test automatizzati. Le illustrazioni del modulo “Dai fossili alle piume” sono di Zoe Pinzuti.</span></p>
+  <h2><span data-en="My role">Il mio contributo</span></h2>
+  <p><span data-en="I defined the learning objectives, designed the activities and reviewed the questions, sources and feedback. I used Codex and Antigravity to build the interface, write code and automate tests. Zoe Pinzuti illustrated “Fossils to feathers”.">Ho definito gli obiettivi didattici, progettato le attività e rivisto domande, fonti e feedback. Ho usato Codex e Antigravity per sviluppare l’interfaccia, scrivere il codice e automatizzare i test. Le illustrazioni di «Dai fossili alle piume» sono di Zoe Pinzuti.</span></p>
 </section>
 
 <section>
   <h2><span data-en="Tests and prototype limits">Prove e limiti del prototipo</span></h2>
-  <p><span data-en="Automated Chrome tests verify progress and note preservation across reorders and duplicates, reversible migration from legacy data, full .radura.zip export/import into a clean profile without original source files, all 39 steps of the three original courses, the rubric and isolated demo mode. Mobile tests are simulated and do not replace physical devices. Radura LMS remains a local prototype without backend or login: data stay in the browser (localStorage and IndexedDB), file:// has stricter limits than HTTP, xAPI is simulated, SCORM 1.2 export is experimental and certificates are samples.">I test automatizzati in Chrome coprono conservazione di progressi e note dopo riordini e duplicazioni, migrazione reversibile dai dati legacy, ciclo completo di esportazione e importazione di un pacchetto .radura.zip in un profilo vuoto senza i file sorgente, i 39 passaggi dei tre corsi originali, la rubrica e la modalità demo isolata. Le prove mobili sono simulate e non sostituiscono un test su dispositivi fisici. Radura LMS resta un prototipo locale senza server né login: i dati vivono nel browser (localStorage e IndexedDB), l’apertura via file:// ha limiti rispetto a HTTP, il log xAPI è simulato, l’esportazione SCORM 1.2 è sperimentale e gli attestati sono esempi dimostrativi.</span></p>
+  <p><span data-en="Radura is a personal prototype. Drafts and progress stay in your browser. Export a package to transfer a course with its files. The xAPI log is simulated, SCORM 1.2 export is experimental and certificates are examples. Chrome tests cover the 39 activities, reordering and transfer between profiles. Mobile screens were simulated.">Radura è un prototipo personale. Bozze e progressi restano nel browser. Per trasferire un corso con i suoi file, esporta il pacchetto. Il registro xAPI è simulato, l’esportazione SCORM 1.2 è sperimentale e gli attestati sono dimostrativi. I test in Chrome coprono le 39 attività, il riordino e il trasferimento tra profili. Le prove su schermi mobili sono simulate.</span></p>
 </section>
 </div></div></section></main>
 <footer id="contatti" class="contact">
 <div class="wrap">
 <div><p class="eyebrow"><span data-en="Contact">Contatti</span></p>
 <h2><span data-en="Let’s talk">Parliamone</span><em>.</em></h2>
-<p><span data-en="I’m looking for roles in Instructional Design and Digital Learning, with room for technological innovation, digitalisation and applied AI, preferably remote or hybrid.">Cerco opportunità come Instructional Designer e nel Digital Learning, con spazio per innovazione tecnologica, digitalizzazione e IA applicata, preferibilmente da remoto o in modalità ibrida.</span></p>
+<p><span data-en="I’m looking for a junior role in instructional design or digital learning, ideally remote or hybrid. I’m also interested in helping people use AI in their daily work.">Cerco un ruolo junior in Instructional Design o Digital Learning, preferibilmente da remoto o in modalità ibrida. Mi interessa anche aiutare le persone a usare l’IA nel lavoro quotidiano.</span></p>
 </div>
 <div class="addresses">
 <a class="underline" href="mailto:alberto.bedeschi97@gmail.com">alberto.bedeschi97@gmail.com <svg aria-hidden="true" class="pic"><use href="#ab-out"/></svg></a>
-<a class="underline" href="https://www.linkedin.com/in/alberto-bedeschi">LinkedIn <svg aria-hidden="true" class="pic"><use href="#ab-out"/></svg></a>
+<a class="underline" href="https://www.linkedin.com/in/alberto-bedeschi/">LinkedIn <svg aria-hidden="true" class="pic"><use href="#ab-out"/></svg></a>
 <a class="underline" href="Alberto_Bedeschi_CV.pdf" download><span data-en="Download CV in Italian">Scarica il CV in PDF</span> <svg aria-hidden="true" class="pic"><use href="#ab-download"/></svg></a>
 </div>
 <div class="colophon"><span>© Alberto Bedeschi</span><button class="motion" aria-pressed="false"><span data-en="Reduce motion">Riduci movimento</span></button>

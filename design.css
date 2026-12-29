@@ -88,6 +88,12 @@ summary::-webkit-details-marker{display:none}
 .expanded p{max-width:67ch;font-size:18px}
 .expanded .actions:not(:empty){margin-top:20px}
 .about{background:var(--wash)}
+.design-note{border-block:1px solid var(--rule);margin-top:42px}
+.design-note summary{font-weight:bold;font-size:clamp(17px,1.4vw,22px);padding:19px 0;cursor:pointer;color:var(--pine)}
+.design-note summary::marker{color:var(--rust)}
+.design-note>div{max-width:70ch;padding-bottom:24px}
+.design-note p{margin-bottom:16px}
+.design-note[open] summary{color:var(--ink)}
 .about-top,.history,.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:6%}
 .about-top p+p,.about-top .underline{margin-top:20px}
 .about h2{font-size:clamp(42px,4.7vw,70px)}
