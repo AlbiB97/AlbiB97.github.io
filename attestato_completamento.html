@@ -6,9 +6,9 @@
   <title>Attestato di Competenze · Evidence-Based Learning Design | Alberto Bedeschi</title>
   <meta name="description" content="Certificato di completamento: Evidence-Based Instructional Design & Principi di Clark & Mayer (2024). Progettazione didattica a cura di Alberto Bedeschi.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap">
+
+
+
   <style>
     :root {
       --bg: #f5f2ea;
@@ -340,11 +340,11 @@
         <span class="corner-tr"></span>
         <span class="corner-bl"></span>
 
-        <!-- Badge Ufficiale Certified ID -->
-        <img src="moduli-formativi/corso-clark-mayer/badge_certified_id.png" alt="Badge Certified ID - Evidence-Based Learning Design" class="badge-hero">
+        <!-- Badge del modulo (sostituito dinamicamente per AI e moduli personalizzati) -->
+        <img id="certBadgeImg" src="moduli-formativi/corso-clark-mayer/badge_certified_id.png" alt="Badge Certified ID - Evidence-Based Learning Design" class="badge-hero">
 
         <div class="diploma-header-tag" id="certHeaderTag">Micro-Attestato di Competenze Formative</div>
-        <h1 class="diploma-title">Certificato di Completamento Didattico</h1>
+        <h1 class="diploma-title">Attestato di completamento</h1>
         <div class="diploma-subtitle" id="certSubtitle">Evidence-Based Instructional Design &amp; Principi Multimediali</div>
         
         <div class="diploma-divider"></div>
@@ -376,7 +376,7 @@
         <div class="diploma-footer">
           <div class="footer-col">
             <div>Data di Conseguimento: <strong id="certDate">13 ottobre 2026</strong></div>
-            <div>Verifica Standard: <strong>Conforme SCORM 1.2 / 2004 &amp; xAPI</strong></div>
+            <div><strong>Facsimile per uso didattico · Learning Lab</strong></div>
             <div>Ente Erogatore: <strong>Portfolio Formativo Alberto Bedeschi</strong></div>
           </div>
           <div class="footer-col right">
@@ -405,6 +405,11 @@
 
       if (courseParam === 'corso-ai-prompting') {
         document.title = "Attestato di Competenze · Lavorare con l'AI | Alberto Bedeschi";
+        const badgeImg = document.getElementById('certBadgeImg');
+        if (badgeImg) {
+          badgeImg.src = 'assets/badge-ai.svg';
+          badgeImg.alt = 'Badge AI Co-Pilot · Prompting Efficace e Sicuro';
+        }
         const tag = document.getElementById('certHeaderTag');
         const sub = document.getElementById('certSubtitle');
         const titleEl = document.getElementById('certCourseTitle');
@@ -430,6 +435,11 @@
         }
       } else if (customTitle) {
         document.title = `Attestato di Competenze · ${customTitle} | Alberto Bedeschi`;
+        const badgeImg = document.getElementById('certBadgeImg');
+        if (badgeImg) {
+          badgeImg.src = 'assets/radura.svg';
+          badgeImg.alt = 'Emblema Radura LMS · Modulo personalizzato';
+        }
         const sub = document.getElementById('certSubtitle');
         const titleEl = document.getElementById('certCourseTitle');
         const compEl = document.getElementById('certCompetencies');

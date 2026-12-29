@@ -22,12 +22,14 @@
     ],
     "steps": [
       {
+        "id": "cm-01-obiettivi",
         "type": "text",
         "title": "1. Obiettivi Formativi & Tassonomia di Bloom",
         "badge": "Fase Iniziale · Quadro delle Competenze",
         "text": "<p>Benvenuto nel modulo di <strong>Mobile-First Microlearning</strong> dedicato all'evidence-based instructional design (Clark & Mayer). Prima di iniziare la visione delle pillole video, ecco i traguardi didattici categorizzati secondo la <strong>Tassonomia di Bloom</strong>:</p><div class='objectives-list-step'><div class='objective-item'><span class='bloom-tag'>Comprendere</span><span>Distinguere l'architettura cognitiva della memoria (di lavoro vs a lungo termine) e prevenire il sovraccarico essenziale (<em>essential overload</em>).</span></div><div class='objective-item'><span class='bloom-tag'>Applicare</span><span>Applicare il Principio di Segmentazione progettando unità didattiche autonome (<em>chunking</em>) fruite a ritmo controllato dal discente.</span></div><div class='objective-item'><span class='bloom-tag'>Valutare</span><span>Valutare storyboards e materiali digitali applicando il Principio di Coerenza, eliminando grafica decorativa e stimoli estranei.</span></div></div><div class='callout-quote'>🎯 <strong>Architettura del percorso:</strong> Ogni argomento è strutturato in una sequenza rigorosa: video pillola verticale, approfondimento teorico, flashcard di active retrieval, quiz situazionale e riflessione metacognitiva.</div>"
       },
       {
+        "id": "cm-02-video-carico-cognitivo",
         "type": "video",
         "title": "2. Video 1: Il Carico Cognitivo & La Memoria",
         "badge": "Pillola 1 · Mobile-First (9:16)",
@@ -37,12 +39,14 @@
         "isVertical": true
       },
       {
+        "id": "cm-03-quadro-carico-cognitivo",
         "type": "text",
         "title": "3. Quadro Didattico: Carico Cognitivo & Memoria",
         "badge": "Fase 1 · Approfondimento Concettuale",
         "text": "<p>L'architettura cognitiva dell'apprendimento (<strong>Clark & Mayer</strong>) individua due strutture mentali cardine per la formazione digitale:</p><ul><li><strong>Memoria di Lavoro:</strong> ha una capacità strettamente limitata (può gestire solo pochissimi elementi simultanei) ed è volatile ed effimera nel tempo.</li><li><strong>Memoria a Lungo Termine:</strong> è l'archivio permanente che immagazzina schemi mentali e competenze consolidate.</li></ul><div class='callout-quote'>⚠️ <strong>Essential Overload:</strong> Quando un corso digitale inonda la memoria di lavoro con un flusso ininterrotto di nozioni prima che abbia avuto il tempo di organizzarle, si verifica un blocco cognitivo immediato che annulla la ritenzione.</div>"
       },
       {
+        "id": "cm-04-flashcard-memoria",
         "type": "flashcard",
         "title": "4. Flashcard: Memoria di Lavoro vs Lungo Termine",
         "badge": "Fase 1 · Consolidamento Rapido",
@@ -51,29 +55,31 @@
         "tip": "Clicca sulla card (o premi Spazio) per ruotarla e verificare la tua comprensione."
       },
       {
+        "id": "cm-05-quiz-architettura",
         "type": "quiz",
         "title": "5. Quiz di Verifica: Architettura Cognitiva",
         "badge": "Fase 1 · Verifica Formativa",
         "question": "Secondo Clark e Mayer, quale strategia didattica previene il sovraccarico essenziale (essential overload)?",
         "options": [
           {
-            "text": "Condensare tutti i concetti in un'unica lezione intensiva da 30 minuti senza pause.",
+            "text": "Condensare tutti i concetti chiave in un'unica lezione intensiva da 30 minuti, così il discente ottiene una visione completa senza interruzioni.",
             "correct": false,
-            "feedback": "❌ Non corretto: supera la capacità della memoria di lavoro, provocando affaticamento e distrazione."
+            "feedback": "❌ Non corretto: un flusso continuo da 30 minuti supera la capacità della memoria di lavoro, provocando sovraccarico e calo di attenzione."
           },
           {
-            "text": "Strutturare il contenuto in nuclei graduali, permettendo alla memoria di lavoro di elaborare e integrare prima di proseguire.",
+            "text": "Strutturare il contenuto in nuclei graduali, permettendo alla memoria di lavoro di elaborare e integrare ogni concetto prima di proseguire.",
             "correct": true,
-            "feedback": "✅ <strong>Esatto!</strong> Rispettare i limiti della memoria di lavoro garantisce il consolidamento nella memoria a lungo termine."
+            "feedback": "✅ <strong>Esatto!</strong> Rispettare i limiti della memoria di lavoro favorisce l'organizzazione degli schemi e il passaggio alla memoria a lungo termine."
           },
           {
-            "text": "Aggiungere musica ritmata in sottofondo per tenere sveglia l'attenzione del discente.",
+            "text": "Mantenere una densità elevata di nozioni ma aggiungere musica ritmata ed effetti visivi per sostenere la motivazione durante l'ascolto.",
             "correct": false,
-            "feedback": "❌ Non corretto: la musica aggiunge carico cognitivo estraneo."
+            "feedback": "❌ Non corretto: stimoli non pertinenti aumentano il carico cognitivo estraneo e peggiorano la comprensione."
           }
         ]
       },
       {
+        "id": "cm-06-riflessione-carico",
         "type": "reflection",
         "title": "6. Riflessione Metacognitiva: Il Tuo Carico Cognitivo",
         "badge": "Fase 1 · Diario Metacognitivo",
@@ -81,6 +87,7 @@
         "placeholder": "Annota qui la tua riflessione personale (viene salvata in automatico nel tuo browser)..."
       },
       {
+        "id": "cm-07-video-segmentazione",
         "type": "video",
         "title": "7. Video 2: Il Principio di Segmentazione (Microlearning)",
         "badge": "Pillola 2 · Mobile-First (9:16)",
@@ -90,12 +97,14 @@
         "isVertical": true
       },
       {
+        "id": "cm-08-quadro-segmentazione",
         "type": "text",
         "title": "8. Quadro Didattico: Il Principio di Segmentazione",
         "badge": "Fase 2 · Approfondimento Concettuale",
         "text": "<p><strong>Il Principio di Segmentazione (Segmenting Principle):</strong> Clark e Mayer dimostrano che le persone apprendono meglio quando una materia complessa è suddivisa in <em>brevi unità didattiche autonome (chunking)</em> fruite al ritmo controllato dal discente (<em>learner-paced</em>).</p><div class='callout-quote'>⏱️ <strong>Il potere del Microlearning:</strong> Permettere allo studente di decidere quando passare al blocco successivo offre il tempo indispensabile per elaborare ciascun concetto prima di accogliere nuove nozioni.</div>"
       },
       {
+        "id": "cm-09-flashcard-segmentazione",
         "type": "flashcard",
         "title": "9. Flashcard: Segmentazione & Chunking",
         "badge": "Fase 2 · Consolidamento Rapido",
@@ -104,6 +113,7 @@
         "tip": "Gira la flashcard per verificare il principio pedagogico del chunking."
       },
       {
+        "id": "cm-10-quiz-segmentazione",
         "type": "quiz",
         "title": "10. Quiz di Progettazione: Applicare la Segmentazione",
         "badge": "Fase 2 · Verifica Formativa",
@@ -127,6 +137,7 @@
         ]
       },
       {
+        "id": "cm-11-riflessione-chunking",
         "type": "reflection",
         "title": "11. Riflessione Metacognitiva: Scomporre la Complessità",
         "badge": "Fase 2 · Diario Metacognitivo",
@@ -134,6 +145,7 @@
         "placeholder": "Descrivi i tuoi 3 micro-chunk e la loro logica sequenziale..."
       },
       {
+        "id": "cm-12-video-coerenza",
         "type": "video",
         "title": "12. Video 3: Il Principio di Coerenza (Eliminare il Superfluo)",
         "badge": "Pillola 3 · Mobile-First (9:16)",
@@ -143,12 +155,14 @@
         "isVertical": true
       },
       {
+        "id": "cm-13-quadro-coerenza",
         "type": "text",
         "title": "13. Quadro Didattico: Il Principio di Coerenza",
         "badge": "Fase 3 · Approfondimento Concettuale",
         "text": "<p><strong>Il Principio di Coerenza (Coherence Principle):</strong> Clark e Mayer spiegano perché nei corsi e-learning è fondamentale eliminare grafica puramente decorativa, testi ridondanti e musiche di sottofondo inutili.</p><div class='callout-quote'>✂️ <strong>Eliminare gli stimoli estranei:</strong> Gli elementi visivi o sonori non pertinenti generano <em>carico cognitivo estraneo</em>, affaticando la mente dello studente e riducendo drasticamente la capacità di comprendere i contenuti centrali.</div>"
       },
       {
+        "id": "cm-14-flashcard-coerenza",
         "type": "flashcard",
         "title": "14. Flashcard: Il Principio di Coerenza",
         "badge": "Fase 3 · Consolidamento Rapido",
@@ -157,6 +171,7 @@
         "tip": "Gira la flashcard per analizzare il ruolo del carico cognitivo estraneo."
       },
       {
+        "id": "cm-15-quiz-coerenza",
         "type": "quiz",
         "title": "15. Quiz di Revisione Didattica: Applicare la Coerenza",
         "badge": "Fase 3 · Verifica Formativa",
@@ -180,6 +195,7 @@
         ]
       },
       {
+        "id": "cm-16-riflessione-coerenza",
         "type": "reflection",
         "title": "16. Riflessione Metacognitiva: Caccia al Carico Estraneo",
         "badge": "Fase 3 · Diario Metacognitivo",
@@ -187,6 +203,7 @@
         "placeholder": "Condividi la tua analisi critica..."
       },
       {
+        "id": "cm-17-completamento",
         "type": "completion",
         "title": "17. Completamento & Certificazione",
         "badge": "Traguardo Finale · Competenze Validate",
@@ -218,12 +235,14 @@
     ],
     "steps": [
       {
+        "id": "dino-01-scheda",
         "type": "text",
         "title": "1. Inquadramento Pedagogico & Scheda del Learning Object",
         "badge": "Fase 1 · Progettazione & Target",
-        "text": "<p>Benvenuto nel Learning Object <strong>Dai Fossili alle Piume</strong>, un percorso multimediale animato progettato per avvicinare i bambini alla paleontologia e alla teoria dell'evoluzione biologica.</p><div class='objectives-list-step'><div class='objective-item'><span class='bloom-tag'>Target & BES</span><span>Progettato per la <strong>scuola primaria (6–9 anni)</strong>, percorsi informali e allievi con <strong>Bisogni Educativi Speciali (BES)</strong>, grazie a video brevi, linguaggio chiaro ed empatia visiva.</span></div><div class='objective-item'><span class='bloom-tag'>Co-Design Artistico</span><span><strong>Progettazione didattica, storyboard e montaggio audio-video:</strong> Alberto Bedeschi (esame universitario UNIMORE, Prof. Poletti, 2021).<br><strong>Illustrazioni e sfondi originali disegnati a mano con Procreate:</strong> Zoe Pinzuti.</span></div><div class='objective-item'><span class='bloom-tag'>LMS Multi-Piattaforma</span><span>Validato su <strong>Moodle</strong> (ambiente completo con forum cooperativi) e su <strong>TalentLMS</strong> (ambiente lineare, immediato e accessibile da casa).</span></div></div><div class='callout-quote'>🦖 <strong>Approccio Didattico:</strong> Struttura lineare conforme agli indici di Brenda Laurel (frequenza e variabilità calibrate per l'età), arricchita da verifiche formative gamificate e attestato finale.</div>"
+        "text": "<p>Benvenuto nel Learning Object <strong>Dai Fossili alle Piume</strong>, un percorso multimediale animato progettato per avvicinare i bambini alla paleontologia e alla teoria dell'evoluzione biologica.</p><div class='objectives-list-step'><div class='objective-item'><span class='bloom-tag'>Target & BES</span><span>Progettato per la <strong>scuola primaria (6–9 anni)</strong>, percorsi informali e allievi con <strong>Bisogni Educativi Speciali (BES)</strong>, grazie a video brevi, linguaggio chiaro ed empatia visiva.</span></div><div class='objective-item'><span class='bloom-tag'>Co-Design Artistico</span><span><strong>Progettazione didattica, storyboard e montaggio audio-video:</strong> Alberto Bedeschi (esame universitario UNIMORE, Prof. Poletti, 2021).<br><strong>Illustrazioni e sfondi originali disegnati a mano con Procreate:</strong> Zoe Pinzuti.</span></div><div class='objective-item'><span class='bloom-tag'>LMS Multi-Piattaforma</span><span>Progettato per <strong>Moodle</strong> (ambiente completo con forum cooperativi) e per <strong>TalentLMS</strong> (ambiente lineare, immediato e accessibile da casa).</span></div></div><div class='callout-quote'>🦖 <strong>Approccio Didattico:</strong> Struttura lineare conforme agli indici di Brenda Laurel (frequenza e variabilità calibrate per l'età), arricchita da verifiche formative gamificate e attestato finale.</div>"
       },
       {
+        "id": "dino-02-cap1-video",
         "type": "video",
         "title": "2. Capitolo 1: Chi siamo noi dinosauri?",
         "badge": "Capitolo 1 · Video Animato (16:9)",
@@ -233,6 +252,7 @@
         "isVertical": false
       },
       {
+        "id": "dino-03-flashcard-fossili",
         "type": "flashcard",
         "title": "3. Flashcard: Come conosciamo i Dinosauri?",
         "badge": "Fase 2 · Consolidamento Concettuale",
@@ -241,6 +261,7 @@
         "tip": "Clicca sulla card per girarla e scoprire come si formano i fossili."
       },
       {
+        "id": "dino-04-quiz-fossili",
         "type": "quiz",
         "title": "4. Quiz: Alla Scoperta dei Fossili",
         "badge": "Verifica Capitolo 1",
@@ -264,6 +285,7 @@
         ]
       },
       {
+        "id": "dino-05-cap2-video",
         "type": "video",
         "title": "5. Capitolo 2: Che fine abbiamo fatto?",
         "badge": "Capitolo 2 · Video Animato (16:9)",
@@ -273,6 +295,7 @@
         "isVertical": false
       },
       {
+        "id": "dino-06-flashcard-ere",
         "type": "flashcard",
         "title": "6. Flashcard: Le Tre Ere del Mesozoico",
         "badge": "Fase 3 · Consolidamento Temporale",
@@ -281,6 +304,7 @@
         "tip": "Gira la card per memorizzare le tre epoche geologiche."
       },
       {
+        "id": "dino-07-quiz-estinzione",
         "type": "quiz",
         "title": "7. Quiz: Il Mistero dell'Estinzione",
         "badge": "Verifica Capitolo 2",
@@ -289,21 +313,22 @@
           {
             "text": "Un gigantesco meteorite e grandi cambiamenti climatici causarono l'estinzione di molte specie, ma alcuni sopravvissuti iniziarono a evolversi.",
             "correct": true,
-            "feedback": "🎉 <strong>Esatto!</strong> L'impatto e il clima spazzarono via molte specie, ma i sopravvissuti intrapresero un lungo cammino evolutivo."
+            "feedback": "🎉 <strong>Esatto!</strong> L'impatto e i cambiamenti del clima spazzarono via molte specie, ma i sopravvissuti intrapresero un lungo cammino evolutivo."
           },
           {
-            "text": "Tutti i dinosauri salirono su navicelle spaziali e lasciarono la Terra.",
+            "text": "Tutti i dinosauri si trasformarono all'improvviso in un solo giorno in grandi uccelli marini.",
             "correct": false,
-            "feedback": "❌ No: questa è solo fantascienza!"
+            "feedback": "❌ Non esattamente: l'evoluzione avviene molto lentamente nel corso di milioni di anni, non in un solo giorno."
           },
           {
-            "text": "Non cambiò assolutamente nulla e la Terra rimase identica a prima.",
+            "text": "Il clima rimase identico per milioni di anni e nessuna specie di dinosauro si estinse davvero.",
             "correct": false,
-            "feedback": "❌ No: il pianeta subì sconvolgimenti epocali."
+            "feedback": "❌ No: le prove nei fossili mostrano grandi sconvolgimenti ambientali e la scomparsa di moltissime specie."
           }
         ]
       },
       {
+        "id": "dino-08-cap3-video",
         "type": "video",
         "title": "8. Capitolo 3: Dinosauri Piumati",
         "badge": "Capitolo 3 · Video Animato (16:9)",
@@ -313,6 +338,7 @@
         "isVertical": false
       },
       {
+        "id": "dino-09-cap3-5-video",
         "type": "video",
         "title": "9. Capitolo 3.5: Focus Archaeopteryx",
         "badge": "Capitolo 3.5 · Video Animato (16:9)",
@@ -322,6 +348,7 @@
         "isVertical": false
       },
       {
+        "id": "dino-10-flashcard-piume",
         "type": "flashcard",
         "title": "10. Flashcard: A cosa servivano le Piume?",
         "badge": "Fase 4 · Principio Evolutivo",
@@ -330,6 +357,7 @@
         "tip": "Gira la card per verificare la vera funzione biologica originaria."
       },
       {
+        "id": "dino-11-quiz-archaeopteryx",
         "type": "quiz",
         "title": "11. Quiz: Le Abilità dell'Archaeopteryx",
         "badge": "Verifica Capitolo 3 & 3.5",
@@ -353,6 +381,7 @@
         ]
       },
       {
+        "id": "dino-12-cap4-video",
         "type": "video",
         "title": "12. Capitolo 4: Dai dinosauri agli uccelli",
         "badge": "Capitolo 4 · Video Animato (16:9)",
@@ -362,6 +391,7 @@
         "isVertical": false
       },
       {
+        "id": "dino-13-flashcard-volo",
         "type": "flashcard",
         "title": "13. Flashcard: Il Segreto del Volo",
         "badge": "Fase 5 · Anatomia Comparata",
@@ -370,6 +400,7 @@
         "tip": "Gira la card per ripassare gli adattamenti al volo."
       },
       {
+        "id": "dino-14-diario-esploratore",
         "type": "reflection",
         "title": "14. Diario dell'Esploratore: Uno Sguardo al Cielo",
         "badge": "Fase 6 · Attivazione Metacognitiva",
@@ -377,11 +408,12 @@
         "tip": "Scrivi una breve riflessione (almeno 15 caratteri) per condividere la tua scoperta scientifica e sbloccare l'attestato finale."
       },
       {
+        "id": "dino-15-completamento",
         "type": "completion",
         "title": "15. Missione Paleontologica Completata!",
         "badge": "Fase 7 · Traguardo Finale",
         "badgeImage": "moduli-formativi/corso-dinosauri-learning-object/badge_giovane_paleontologo.png",
-        "text": "<p>Congratulazioni! Hai completato l'intero Learning Object multimediale <strong>Dai Fossili alle Piume</strong>.</p><p>Hai scoperto come i dinosauri sono sopravvissuti, perché hanno sviluppato le prime piume e come l'Archaeopteryx rappresenti il ponte evolutivo verso gli uccelli che vediamo volare oggi intorno a noi.</p><div class='callout-quote'>🎓 <strong>Riconoscimento delle Competenze:</strong> Clicca sui pulsanti in basso per visualizzare e stampare l'<strong>Attestato di Giovane Paleontologo</strong> con il badge ufficiale disegnato da Zoe Pinzuti!</div>"
+        "text": "<p>Congratulazioni! Hai completato l'intero Learning Object multimediale <strong>Dai Fossili alle Piume</strong>.</p><p>Hai scoperto come i dinosauri sono sopravvissuti, perché hanno sviluppato le prime piume e come l'Archaeopteryx rappresenti il ponte evolutivo verso gli uccelli che vediamo volare oggi intorno a noi.</p><div class='callout-quote'>🎓 <strong>Riconoscimento delle Competenze:</strong> Clicca sui pulsanti in basso per visualizzare e stampare l'<strong>Attestato di Giovane Paleontologo</strong> con il badge disegnato da Zoe Pinzuti!</div>"
       }
     ]
   },
@@ -390,7 +422,7 @@
     "title": "Lavorare con l'AI: Prompting Efficace e Sicuro",
     "category": "Corporate AI Enablement & Game-Based Learning",
     "badge": "Modulo 3 · Game-Based Microlearning",
-    "badgeImage": "moduli-formativi/corso-clark-mayer/badge_certified_id.png",
+    "badgeImage": "assets/badge-ai.svg",
     "objectives": [
       {
         "bloom": "Applicare",
@@ -407,12 +439,14 @@
     ],
     "steps": [
       {
+        "id": "ai-01-intro-4-mattoni",
         "type": "text",
         "title": "1. Introduzione & Formula dei 4 Mattoni",
         "badge": "Livello 1 · Le 4 regole d'oro",
-        "text": "<p>Tutti oggi usiamo l'<strong>Intelligenza Artificiale</strong> al lavoro per risparmiare tempo, ma spesso otteniamo risposte generiche o rischiamo di esporre dati aziendali riservati.</p><p>Un prompt efficace si fonda sulla <strong>Formula dei 4 Mattoni</strong>:</p><ul><li><strong>1. Contesto:</strong> l'insieme delle informazioni di sfondo che spiegano la situazione e l'obiettivo.</li><li><strong>2. Ruolo:</strong> il punto di vista o la figura professionale che chiediamo all'AI di assumere.</li><li><strong>3. Formato:</strong> la struttura visiva in cui vogliamo ricevere l'output (es. elenco puntato, tabella).</li><li><strong>4. Vincoli:</strong> i limiti precisi da rispettare (lunghezza massima, tono di voce, uso esclusivo dei dati forniti).</li></ul><div class='callout-quote'>🎮 <strong>Vuoi provare la versione Game-Based completa a 28 blocchi?</strong> Puoi giocarla anche nel <a href='moduli-formativi/corso-ai-prompting/gioco-interattivo.html' target='_blank'>Simulatore Interattivo</a> o leggere lo <a href='moduli-formativi/corso-ai-prompting/storyboard-ai-prompting.html'>Storyboard integrale</a>.</div>"
+        "text": "<p>Tutti oggi usiamo l'<strong>Intelligenza Artificiale</strong> al lavoro per risparmiare tempo, ma spesso otteniamo risposte generiche o rischiamo di esporre dati aziendali riservati.</p><p>Un prompt efficace si fonda sulla <strong>Formula dei 4 Mattoni</strong>:</p><ul><li><strong>1. Contesto:</strong> l'insieme delle informazioni di sfondo che spiegano la situazione e l'obiettivo.</li><li><strong>2. Ruolo:</strong> il punto di vista o la figura professionale che chiediamo all'AI di assumere.</li><li><strong>3. Formato:</strong> la struttura visiva in cui vogliamo ricevere l'output (es. elenco puntato, tabella).</li><li><strong>4. Vincoli:</strong> i limiti precisi da rispettare (lunghezza massima, tono di voce, uso esclusivo dei dati forniti).</li></ul><div class='callout-quote'>🎮 <strong>Vuoi provare la versione completa del gioco?</strong> Puoi giocarla anche nel <a href='moduli-formativi/corso-ai-prompting/gioco-interattivo.html' target='_blank'>Simulatore Interattivo</a> o leggere lo <a href='moduli-formativi/corso-ai-prompting/storyboard-ai-prompting.html'>Storyboard integrale</a>.</div>"
       },
       {
+        "id": "ai-02-flashcard-4-mattoni",
         "type": "flashcard",
         "title": "2. Flashcard: I 4 Mattoni del Prompt",
         "badge": "Livello 1 · Richiamo Attivo",
@@ -421,69 +455,97 @@
         "tip": "Gira la card per consolidare i due mattoni finali della formula."
       },
       {
+        "id": "ai-03-quiz-4-mattoni",
         "type": "quiz",
         "title": "3. Verifica: Costruire la Sequenza Corretta",
         "badge": "Livello 1 · Verifica Formativa",
         "question": "Quale tra questi prompt applica in modo completo la Formula dei 4 Mattoni (Contesto + Ruolo + Formato + Vincoli)?",
         "options": [
           {
-            "text": "Scrivi una presentazione sui risultati del trimestre.",
+            "text": "Devo presentare i risultati trimestrali al team la prossima settimana. Prepara una scaletta in 3 punti che riassuma i temi principali dell'incontro.",
             "correct": false,
-            "feedback": "❌ Troppo vago: mancano ruolo, formato e vincoli; l'AI produrrà un testo generico."
+            "feedback": "❌ Quasi completo: contiene contesto e formato (scaletta in 3 punti), ma mancano il ruolo professionale e i vincoli di lunghezza e tono."
           },
           {
-            "text": "Devo presentare i risultati trimestrali al team (Contesto). Agisci come esperto di comunicazione interna (Ruolo). Prepara una scaletta in 3 punti (Formato). Non superare 150 parole e usa un tono motivante (Vincoli).",
+            "text": "Devo presentare i risultati del trimestre al mio team operativo. Agisci come specialista di comunicazione interna, scrivi una scaletta in 3 punti chiave e resta entro 150 parole con tono chiaro e concreto.",
             "correct": true,
-            "feedback": "✅ <strong>Esatto!</strong> Tutti i 4 mattoni sono presenti e guidano l'AI verso un risultato mirato fin dal primo tentativo."
+            "feedback": "✅ <strong>Esatto!</strong> Integra in modo naturale tutti e quattro gli elementi: contesto operativo, ruolo, formato e vincoli misurabili."
           },
           {
-            "text": "Fammi un riassunto veloce di tutto quello che sai sulla comunicazione aziendale.",
+            "text": "Agisci come specialista di comunicazione interna e scrivimi un testo motivante per il team aziendale, restando entro 150 parole senza usare gergo tecnico.",
             "correct": false,
-            "feedback": "❌ Non contestualizzato all'obiettivo operativo."
+            "feedback": "❌ Incompleto: definisce ruolo e vincoli, ma non precisa il contesto concreto (risultati trimestrali) né il formato richiesto."
           }
         ]
       },
       {
+        "id": "ai-04-sicurezza-shadow-ai",
         "type": "text",
         "title": "4. Sicurezza dei Dati, Shadow AI & Allucinazioni",
         "badge": "Livello 2 · Quando condividere dati?",
-        "text": "<p>Uno studio della <strong>Harvard Business School</strong> e del <strong>MIT</strong> ha dimostrato che chi usa l'AI con il 'pilota automatico' commette il <strong>19% di errori in più</strong> nei compiti complessi.</p><ul><li><strong>Shadow AI & GDPR:</strong> caricare file con nomi, email o dati finanziari su siti AI gratuiti o su account personali (anche a pagamento) espone l'azienda a violazioni di sicurezza.</li><li><strong>Anonimizzazione preventiva:</strong> sostituisci sempre i nomi reali con sigle generiche come <code>[CLIENTE A]</code> prima di inviare il prompt.</li><li><strong>Grounding contro le allucinazioni:</strong> vincola l'AI a usare <em>esclusivamente il testo fornito</em> e verifica sempre statistiche e fonti.</li></ul>"
+        "text": "<p>In uno studio sul campo condotto da ricercatori della <strong>Harvard Business School</strong>, del <strong>MIT</strong> e di <strong>BCG</strong> (<em>Dell’Acqua et al., 2023, Navigating the Jagged Technological Frontier</em>), sui compiti fuori dai limiti affidabili del modello chi si è affidato all’AI senza verifica critica ha avuto circa <strong>19 punti percentuali in meno</strong> di probabilità di produrre una soluzione corretta rispetto a chi lavorava senza AI.</p><ul><li><strong>Shadow AI &amp; GDPR:</strong> caricare file con nomi, email o dati finanziari su servizi esterni non autorizzati o su account personali espone l’azienda a rischi di riservatezza.</li><li><strong>Anonimizzazione preventiva:</strong> sostituisci sempre i nomi reali con sigle generiche come <code>[CLIENTE A]</code> prima di inviare il prompt.</li><li><strong>Grounding contro le allucinazioni:</strong> vincola l’AI a usare <em>esclusivamente il testo fornito</em> e verifica sempre cifre, citazioni e fonti.</li></ul>"
       },
       {
+        "id": "ai-05-scenario-andrea",
         "type": "game",
         "title": "5. Scenario Decisionale: Il Caso di Andrea (Ufficio Acquisti)",
         "badge": "Livello 3 · Applicazione Situazionale",
         "scenario": "🎯 <strong>Scenario Aziendale:</strong> Andrea lavora nel team Acquisti e domani deve presentare un confronto tra le offerte economiche di tre nuovi fornitori strategici. Nei PDF originali compaiono nomi dei referenti, contatti diretti e clausole di riservatezza. Qual è il modo corretto di procedere?",
         "options": [
           {
-            "text": "A) Caricare i tre PDF originali su un sito gratuito trovato online che confronta i documenti in automatico.",
+            "text": "A) Caricare i tre PDF completi sul proprio account personale di un assistente AI esterno, per ottenere in pochi minuti un confronto rapido prima della riunione.",
             "correct": false,
-            "feedback": "❌ <strong>Grave rischio Shadow AI:</strong> espone dati personali e segreti contrattuali su un server esterno non autorizzato."
+            "feedback": "❌ <strong>Rischio Shadow AI:</strong> anche con un account personale o a pagamento, caricare dati riservati e contatti di terzi fuori dagli strumenti aziendali approvati espone informazioni sensibili."
           },
           {
-            "text": "B) Usare l'assistente AI aziendale approvato, incollando solo i dati tecnici ed economici anonimizzati (Fornitore A, B e C) e chiedendo una tabella basata solo sul testo fornito.",
+            "text": "B) Usare l’assistente AI aziendale approvato, incollando solo i parametri tecnici ed economici anonimizzati (Fornitore A, B e C) e chiedendo una tabella basata solo sul testo fornito.",
             "correct": true,
-            "feedback": "🎉 <strong>Scelta ottimale!</strong> Protegge la riservatezza (anonimizzazione + ambiente aziendale) ed evita allucinazioni grazie al Grounding sul testo."
+            "feedback": "🎉 <strong>Scelta ottimale!</strong> Unisce ambiente autorizzato, anonimizzazione dei dati sensibili e grounding esclusivo sui dati reali delle offerte."
           },
           {
-            "text": "C) Chiedere all'AI pubblica senza allegare nulla: 'Dimmi quali sono i migliori fornitori e quanto costano', fidandosi dei prezzi generati.",
+            "text": "C) Usare l’assistente AI aziendale approvato senza inserire i PDF riservati, chiedendogli di stimare prezzi medi di mercato e condizioni tipiche per ciascun fornitore.",
             "correct": false,
-            "feedback": "❌ <strong>Rischio allucinazioni:</strong> l'AI inventerebbe prezzi non corrispondenti alle offerte reali."
+            "feedback": "❌ <strong>Rischio allucinazioni:</strong> l’ambiente è sicuro, ma senza i dati reali l’AI produce stime generiche che non corrispondono alle offerte ricevute."
           }
         ]
       },
       {
+        "id": "ai-06-laboratorio-prompt",
         "type": "reflection",
         "title": "6. Laboratorio Pratico: Scrivi il Tuo Prompt",
         "badge": "Livello 3 · Produzione Autonoma",
-        "prompt": "✍️ <strong>Tocca a te!</strong> Devi inviare una mail a tutto il tuo team per invitarli a un corso di aggiornamento di 2 ore previsto per venerdì, spiegando perché è utile. Scrivi qui sotto il prompt che daresti all'AI includendo <strong>Contesto, Ruolo, Formato e Vincoli</strong>:",
-        "placeholder": "Scrivi qui il tuo prompt strutturato..."
+        "prompt": "✍️ <strong>Tocca a te!</strong> Devi inviare una mail al tuo team per invitarlo a un corso di aggiornamento di 2 ore previsto per venerdì, spiegando perché è utile. Scrivi qui sotto il prompt che daresti all’AI, poi controllalo con la rubrica di autovalutazione qui sotto:",
+        "placeholder": "Scrivi qui il tuo prompt strutturato...",
+        "rubric": [
+          {
+            "id": "contesto",
+            "label": "Contesto esplicito",
+            "hint": "Sono indicati destinatari (team), durata (2 ore), giorno (venerdì) e scopo della comunicazione?"
+          },
+          {
+            "id": "ruolo",
+            "label": "Ruolo definito",
+            "hint": "È chiaro da quale prospettiva professionale l’AI deve scrivere (es. responsabile formazione o comunicazione interna)?"
+          },
+          {
+            "id": "formato",
+            "label": "Formato dell’output",
+            "hint": "Hai chiesto una struttura precisa (es. oggetto + corpo mail breve con 3 punti chiave)?"
+          },
+          {
+            "id": "vincoli",
+            "label": "Vincoli e sicurezza",
+            "hint": "Sono presenti limiti concreti (lunghezza, tono, assenza di dati personali reali o riferimenti inventati)?"
+          }
+        ],
+        "workedExample": "<p><strong>Esempio completo (con commento):</strong></p><blockquote>«Devo invitare il mio team operativo a un corso di aggiornamento di 2 ore previsto per venerdì alle 10:00 sui nuovi flussi documentali. Agisci come specialista di comunicazione interna. Scrivi una bozza email con: 1 oggetto chiaro e corpo diviso in apertura, 3 benefici concreti e invito finale a confermare presenza. Resta entro 130 parole, usa un tono diretto e collaborativo, non inserire link, nomi reali o date non fornite.»</blockquote><ul><li><strong>Perché funziona:</strong> contiene tutti e 4 i mattoni senza ambiguità ed evita che l’AI inventi dettagli mancanti.</li><li><strong>Nota:</strong> questa scheda non usa una valutazione AI automatica — rivedi il tuo testo usando la rubrica qui sopra e modificalo finché non soddisfa tutti i criteri.</li></ul>"
       },
       {
+        "id": "ai-07-completamento",
         "type": "completion",
         "title": "7. Percorso Completato!",
         "badge": "Traguardo Finale · AI Co-Pilot",
-        "badgeImage": "moduli-formativi/corso-clark-mayer/badge_certified_id.png",
+        "badgeImage": "assets/badge-ai.svg",
         "text": "<p>Complimenti! Hai completato il percorso <strong>Lavorare con l'AI: Prompting Efficace e Sicuro</strong>. Ricorda che l'Intelligenza Artificiale dà il meglio solo quando a guidarla c'è il tuo pensiero critico.</p>"
       }
     ]

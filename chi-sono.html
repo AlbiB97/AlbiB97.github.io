@@ -1,212 +1,98 @@
-<!DOCTYPE html>
-<html lang="it">
+<!doctype html>
+<html lang="it" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chi sono &amp; visione | Alberto Bedeschi</title>
-  <meta name="description" content="Profilo e percorso di Alberto Bedeschi: scienze dell'educazione, interesse per l'evoluzione dell'IA, media literacy e ricerca sociale sul ritiro giovanile.">
-  <meta name="author" content="Alberto Bedeschi">
-  <meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
-  <meta property="og:type" content="profile">
-  <meta property="og:locale" content="it_IT">
-  <meta property="og:site_name" content="Alberto Bedeschi — Portfolio">
-  <meta property="og:title" content="Chi sono | Alberto Bedeschi">
-  <meta property="og:description" content="Il punto di contatto tra pedagogia, tecnologie digitali e contesti sociali.">
-  <meta property="og:image" content="https://albib97.github.io/og-card.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://albib97.github.io/og-card.png">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="styles.css?v=20261119b">
-  <script>(function(){var d=document.documentElement,t;d.classList.add('js');try{t=localStorage.getItem('ab-theme')}catch(e){}if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t)})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chi sono · Alberto Bedeschi</title>
+<meta name="description" content="Percorso di Alberto Bedeschi tra Instructional Design, Digital Learning, Media Education e innovazione tecnologica.">
+<meta name="theme-color" content="#0e211f">
+<meta property="og:title" content="Chi sono · Alberto Bedeschi">
+<meta property="og:description" content="Percorso di Alberto Bedeschi tra Instructional Design, Digital Learning, Media Education e innovazione tecnologica.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Alberto Bedeschi · Portfolio">
+<meta property="og:url" content="https://albib97.github.io/chi-sono.html">
+<meta property="og:image" content="https://albib97.github.io/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chi sono · Alberto Bedeschi">
+<meta name="twitter:description" content="Percorso di Alberto Bedeschi tra Instructional Design, Digital Learning, Media Education e innovazione tecnologica.">
+<meta name="twitter:image" content="https://albib97.github.io/og-card.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script>
+try{if(localStorage.getItem('ab-theme')==='light')document.documentElement.dataset.theme='light'}catch{}
+</script>
+<!--PLAYER-->
+<link rel="stylesheet" href="design.css">
+<script src="portfolio.js" defer></script>
 </head>
-<body>
-  <a class="skip-link" href="#main">Salta al contenuto</a>
-
-  <header class="site-header">
-    <div class="container nav-wrapper">
-      <a href="index.html" class="brand" aria-label="Alberto Bedeschi, torna alla Home">
-        <span class="brand-mark" aria-hidden="true">AB</span>
-        <span class="brand-text">
-          <span class="brand-name">Alberto Bedeschi</span>
-          <span class="brand-role" data-i18n="brand.role">Progettista Formativo Digitale</span>
-        </span>
-      </a>
-      <nav id="site-nav" class="site-nav" aria-label="Navigazione principale">
-        <ul class="nav-menu">
-          <li><a href="index.html" data-i18n="nav.home">Home</a></li>
-          <li><a href="chi-sono.html" aria-current="page" data-i18n="nav.about">Chi sono</a></li>
-          <li><a href="lms.html" data-i18n="nav.lms">Piattaforma LMS</a></li>
-          <li><a href="progetti.html" data-i18n="nav.projects">Casi studio</a></li>
-          <li><a href="profilo.html" data-i18n="nav.cv">Curriculum</a></li>
-          <li><a href="mailto:alberto.bedeschi97@gmail.com" class="btn btn-primary btn-sm nav-cta" data-contact-trigger data-i18n="nav.cta">Scrivimi</a></li>
-        </ul>
-      </nav>
-      <div class="nav-actions">
-        <a href="https://www.linkedin.com/in/alberto-bedeschi" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Profilo LinkedIn" title="LinkedIn">
-          <svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg>
-        </a>
-        <button class="icon-btn lang-toggle" type="button" data-lang-toggle aria-label="Switch language to English" title="Switch language (IT / EN)">EN</button>
-        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Attiva tema scuro">
-          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
-          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
-        </button>
-        <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Apri menu">
-          <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main id="main">
-    <section class="page-intro">
-      <div class="container reveal">
-        <div class="intro-tag" data-i18n="about.tag">Percorso &amp; prospettiva</div>
-        <h1 class="intro-title" data-i18n-html="about.title">Esploro il punto di contatto tra <em>pedagogia</em>, tecnologie digitali e contesti sociali.</h1>
-        <p class="intro-lead" data-i18n-html="about.lead">
-          Mi chiamo <strong>Alberto Bedeschi</strong>. Ho conseguito la Laurea con 100/110 in <em>Digital Education</em> (L-19) e sto proseguendo gli studi con la Laurea Magistrale in <em>Teorie e Metodi del Digital Learning</em> (LM-93) presso UNIMORE. Credo che gli strumenti tecnologici abbiano un valore reale solo quando poggiano su una chiara consapevolezza pedagogica e sull'ascolto dei bisogni delle persone.
-        </p>
-      </div>
-    </section>
-
-    <section class="section-tight">
-      <div class="container">
-        <article class="essay-block reveal">
-          <div class="essay-eyebrow" data-i18n="about.e1.eyebrow">Tecnologia &amp; apprendimento</div>
-          <h2 class="essay-title" data-i18n="about.e1.title">Curiosità per l'IA: comprendere i meccanismi per applicarli con giudizio</h2>
-          <div class="essay-body">
-            <p data-i18n="about.e1.p1">
-              Seguo con vivo interesse l'evoluzione dell'Intelligenza Artificiale. Non mi limito a usare gli strumenti come semplici "scatole nere", ma cerco di comprenderne il funzionamento di base, le opportunità e i limiti:
-            </p>
-            <ul class="essay-bullets">
-              <li data-i18n-html="about.e1.b1">
-                <strong>I modelli linguistici (LLM):</strong> studio come funzionano le finestre di contesto, le tecniche di prompt strutturato e l'estrazione ancorata alle fonti (<em>grounding</em>). Mi interessa capire come valutare la qualità delle risposte negli agenti conversazionali, come ho fatto durante il controllo del tutor <em>Arianna</em> in Skilla.
-              </li>
-              <li data-i18n-html="about.e1.b2">
-                <strong>Uno sguardo alle nuove prospettive:</strong> seguo con curiosità il dibattito su come potrebbero evolvere i modelli di IA nei prossimi anni, riflettendo su come questi cambiamenti potranno trasformare il nostro modo di studiare e di interagire con la conoscenza.
-              </li>
-              <li data-i18n-html="about.e1.b3">
-                <strong>Applicazione concreta:</strong> uso questi strumenti per risolvere problemi pratici di studio e di lavoro, ad esempio riorganizzare documentazione complessa e renderla facilmente consultabile a partire da fonti verificate (con NotebookLM) o impostare bozze di microlearning.
-              </li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="essay-block reveal">
-          <div class="essay-eyebrow" data-i18n="about.e2.eyebrow">Scienze dell'educazione &amp; sociale</div>
-          <h2 class="essay-title" data-i18n="about.e2.title">Lo sguardo pedagogico: media literacy e nuove fragilità</h2>
-          <div class="essay-body">
-            <p data-i18n="about.e2.p1">
-              La mia formazione universitaria nasce nelle scienze dell'educazione. Per questo considero fondamentale guardare sempre all'impatto che gli ambienti digitali hanno sul benessere delle persone e sui legami sociali:
-            </p>
-            <ul class="essay-bullets">
-              <li data-i18n-html="about.e2.b1">
-                <strong>Ritiro sociale e Hikikomori:</strong> ho dedicato la mia tesi di laurea all'analisi multidimensionale dell'isolamento giovanile contemporaneo. La ricerca va oltre i soli aspetti clinici ed esplora il valore della narrazione e l'uso del medium digitale e videoludico non come chiusura, ma come possibile ponte relazionale di ascolto e riaggancio.
-              </li>
-              <li data-i18n-html="about.e2.b2">
-                <strong>Media literacy e benessere digitale:</strong> mi interessano le culture giovanili di rete, la prevenzione del cyberbullismo e la gestione del sovraccarico informativo, per aiutare studenti e lavoratori a costruire un rapporto più sano ed equilibrato con i dispositivi.
-              </li>
-              <li data-i18n-html="about.e2.b3">
-                <strong>Inclusione e accessibilità (WCAG):</strong> cerco di applicare sempre i principi di accessibilità, perché i materiali didattici digitali siano chiari, leggibili e fruibili senza barriere cognitive o visive.
-              </li>
-            </ul>
-
-            <details class="thesis-preview">
-              <summary data-i18n-html="about.thesis.summary">Approfondisci la tesi (100/110): dal medium videoludico al Game-Based Learning</summary>
-              <div class="thesis-preview-body">
-                <p data-i18n-html="about.thesis.p">
-                  In <em>«Hikikomori: un'analisi multidimensionale»</em> (UNIMORE, 2025) ho analizzato come il videogioco offra uno <strong>spazio protetto d'errore</strong>, feedback formativo immediato e senso di agency: esattamente le leve pedagogiche che applico oggi nella progettazione di corsi e-learning e percorsi di Game-Based Learning.
-                </p>
-                <a href="scheda_tesi_hikikomori.html" class="btn btn-secondary btn-sm">
-                  <svg class="icon" aria-hidden="true"><use href="#i-file-text"></use></svg>
-                  <span data-i18n="about.thesis.btn">Apri la Scheda Sintetica della Tesi (stampabile PDF)</span>
-                </a>
-              </div>
-            </details>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section-tight" aria-labelledby="competenze-title">
-      <div class="container">
-        <h2 class="section-label" id="competenze-title" data-i18n="about.skills.label">Aree di competenza e interesse</h2>
-        <div class="skills-cards-grid reveal-stagger">
-          <div class="skill-pill-card">
-            <span class="fact-icon"><svg class="icon" aria-hidden="true"><use href="#i-cap"></use></svg></span>
-            <h3 data-i18n="about.s1.title">Formazione &amp; studi</h3>
-            <p data-i18n-html="about.s1.text">Laurea triennale L-19 (100/110) e percorso magistrale in corso in <em>Teorie e Metodi del Digital Learning</em> (LM-93) presso UNIMORE.</p>
-          </div>
-          <div class="skill-pill-card">
-            <span class="fact-icon"><svg class="icon" aria-hidden="true"><use href="#i-cpu"></use></svg></span>
-            <h3 data-i18n="about.s2.title">Strumenti digitali &amp; IA</h3>
-            <p data-i18n="about.s2.text">Prompting ragionato, controllo qualità di assistenti formativi, gestione documentale con NotebookLM e Google Workspace.</p>
-          </div>
-          <div class="skill-pill-card">
-            <span class="fact-icon terra"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></span>
-            <h3 data-i18n="about.s3.title">Progettazione didattica</h3>
-            <p data-i18n="about.s3.text">Microlearning a piccoli blocchi, game-based learning (Gamindo Builder), accessibilità WCAG e impostazione di percorsi e-learning (Moodle).</p>
-          </div>
-          <div class="skill-pill-card">
-            <span class="fact-icon"><svg class="icon" aria-hidden="true"><use href="#i-map"></use></svg></span>
-            <h3 data-i18n="about.s4.title">Mappatura &amp; organizzazione</h3>
-            <p data-i18n="about.s4.text">Mappe interattive per il territorio (Google My Maps), gestione di cartelle condivise (Drive) e rendicontazione su gestionali (Gecos).</p>
-          </div>
-          <div class="skill-pill-card">
-            <span class="fact-icon terra"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg></span>
-            <h3 data-i18n="about.s5.title">Educazione &amp; relazione</h3>
-            <p data-i18n="about.s5.text">Approfondimento sul ritiro sociale (Hikikomori), ascolto attivo, media literacy, prevenzione del cyberbullismo e lavoro d'équipe.</p>
-          </div>
-        </div>
-
-        <div class="cta-row center mt-lg reveal">
-          <a href="lms.html" class="btn btn-primary" data-i18n-html="about.cta.lms">Prova la piattaforma LMS <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
-          <a href="progetti.html" class="btn btn-secondary" data-i18n="about.cta.projects">Vedi i casi studio</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-inner">
-        <div class="footer-brand">
-          <span class="brand-mark" aria-hidden="true">AB</span>
-          <h2>Alberto Bedeschi</h2>
-          <p data-i18n="footer.bio">Progettista formativo digitale e studente magistrale in Teorie e Metodi del Digital Learning (LM-93).</p>
-        </div>
-        <div class="footer-col">
-          <h3 data-i18n="footer.explore">Esplora</h3>
-          <ul>
-            <li><a href="chi-sono.html" data-i18n="nav.about">Chi sono</a></li>
-            <li><a href="lms.html" data-i18n="nav.lms">Piattaforma LMS</a></li>
-            <li><a href="progetti.html" data-i18n="footer.projects">Casi studio &amp; progetti</a></li>
-            <li><a href="profilo.html" data-i18n="nav.cv">Curriculum</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h3 data-i18n="footer.contacts">Contatti</h3>
-          <ul>
-            <li><a href="mailto:alberto.bedeschi97@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg>alberto.bedeschi97@gmail.com</a></li>
-            <li><a href="tel:+393405888657"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg>340 588 8657</a></li>
-            <li><a href="https://www.linkedin.com/in/alberto-bedeschi" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg>LinkedIn</a></li>
-            <li><span><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg><span data-i18n="footer.location">Reggio Emilia · Automunito</span></span></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-copy">
-        <span>© <span data-year>2026</span> Alberto Bedeschi</span>
-        <span data-i18n="footer.tagline">Spazio professionale e didattico</span>
-      </div>
-    </div>
-  </footer>
-
-  <script src="main.js?v=20261119"></script>
-  <script src="i18n.js?v=20261119"></script>
-</body>
-</html>
+<body class="selva">
+<a class="jump" href="#main"><span data-en="Skip to content">Vai al contenuto</span></a>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="ab-out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></symbol>
+<symbol id="ab-download" viewBox="0 0 24 24"><path d="M12 2V15m-6-6 6 6 6-6M3 16v5h18v-5"/></symbol>
+<symbol id="ab-down" viewBox="0 0 24 24"><path d="M12 3v17M5 13l7 7 7-7"/></symbol>
+<symbol id="ab-up" viewBox="0 0 24 24"><path d="M12 21V4m7 7-7-7-7 7"/></symbol>
+<symbol id="ab-moon" viewBox="0 0 24 24"><path d="M20.9 14.2A9.1 9.1 0 0 1 9.8 3.1a9.1 9.1 0 1 0 11.1 11.1Z"/></symbol>
+<symbol id="ab-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></symbol>
+<symbol id="ab-menu" viewBox="0 0 24 24"><path d="M2 7h20M2 16h20"/></symbol>
+<symbol id="ab-list" viewBox="0 0 24 24"><path d="M7 5h15M7 12h15M7 19h15M2 5h.5M2 12h.5M2 19h.5"/></symbol>
+<symbol id="ab-tree" viewBox="0 0 24 24"><path d="M12 22V6m0 8L5 9m7 9 7-7"/><circle cx="5" cy="7" r="2"/><circle cx="12" cy="4" r="2"/><circle cx="19" cy="9" r="2"/></symbol>
+<symbol id="ab-close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+</defs></svg>
+<header class="mast">
+<div class="bar">
+<a class="identity" href="index.html"><span class="mark" aria-hidden="true">AB</span>Alberto Bedeschi</a>
+<nav id="links" aria-label="Menu">
+<a href="index.html#innovazione">AI &amp; Innovation</a>
+<a href="index.html#lab">Learning Lab</a>
+<a href="index.html#progetti"><span data-en="Projects">Progetti</span></a>
+<a href="index.html#percorso"><span data-en="About">Percorso</span></a>
+<a href="index.html#contatti"><span data-en="Contact">Contatti</span></a>
+<a class="cv" href="Alberto_Bedeschi_CV.pdf" download><span data-en="CV (IT)">Scarica CV</span> <svg aria-hidden="true" class="pic"><use href="#ab-download"/></svg></a>
+</nav>
+<div class="tools">
+<button id="lang" lang="en" aria-label="English">EN</button>
+<button id="theme" data-label="Tema scuro|Dark mode" aria-label="Tema scuro" aria-pressed="false"><svg aria-hidden="true" class="pic"><use href="#ab-moon"/></svg> <svg aria-hidden="true" class="pic"><use href="#ab-sun"/></svg></button>
+<button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg aria-hidden="true" class="pic"><use href="#ab-menu"/></svg> <svg aria-hidden="true" class="pic"><use href="#ab-close"/></svg></button>
+</div></div></header>
+<main id="main" class="standalone"><section id="percorso" class="chapter about" aria-labelledby="bio-title">
+<div class="wrap">
+<div class="about-top">
+<div><p class="eyebrow"><span data-en="About me">Il mio percorso</span></p>
+<h1 id="bio-title"><span data-en="Technology">Tecnologia e</span><br><em><span data-en="and people">dimensione umana</span></em></h1></div>
+<div>
+<p><span data-en="Media Education is the thread connecting my background, from my undergraduate thesis on youth social withdrawal and digital media to my master’s degree in Digital Learning. As an Instructional Designer, I build clear, accessible courses that help people use and evaluate technology critically.">La Media Education è il filo che collega il mio percorso: dalla tesi triennale sul ritiro sociale giovanile e i media digitali fino alla magistrale in Digital Learning. Come Instructional Designer progetto corsi chiari e accessibili, per aiutare le persone a usare e valutare le tecnologie con spirito critico.</span></p>
+<p><span data-en="Alongside digital learning, I explore technological innovation and applied AI hands-on: from using NotebookLM on real documents to building prototypes with AI agents, such as Radura LMS and this portfolio, and collaborating on Bazzite Companion.">Accanto alla formazione digitale, coltivo l’innovazione tecnologica e l’IA applicata come laboratorio pratico: dall’uso personale di NotebookLM ai prototipi realizzati insieme ad agenti IA, come Radura LMS e questo portfolio, fino alla collaborazione su Bazzite Companion.</span></p>
+<a class="underline" href="scheda_tesi_hikikomori.html"><span data-en="My thesis on social withdrawal (IT)">La mia tesi sul ritiro sociale</span> <svg aria-hidden="true" class="pic"><use href="#ab-out"/></svg></a>
+</div></div>
+<div class="history" id="curriculum">
+<div><h3><span data-en="Experience">Esperienza</span></h3>
+<article><p class="caption"><span data-en="April – July 2026">Aprile – Luglio 2026</span></p><h4>Accento</h4>
+<p><span data-en="Community educator in Reggio Emilia. Supporting families and social services, mapping local resources with Google My Maps and using NotebookLM personally to consult procedures and agreements.">Educatore territoriale a Reggio Emilia. Affiancamento di famiglie e servizi sociali, mappatura delle risorse locali con Google My Maps e uso personale di NotebookLM per consultare protocolli e convenzioni.</span></p></article>
+<article><p class="caption"><span data-en="April – August 2025">Aprile – Agosto 2025</span></p><h4>Skilla</h4>
+<p><span data-en="300-hour curricular internship in Digital Learning. Storyboard review, quiz authoring, accessibility checks, translation prep, chatbot prompt testing and ideation discussions for the AI tutor Arianna. Final assessment “Excellent”.">Tirocinio curriculare di 300 ore nel Digital Learning. Revisione di storyboard, scrittura quiz, controllo accessibilità, preparazione materiali per traduzioni, test di prompt su chatbot e partecipazione all’ideazione del tutor IA Arianna. Valutazione finale «Ottimo».</span></p></article></div>
+<div><h3><span data-en="Education">Formazione</span></h3>
+<article><p class="caption"><span data-en="2026 – Present">2026 – In corso</span></p><h4><span data-en="Digital Learning Theories and Methods">Teorie e metodologie del Digital Learning</span></h4><p><span data-en="Master’s degree in progress, University of Modena and Reggio Emilia.">Laurea magistrale LM-93, Università degli Studi di Modena e Reggio Emilia.</span></p></article>
+<article><p class="caption">2025</p><h4>Digital Education</h4><p><span data-en="Bachelor’s degree, University of Modena and Reggio Emilia. Final grade 100/110.">Laurea triennale L-19, Università degli Studi di Modena e Reggio Emilia. Voto 100/110.</span></p></article></div>
+</div>
+<div class="skills"><p><b><span data-en="Tools">Strumenti</span></b> <span>Gemini, ChatGPT, NotebookLM, Codex, Antigravity, Gamindo Builder, TalentLMS, Linux, Kdenlive</span></p>
+<p><b><span data-en="Languages">Lingue</span></b> <span data-en="Native Italian · English B2 · Spanish B1">Italiano madrelingua · Inglese B2 · Spagnolo B1</span></p></div>
+<a href="Alberto_Bedeschi_CV.pdf" class="pill primary" download><span data-en="Download CV (IT)">Scarica il curriculum</span> <svg aria-hidden="true" class="pic"><use href="#ab-download"/></svg></a>
+</div></section>
+</main><footer id="contatti" class="contact">
+<div class="wrap">
+<div><p class="eyebrow"><span data-en="Contact">Contatti</span></p>
+<h2><span data-en="Let’s talk">Parliamone</span><em>.</em></h2>
+<p><span data-en="I’m looking for roles in Instructional Design and Digital Learning, with room for technological innovation, digitalisation and applied AI, preferably remote or hybrid.">Cerco opportunità come Instructional Designer e nel Digital Learning, con spazio per innovazione tecnologica, digitalizzazione e IA applicata, preferibilmente da remoto o in modalità ibrida.</span></p>
+</div>
+<div class="addresses">
+<a class="underline" href="mailto:alberto.bedeschi97@gmail.com">alberto.bedeschi97@gmail.com <svg aria-hidden="true" class="pic"><use href="#ab-out"/></svg></a>
+<a class="underline" href="https://www.linkedin.com/in/alberto-bedeschi">LinkedIn <svg aria-hidden="true" class="pic"><use href="#ab-out"/></svg></a>
+<a class="underline" href="Alberto_Bedeschi_CV.pdf" download><span data-en="Download CV in Italian">Scarica il CV in PDF</span> <svg aria-hidden="true" class="pic"><use href="#ab-download"/></svg></a>
+</div>
+<div class="colophon"><span>© Alberto Bedeschi</span><button class="motion" aria-pressed="false"><span data-en="Reduce motion">Riduci movimento</span></button>
+<a href="#main"><span data-en="Back to top">Torna su</span> <svg aria-hidden="true" class="pic"><use href="#ab-up"/></svg></a></div>
+</div>
+</footer></body></html>

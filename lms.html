@@ -1,356 +1,500 @@
-<!DOCTYPE html>
-<html lang="it">
+<!doctype html>
+<html lang="it" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Piattaforma LMS &amp; Gestore Pillole | Alberto Bedeschi</title>
-  <meta name="description" content="Ambiente di apprendimento microlearning: simulatore LMS con sblocco sequenziale automatico, player studenti e authoring tool per la creazione delle pillole formative.">
-  <meta name="author" content="Alberto Bedeschi">
-  <meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="it_IT">
-  <meta property="og:site_name" content="Alberto Bedeschi — Portfolio">
-  <meta property="og:title" content="Piattaforma LMS &amp; Microlearning | Alberto Bedeschi">
-  <meta property="og:description" content="Simulatore LMS con sblocco sequenziale vincolato, esportazione SCORM 1.2, log xAPI e strumento di authoring didattico.">
-  <meta property="og:image" content="https://albib97.github.io/og-card.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://albib97.github.io/og-card.png">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="styles.css?v=20261119b">
-  <script>(function(){var d=document.documentElement,t;d.classList.add('js');try{t=localStorage.getItem('ab-theme')}catch(e){}if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t)})();</script>
-</head>
-<body>
-  <a class="skip-link" href="#main">Salta al contenuto</a>
-
-  <!-- Global Header -->
-  <header class="site-header">
-    <div class="container nav-wrapper">
-      <a href="index.html" class="brand" aria-label="Alberto Bedeschi, torna alla Home">
-        <span class="brand-mark" aria-hidden="true">AB</span>
-        <span class="brand-text">
-          <span class="brand-name">Alberto Bedeschi</span>
-          <span class="brand-role" data-i18n="brand.role">Progettista Formativo Digitale</span>
-        </span>
-      </a>
-      <nav id="site-nav" class="site-nav" aria-label="Navigazione principale">
-        <ul class="nav-menu">
-          <li><a href="index.html" data-i18n="nav.home">Home</a></li>
-          <li><a href="chi-sono.html" data-i18n="nav.about">Chi sono</a></li>
-          <li><a href="lms.html" aria-current="page" data-i18n="nav.lms">Piattaforma LMS</a></li>
-          <li><a href="progetti.html" data-i18n="nav.projects">Casi studio</a></li>
-          <li><a href="profilo.html" data-i18n="nav.cv">Curriculum</a></li>
-          <li><a href="mailto:alberto.bedeschi97@gmail.com" class="btn btn-primary btn-sm nav-cta" data-contact-trigger data-i18n="nav.cta">Scrivimi</a></li>
-        </ul>
-      </nav>
-      <div class="nav-actions">
-        <a href="https://www.linkedin.com/in/alberto-bedeschi" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Profilo LinkedIn" title="LinkedIn">
-          <svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg>
-        </a>
-        <button class="icon-btn lang-toggle" type="button" data-lang-toggle aria-label="Switch language to English" title="Switch language (IT / EN)">EN</button>
-        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Attiva tema scuro">
-          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
-          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
-        </button>
-        <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Apri menu">
-          <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main id="main">
-    <section class="page-intro">
-      <div class="container reveal">
-        <div class="intro-tag" data-i18n="lms.tag">E-Learning Environment · Didattica Interattiva</div>
-        <h1 class="intro-title" data-i18n-html="lms.title">Piattaforma LMS: <em>Player Sequenziale</em> &amp; Gestore</h1>
-        <p class="intro-lead" data-i18n-html="lms.lead">
-          Un ambiente e-learning per la formazione asincrona: progressione vincolata a sblocco sequenziale (ispirata a <strong>Moodle</strong>), attività situazionali, tracciamento xAPI ed <strong>esportazione reale SCORM 1.2 (.zip)</strong>. Include una <strong>Sandbox di Authoring</strong> aperta per testare in tempo reale la creazione, il riordino e la modifica di moduli e quiz.
-        </p>
-      </div>
-    </section>
-
-    <section class="section-tight">
-      <div class="container">
-        <!-- LMS Container -->
-        <div class="lms-box reveal">
-
-          <!-- Top Toolbar -->
-          <div class="lms-toolbar">
-            <div class="lms-toolbar-brand">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span>Ambiente Micro-LMS</span>
-              <span class="lms-toolbar-count" id="lmsCourseCount">3 moduli</span>
-            </div>
-
-            <div class="lms-switch-group" role="tablist" aria-label="Modalità piattaforma">
-              <button class="lms-switch-btn active" id="btnModePlayer" type="button" role="tab" aria-selected="true" onclick="setLmsMode('player')">
-                <svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg>
-                <span>Vista Studente</span>
-              </button>
-              <button class="lms-switch-btn" id="btnModeEditor" type="button" role="tab" aria-selected="false" onclick="setLmsMode('editor')">
-                <svg class="icon" aria-hidden="true"><use href="#i-sliders"></use></svg>
-                <span>Sandbox Authoring</span>
-              </button>
-              <button class="lms-switch-btn" id="btnAnalytics" type="button" onclick="openAnalyticsModal()" title="Visualizza Learning Analytics e Diario di Bordo">
-                <svg class="icon" aria-hidden="true"><use href="#i-target"></use></svg>
-                <span>I Miei Progressi</span>
-              </button>
-              <button class="lms-switch-btn" id="btnRecruiterUnlock" type="button" onclick="unlockAllRecruiterMode()" title="Sblocca istantaneamente tutti i moduli per la consultazione rapida HR">
-                <svg class="icon" aria-hidden="true"><use href="#i-unlock"></use></svg>
-                <span>🔓 Sblocca tutto <span class="switch-long">(Vista Recruiter)</span></span>
-              </button>
-            </div>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Radura LMS · Biblioteca</title>
+<meta name="description" content="Un laboratorio per creare e seguire corsi brevi">
+<meta name="theme-color" content="#0e211f">
+<meta property="og:title" content="Radura LMS · Biblioteca">
+<meta property="og:description" content="Un laboratorio per creare e seguire corsi brevi">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Alberto Bedeschi · Portfolio">
+<meta property="og:url" content="https://albib97.github.io/lms.html">
+<meta property="og:image" content="https://albib97.github.io/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Radura LMS · Biblioteca">
+<meta name="twitter:description" content="Un laboratorio per creare e seguire corsi brevi">
+<meta name="twitter:image" content="https://albib97.github.io/og-card.png">
+<link rel="icon" type="image/svg+xml" href="assets/radura.svg">
+<script>
+try{if(localStorage.getItem('ab-theme')==='light')document.documentElement.dataset.theme='light'}catch{}
+</script>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="design.css">
+<script src="portfolio.js" defer></script>
+<link rel="stylesheet" href="radura.css"></head>
+<body class="radura">
+<a class="jump" href="#main"><span data-en="Skip to content">Vai al contenuto</span></a>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="ab-out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></symbol>
+<symbol id="ab-download" viewBox="0 0 24 24"><path d="M12 2V15m-6-6 6 6 6-6M3 16v5h18v-5"/></symbol>
+<symbol id="ab-down" viewBox="0 0 24 24"><path d="M12 3v17M5 13l7 7 7-7"/></symbol>
+<symbol id="ab-up" viewBox="0 0 24 24"><path d="M12 21V4m7 7-7-7-7 7"/></symbol>
+<symbol id="ab-moon" viewBox="0 0 24 24"><path d="M20.9 14.2A9.1 9.1 0 0 1 9.8 3.1a9.1 9.1 0 1 0 11.1 11.1Z"/></symbol>
+<symbol id="ab-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></symbol>
+<symbol id="ab-menu" viewBox="0 0 24 24"><path d="M2 7h20M2 16h20"/></symbol>
+<symbol id="ab-list" viewBox="0 0 24 24"><path d="M7 5h15M7 12h15M7 19h15M2 5h.5M2 12h.5M2 19h.5"/></symbol>
+<symbol id="ab-tree" viewBox="0 0 24 24"><path d="M12 22V6m0 8L5 9m7 9 7-7"/><circle cx="5" cy="7" r="2"/><circle cx="12" cy="4" r="2"/><circle cx="19" cy="9" r="2"/></symbol>
+<symbol id="ab-close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+</defs></svg>
+<main id="main" class="player">
+<header class="product"><div class="shell">
+<a class="brand" href="lms.html"><img src="assets/radura.svg" alt="" width="42" height="40">Radura LMS</a>
+<nav aria-label="Radura LMS">
+<a class="shelf" href="lms.html"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span data-en="Library">Biblioteca</span></a>
+<a class="author" href="lms.html?edit=1"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg><span data-en="Author studio">Studio autore</span></a>
+</nav>
+<div class="preferences">
+<a class="player-back" aria-label="Torna al portfolio" data-label="Torna al portfolio|Back to portfolio" href="index.html#lab"><span data-en="Back to portfolio">Torna al portfolio</span> <svg aria-hidden="true" class="pic"><use href="#ab-out"/></svg></a>
+<button id="lang" lang="en" aria-label="English">EN</button>
+<button id="theme" data-label="Tema scuro|Dark mode" aria-label="Tema scuro" aria-pressed="true"><svg aria-hidden="true" class="pic"><use href="#ab-moon"/></svg> <svg aria-hidden="true" class="pic"><use href="#ab-sun"/></svg></button>
+</div></div></header>
+<section class="section-tight"><div class="container">
+<p id="storageWarning" role="alert" hidden>Memoria locale non disponibile. I progressi potrebbero andare persi alla chiusura.</p>
+<section id="library" hidden>
+<p id="missing" role="alert" hidden>Corso non disponibile in questo catalogo. Scegli un corso qui sotto o <a href="lms.html">torna alla biblioteca</a>.</p>
+<div class="welcome-line"><div><h1><span data-en="Library">Biblioteca</span><em>.</em></h1>
+<p><span data-en="A lab to create and take short courses in Italian">Un laboratorio per creare e seguire corsi brevi</span></p></div>
+<div class="view-choice" role="group" aria-label="Vista">
+<button id="grid" aria-pressed="true" data-label="Griglia|Grid" aria-label="Griglia"><svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></button>
+<button id="lines" aria-pressed="false" aria-label="Elenco" data-label="Elenco|List"><svg aria-hidden="true" class="pic"><use href="#ab-list"/></svg></button></div></div>
+<div id="resume"></div>
+<div id="volumes" lang="it"></div>
+</section>
+<div lang="it">
+      <!-- Persistent Alert: Storage Write Failure / Unsaved In-Memory Draft -->
+      <div id="lmsStorageAlert" class="lms-status-banner lms-alert-danger" role="alert" hidden>
+        <div class="lms-status-body">
+          <svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>
+          <div>
+            <strong id="lmsStorageAlertTitle">Salvataggio non riuscito · Modifiche solo in memoria</strong>
+            <p id="lmsStorageAlertText">Lo spazio del browser è pieno o l’archiviazione locale non è disponibile. Ricaricando la pagina perderai questa versione.</p>
           </div>
+        </div>
+        <div class="lms-status-actions">
+          <button type="button" class="btn btn-primary btn-sm" onclick="exportCoursesJSON()">
+            <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>Esporta subito JSON
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnRestoreSavedDraft" onclick="restoreLastSavedCourses()">
+            <svg class="icon" aria-hidden="true"><use href="#i-undo"></use></svg>Ripristina versione precedente
+          </button>
+        </div>
+      </div>
 
-          <!-- Quick Module Selector Tabs (keeps all courses visible at a glance) -->
-          <nav class="lms-course-tabs" id="lmsCourseTabs" aria-label="Selezione rapida moduli formativi">
-            <!-- Populated by JS -->
-          </nav>
+      <!-- Legacy Migration Notice (only shown if conflicts or ambiguous mappings are detected) -->
+      <div id="lmsMigrationAlert" class="lms-status-banner lms-alert-preview" role="status" hidden>
+        <div class="lms-status-body">
+          <svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>
+          <div>
+            <strong id="lmsMigrationAlertTitle">Dati precedenti migrati con verifica</strong>
+            <p id="lmsMigrationAlertText">Alcuni dati salvati con una versione precedente erano ambigui e sono stati conservati nel backup locale.</p>
+          </div>
+        </div>
+        <div class="lms-status-actions">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="exportLegacyBackup()">
+            <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>Scarica backup legacy
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="dismissMigrationAlert()">Chiudi avviso</button>
+        </div>
+      </div>
 
-          <!-- 1. STUDENT PLAYER VIEW -->
-          <div id="lmsPlayerView" class="lms-player">
-            <div class="lms-header-info">
-              <div>
-                <span class="badge badge-green" id="lmsCourseBadge">Percorso a sblocco sequenziale</span>
-                <h2 class="lms-course-title" id="lmsCourseTitleHeader">Caricamento in corso...</h2>
-                <div class="lms-course-cat" id="lmsCourseCatHeader">Microlearning didattico</div>
-              </div>
-              <div class="lms-progress">
+      <!-- Free Exploration / Demo Banner (Explicit & Reversible) -->
+      <div id="lmsFreeExploreBanner" class="lms-status-banner lms-alert-demo" role="region" aria-label="Consultazione libera attiva" hidden>
+        <div class="lms-status-body">
+          <svg class="icon" aria-hidden="true"><use href="#i-compass"></use></svg>
+          <div>
+            <strong>Consultazione libera attiva</strong>
+            <p>Le risposte non cambiano i tuoi progressi.</p>
+          </div>
+        </div>
+        <div class="lms-status-actions">
+          <select aria-label="Corso da esplorare" id="demoCourse" onchange="switchCourse(this.value)"></select><button type="button" class="btn btn-secondary btn-sm" id="btnExitFreeExplore" onclick="exitFreeExploreMode()">
+            <svg class="icon" aria-hidden="true"><use href="#i-undo"></use></svg>Torna allo studio
+          </button>
+        </div>
+      </div>
+
+      <!-- Author Preview Banner -->
+      <div id="lmsPreviewBar" class="lms-status-banner lms-alert-preview" role="region" aria-label="Anteprima studente" hidden>
+        <div class="lms-status-body">
+          <svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg>
+          <div>
+            <strong>Anteprima autore</strong>
+            <p>Stai provando la lezione come studente. Le prove non modificano i progressi.</p>
+          </div>
+        </div>
+        <div class="lms-status-actions">
+          <button type="button" class="btn btn-primary btn-sm" onclick="returnToEditorFromPreview()">
+            <svg class="icon" aria-hidden="true"><use href="#i-sliders"></use></svg>Torna all’Editor
+          </button>
+        </div>
+      </div>
+
+        <!-- 1. STUDENT PLAYER VIEW -->
+        <div hidden id="lmsPlayerView" class="lms-player">
+
+          <!-- Compact Course Status Strip -->
+          <div class="lms-header-info">
+            <div class="lms-course-heading">
+<img id="lessonArt" alt=""><h1 class="lms-course-title" id="lmsCourseTitleHeader"></h1>
+            </div>
+
+            <div class="lms-status-controls">
+              <div class="lms-progress" aria-label="Avanzamento del modulo">
                 <div class="lms-progress-track" aria-hidden="true">
                   <div id="lmsProgressFill" class="lms-progress-fill"></div>
                 </div>
-                <span id="lmsProgressText" class="lms-progress-text" aria-label="Progresso completamento">0%</span>
+                <span id="lmsProgressText" class="lms-progress-text">0%</span>
+                <span id="lmsProgressFraction" class="lms-progress-fraction">0/0</span>
               </div>
-            </div>
 
-            <div class="lms-grid-body">
-              <!-- Horizontal Stepper (Skilla-Style) -->
-              <nav class="lms-syllabus" id="lmsSyllabusCol" aria-label="Progressione moduli del percorso">
-                <ul class="syllabus-list" id="lmsNavList" role="list">
-                  <!-- Populated by JS with accessible buttons -->
-                </ul>
-              </nav>
-
-              <!-- Main Content Area -->
-              <div class="lms-view-content">
-                <div id="lmsStepContent" class="lms-step-area">
-                  <!-- Active Step content injected by JS -->
-                </div>
-
-                <div class="lms-footer-controls">
-                  <button class="btn btn-secondary btn-sm" id="btnPrev" type="button" onclick="prevStep()">
-                    <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>Precedente
-                  </button>
-                  <span class="lms-step-counter">
-                    Modulo <strong id="currentStepNum">1</strong> di <strong id="totalStepsNum">1</strong>
-                  </span>
-                  <button class="btn btn-primary btn-sm" id="btnNext" type="button" onclick="nextStep()">
-                    Segna come completato &amp; Continua <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
-                  </button>
-                </div>
+              <div class="lms-utility-bar" role="group" aria-label="Strumenti di studio">
+                <button class="lms-util-btn lms-index-trigger" id="btnOpenIndex" type="button" aria-expanded="false" aria-controls="lmsSyllabusCol" onclick="toggleSyllabusMobile()">
+                  <svg class="icon" aria-hidden="true"><use href="#i-list"></use></svg>
+                  <span id="btnOpenIndexLabel">Indice</span>
+                </button>
+                <button class="lms-util-btn" id="btnHeaderObjectives" type="button" aria-expanded="false" aria-controls="courseObjectivesDrawer" onclick="toggleCourseObjectives()">
+                  <svg class="icon" aria-hidden="true"><use href="#i-bulb"></use></svg>
+                  <span>Obiettivi</span>
+                </button>
+                <button class="lms-util-btn" id="btnAnalytics" type="button" onclick="openAnalyticsModal()">
+                  <svg class="icon" aria-hidden="true"><use href="#i-target"></use></svg>
+                  <span>Progressi</span>
+                </button>
+                <button class="lms-util-btn lms-util-explore" id="btnRecruiterUnlock" type="button" aria-pressed="false" onclick="toggleFreeExploreMode()" title="Esplora liberamente tutti i passaggi senza alterare i progressi di studio">
+                  <svg class="icon" aria-hidden="true"><use href="#i-compass"></use></svg>
+                  <span id="btnRecruiterUnlockLabel">Esplora tutto</span>
+                </button>
               </div>
             </div>
           </div>
 
-          <!-- 2. GESTORE / AUTHORING EDITOR VIEW -->
-          <div id="lmsEditorView" class="editor-panel" hidden>
-            <!-- Sandbox Informative Banner -->
-            <div class="sandbox-banner">
-              <div class="sandbox-banner-icon">
-                <svg class="icon" aria-hidden="true"><use href="#i-bulb"></use></svg>
+          <!-- Collapsible Bloom Objectives (accessible on both mobile & desktop) -->
+          <div id="courseObjectivesDrawer" class="lms-objectives-drawer" hidden>
+            <div class="lms-objectives-drawer-inner">
+              <div class="lms-objectives-head">
+                <strong>Obiettivi formativi (Tassonomia di Bloom)</strong>
+                <button type="button" class="lms-mini-close" onclick="toggleCourseObjectives()" aria-label="Chiudi obiettivi">
+                  <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+                </button>
               </div>
-              <div class="sandbox-banner-text">
-                <strong>🛠️ Modalità Sandbox Didattico (Micro-Authoring):</strong>
-                Tutte le modifiche, creazioni ed eliminazioni di step avvengono in tempo reale nella memoria locale del tuo browser (<code>localStorage</code>) e non alterano il sito pubblico. Puoi testare la sequenzialità, esportare il file aggiornato <code>courses.json</code> o ripristinare i corsi demo in qualsiasi momento.
-              </div>
+              <div id="courseObjectivesList" class="lms-objectives-grid"></div>
             </div>
+          </div>
 
-            <div class="editor-head">
-              <div>
-                <h2>Authoring Tool: Gestione Pillole Didattiche</h2>
-                <p>Personalizza i testi pedagogici, riordina gli step, collega link a video YouTube/Vimeo, crea flashcard e riflessioni, o esporta i corsi.</p>
-              </div>
-              <div class="btn-bar">
-                <button class="btn btn-primary btn-sm" type="button" onclick="exportScorm12Package()" title="Genera e scarica un pacchetto SCORM 1.2 (.zip) reale con imsmanifest.xml pronto per Moodle o TalentLMS">
-                  <svg class="icon" aria-hidden="true"><use href="#i-award"></use></svg>Esporta SCORM 1.2 (.zip)
-                </button>
-                <button class="btn btn-secondary btn-sm" type="button" onclick="exportCoursesJSON()" title="Scarica il file courses.json pronto per l'aggiornamento">
-                  <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>Esporta courses.json
-                </button>
-                <button class="btn btn-secondary btn-sm" type="button" onclick="triggerImportJSON()" title="Carica corsi da un file JSON salvato">
-                  <svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg>Importa JSON
-                </button>
-                <input type="file" id="lmsFileInput" accept=".json" style="display:none" onchange="importCoursesFromFile(event)">
-                <button class="btn btn-secondary btn-sm" type="button" onclick="exportXApiLog()" title="Esporta log delle attività didattiche in formato xAPI Statement (JSON)">
-                  <svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg>Log xAPI
-                </button>
-                <button class="btn btn-secondary btn-sm" type="button" onclick="handleResetCourses()" title="Ripristina i corsi e progressi originali">
-                  <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>Ripristina Demo
-                </button>
-                <button class="btn btn-terra btn-sm" type="button" onclick="handleCreateNewCourse()">
-                  <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>Nuova Pillola Formativa
-                </button>
-              </div>
-            </div>
-
-            <!-- Course Meta Card -->
-            <div class="editor-card">
-              <div class="editor-card-head">
-                <h3>Metadati della Pillola Attiva</h3>
-                <button class="btn btn-primary btn-sm" type="button" onclick="saveCourseMeta()">
-                  <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Salva Intestazione
-                </button>
-              </div>
-              <div class="editor-grid">
-                <div class="form-group">
-                  <label class="form-label" for="editCourseTitle">Titolo della Pillola Formativa:</label>
-                  <input type="text" class="form-input" id="editCourseTitle">
+          <!-- Workspace Grid: Sticky Index Sidebar (Desktop) / Slide-over Drawer (Mobile) + Focused Lesson -->
+          <div class="lms-grid-body">
+            <div class="lms-syllabus-backdrop" id="lmsSyllabusBackdrop" onclick="closeSyllabusMobile()" hidden></div>
+            <aside class="lms-syllabus" id="lmsSyllabusCol" aria-label="Indice delle lezioni del modulo">
+              <div class="syllabus-head">
+                <div>
+                  
+                  <strong >Indice delle attività</strong>
                 </div>
-                <div class="form-group">
-                  <label class="form-label" for="editCourseBadge">Etichetta Modulo (es. Modulo 1 · Microlearning):</label>
-                  <input type="text" class="form-input" id="editCourseBadge">
-                </div>
-                <div class="form-group full">
-                  <label class="form-label" for="editCourseCategory">Categoria Didattica / Ambito:</label>
-                  <input type="text" class="form-input" id="editCourseCategory">
-                </div>
+                <button type="button" class="lms-drawer-close" id="btnCloseIndex" onclick="closeSyllabusMobile()" aria-label="Chiudi indice">
+                  <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+                </button>
               </div>
-            </div>
-
-            <!-- Steps List Card -->
-            <div class="editor-card">
-              <div class="editor-card-head">
-                <h3>Sequenza Didattica del Percorso</h3>
-                <div class="btn-bar">
-                  <button class="btn btn-secondary btn-sm" type="button" onclick="addNewStepDirectly('video')">+ Video</button>
-                  <button class="btn btn-secondary btn-sm" type="button" onclick="addNewStepDirectly('text')">+ Testo</button>
-                  <button class="btn btn-secondary btn-sm" type="button" onclick="addNewStepDirectly('flashcard')">+ Flashcard</button>
-                  <button class="btn btn-secondary btn-sm" type="button" onclick="addNewStepDirectly('game')">+ Gioco a Bivi</button>
-                  <button class="btn btn-secondary btn-sm" type="button" onclick="addNewStepDirectly('reflection')">+ Riflessione</button>
-                  <button class="btn btn-secondary btn-sm" type="button" onclick="addNewStepDirectly('quiz')">+ Quiz</button>
-                </div>
-              </div>
-
-              <ul class="step-rows" id="editorStepsList">
-                <!-- Populated by JS with reorder (↑ ↓), duplicate, edit, delete -->
+              <ul class="syllabus-list" id="lmsNavList" role="list">
+                <!-- Populated by JS with complete, untruncated titles -->
               </ul>
-            </div>
+            </aside>
 
-            <div class="editor-tip">
-              <svg class="icon" aria-hidden="true"><use href="#i-bulb"></use></svg>
-              <div>
-                <strong>Integrazione Contenuti Multimediali:</strong> Clicca sul pulsante <em>"Modifica"</em> accanto a uno step video per incollare il link del tuo video su YouTube (anche impostato con visibilità riservata <em>"Non in elenco"</em>) o Vimeo. Il sistema genererà automaticamente l'incorporamento responsive nel player per i discenti.
+            <!-- Main Focused Lesson Area -->
+            <div class="lms-view-content">
+              <div id="lmsStepContent" class="lms-step-area">
+                <!-- Active Step content injected by JS -->
+              </div>
+
+              <div class="lms-footer-controls">
+                <button class="btn btn-secondary btn-sm" id="btnPrev" type="button" onclick="prevStep()">
+                  <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+                  <span>Precedente</span>
+                </button>
+                <span class="lms-step-counter" aria-live="polite">
+                  Passo <strong id="currentStepNum">1</strong> di <strong id="totalStepsNum">1</strong>
+                </span>
+                <button class="btn btn-primary btn-sm" id="btnNext" type="button" onclick="nextStep()">
+                  <span>Segna completato e continua</span>
+                  <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+                </button>
               </div>
             </div>
           </div>
-
         </div>
-      </div>
-    </section>
-  </main>
 
-  <!-- Step Editor Modal Dialog -->
-  <dialog class="ui-dialog" id="stepEditModal" aria-labelledby="stepModalTitle">
-    <div class="ui-dialog-head">
-      <h2 id="stepModalTitle">Modifica Step Formativo</h2>
-      <button type="button" class="icon-btn btn-sm" onclick="closeStepModal()" aria-label="Chiudi finestra">
-        <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
-      </button>
-    </div>
-    <div class="ui-dialog-body" id="stepEditFields">
-      <!-- Injected by JS -->
-    </div>
-    <div class="ui-dialog-foot">
-      <button class="btn btn-secondary btn-sm" type="button" onclick="closeStepModal()">Annulla</button>
-      <button class="btn btn-primary btn-sm" type="button" onclick="saveStepModal()">
-        <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Salva Modifiche
-      </button>
-    </div>
-  </dialog>
+        <!-- 2. AUTHORING EDITOR VIEW -->
+        <div id="lmsEditorView" class="editor-panel" hidden>
+          <div id="lmsAuthorDemoBanner" class="lms-status-banner lms-alert-demo" role="region" aria-label="Demo studio autore isolata" hidden>
+            <div class="lms-status-body">
+              <svg class="icon" aria-hidden="true"><use href="#i-compass"></use></svg>
+              <div>
+                <strong>Demo isolata dello Studio autore</strong>
+                <p>Puoi modificare, riordinare e provare le attività liberamente: i progressi di studio e le bozze salvate nel browser non vengono toccati.</p>
+              </div>
+            </div>
+            <div class="lms-status-actions">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="exitAuthorDemoMode()">
+                <svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg>Apri studio locale
+              </button>
+            </div>
+          </div>
 
-  <!-- Certificate Print Modal Dialog -->
-  <dialog class="ui-dialog sm" id="certModal" aria-labelledby="certModalTitle">
-    <div class="ui-dialog-head">
-      <h2 id="certModalTitle">Attestato di Completamento</h2>
-      <button type="button" class="icon-btn btn-sm" onclick="closeCertModal()" aria-label="Chiudi finestra">
-        <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
-      </button>
-    </div>
-    <div class="ui-dialog-body" id="certModalBody">
-      <!-- Injected by JS -->
-    </div>
-    <div class="ui-dialog-foot">
-      <button class="btn btn-secondary btn-sm" type="button" onclick="closeCertModal()">Chiudi</button>
-      <button type="button" class="btn btn-primary btn-sm" onclick="printCertificate()">
-        <svg class="icon" aria-hidden="true"><use href="#i-printer"></use></svg>Apri e Stampa Attestato A4
-      </button>
-    </div>
-  </dialog>
+          <div class="editor-origin-bar" id="editorOriginBar">
+            <div class="editor-origin-info">
+              <span class="editor-origin-dot" id="editorOriginDot" aria-hidden="true"></span>
+              <span role="status" id="editorOriginLabel">Catalogo predefinito</span>
+            </div>
+            <div class="editor-origin-actions">
+              <button type="button" class="btn btn-secondary btn-xs" id="btnEditorUndo" onclick="undoEditorAction()" disabled title="Annulla ultima operazione (Ctrl+Z)">
+                <svg class="icon" aria-hidden="true"><use href="#i-undo"></use></svg><span>Annulla</span>
+              </button>
+              <button type="button" class="btn btn-secondary btn-xs" id="btnUndoImport" onclick="undoLastImport()" hidden>
+                <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>Annulla importazione
+              </button>
+            </div>
+          </div>
 
-  <!-- Modal: Learning Analytics & Progress Summary -->
-  <dialog class="ui-dialog" id="analyticsModal" aria-labelledby="analyticsModalTitle">
-    <div class="ui-dialog-head">
-      <h2 id="analyticsModalTitle">Learning Analytics &amp; Diario di Bordo</h2>
-      <button type="button" class="icon-btn btn-sm" onclick="closeAnalyticsModal()" aria-label="Chiudi finestra">
-        <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
-      </button>
-    </div>
-    <div class="ui-dialog-body" id="analyticsModalBody">
-      <!-- Populated dynamically by JS -->
-    </div>
-    <div class="ui-dialog-foot">
-      <button class="btn btn-secondary btn-sm" type="button" onclick="closeAnalyticsModal()">Chiudi</button>
-      <button class="btn btn-primary btn-sm" type="button" onclick="exportXApiLog()">
-        <svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg>Esporta Statement xAPI
-      </button>
-    </div>
-  </dialog>
 
-  <!-- Global Footer -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-inner">
-        <div class="footer-brand">
-          <span class="brand-mark" aria-hidden="true">AB</span>
-          <h2>Alberto Bedeschi</h2>
-          <p data-i18n="footer.bio">Progettista formativo digitale e studente magistrale in Teorie e Metodi del Digital Learning (LM-93).</p>
+<div id="authorList">
+<div class="welcome-line"><div><h1>Studio <i>autore</i><em>.</em></h1><p>Scegli un corso da modificare o inizia con un modello.</p></div>
+<button class="btn btn-primary" onclick="handleCreateNewCourse()">＋ Crea corso</button></div>
+<div id="modules"></div>
+</div>
+<div id="workspace" hidden>
+<div class="work-head"><button class="back-list" onclick="authorHome()">← Tutti i corsi</button>
+<h1 id="authorTitle"></h1>
+<div class="work-head-actions">
+  <button type="button" class="btn btn-secondary btn-sm" onclick="exportPortableModulePackage()" title="Esporta questo modulo con i file multimediali locali in un unico pacchetto .radura.zip">
+    <svg class="icon" aria-hidden="true"><use href="#i-package"></use></svg>Esporta pacchetto
+  </button>
+  <button type="button" class="btn btn-primary" onclick="previewActiveCourse()"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>Anteprima studente</button>
+</div></div>
+<details class="metadata"><summary>Dettagli e obiettivi del corso</summary>
+          <!-- Course Metadata Card -->
+          <div class="editor-card">
+            <div class="editor-card-head">
+              <h3>Dettagli del modulo attivo</h3>
+              <div class="btn-bar">
+                <button class="btn btn-secondary btn-xs" type="button" onclick="duplicateActiveCourse()" title="Crea una copia di questo modulo">
+                  <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>Duplica modulo
+                </button>
+                <button class="btn btn-danger-ghost btn-xs" type="button" onclick="deleteActiveCourse()" title="Elimina questo modulo">
+                  <svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg>Elimina modulo
+                </button>
+                <button class="btn btn-primary btn-sm" type="button" onclick="saveCourseMeta()">
+                  <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Salva dettagli
+                </button>
+              </div>
+            </div>
+            <div class="editor-grid">
+              <div class="form-group full">
+                <label class="form-label" for="editCourseTitle">Titolo del modulo</label>
+                <input type="text" class="form-input" id="editCourseTitle">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="editCourseId">Identificativo URL (<code>?course=…</code>)</label>
+                <input type="text" class="form-input" id="editCourseId" placeholder="es. modulo-voce-esempio">
+                <span class="form-hint">Solo lettere, numeri, trattini o underscore. Usato anche per la cartella file locali.</span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="editCourseBadge">Etichetta sintetica</label>
+                <input type="text" class="form-input" id="editCourseBadge" placeholder="es. Modulo 4 · Lezione narrata">
+              </div>
+              <div class="form-group full">
+                <label class="form-label" for="editCourseCategory">Ambito / Categoria</label>
+                <input type="text" class="form-input" id="editCourseCategory">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="editCourseBadgeImage">Percorso immagine badge (opzionale)</label>
+                <input type="text" class="form-input" id="editCourseBadgeImage" placeholder="moduli-formativi/id-corso/badge.png">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="editCourseInfographic">Percorso schema o copertina finale (opzionale)</label>
+                <input type="text" class="form-input" id="editCourseInfographic" placeholder="moduli-formativi/id-corso/schema.png">
+              </div>
+            </div>
+
+            <!-- Bloom Objectives Editor -->
+            <div class="editor-objectives-box">
+              <div class="editor-objectives-head">
+                <h4>Obiettivi formativi (Tassonomia di Bloom)</h4>
+                <button type="button" class="btn btn-secondary btn-xs" onclick="addCourseObjective()">+ Obiettivo</button>
+              </div>
+              <div id="editorObjectivesList" class="editor-objectives-list"></div>
+            </div>
+          </div>
+
+</details>
+<div class="sequence">
+          <!-- Steps Sequence Card -->
+          <div class="editor-card sequence-card">
+            <div class="editor-card-head">
+              <div>
+                <h3>Attività</h3>
+                <span class="form-hint" id="editorStepsSummary">0 passaggi · trascina o usa le frecce per riordinare</span>
+              </div>
+              <details class="newStep"><summary>＋ Aggiungi attività</summary><div class="btn-bar add-step-bar">
+                <button class="btn btn-secondary btn-sm" type="button" onclick="addNewStepDirectly('audio')">+ Audio (voce)</button>
+                <button class="btn btn-secondary btn-sm" type="button" onclick="addNewStepDirectly('text')">+ Testo</button>
+                <button class="btn btn-secondary btn-sm" type="button" onclick="addNewStepDirectly('video')">+ Video</button>
+                <button class="btn btn-secondary btn-sm" type="button" onclick="addNewStepDirectly('flashcard')">+ Flashcard</button>
+                <button class="btn btn-secondary btn-sm" type="button" onclick="addNewStepDirectly('game')">+ Scenario</button>
+                <button class="btn btn-secondary btn-sm" type="button" onclick="addNewStepDirectly('reflection')">+ Riflessione</button>
+                <button class="btn btn-secondary btn-sm" type="button" onclick="addNewStepDirectly('quiz')">+ Quiz</button>
+                <button class="btn btn-secondary btn-sm" type="button" onclick="addNewStepDirectly('completion')">+ Conclusione</button>
+              </div></details>
+            </div>
+            <div id="editorDragLive" class="sr-only" aria-live="polite"></div>
+
+            <ul class="step-rows" id="editorStepsList">
+              <!-- Populated by JS -->
+            </ul>
+          </div>
+
+          <!-- Synchronized Live Preview Panel -->
+          <aside class="editor-live-preview" id="editorLivePreview" aria-label="Anteprima live dell’attività selezionata">
+            <div class="editor-preview-head">
+              <div>
+                <span class="editor-preview-kicker">Anteprima sincronizzata</span>
+                <strong id="editorPreviewTitle">Seleziona un’attività</strong>
+              </div>
+              <button type="button" class="btn btn-secondary btn-xs" id="btnTogglePreviewOpen" onclick="toggleMobileEditorPreview()" aria-expanded="false">Mostra anteprima</button>
+            </div>
+            <div id="editorPreviewBody" class="editor-preview-body"></div>
+          </aside>
+
+<!-- Step Editor Modal Dialog -->
+<dialog class="ui-dialog" id="stepEditModal" aria-labelledby="stepModalTitle">
+  <div class="ui-dialog-head">
+    <h2 id="stepModalTitle">Modifica passaggio</h2>
+    <button type="button" class="icon-btn btn-sm" onclick="closeStepModal()" aria-label="Chiudi finestra">
+      <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+    </button>
+  </div>
+  <div class="ui-dialog-body" id="stepEditFields">
+    <!-- Injected by JS -->
+  </div>
+  <div class="ui-dialog-foot">
+    <button class="btn btn-secondary btn-sm" type="button" onclick="closeStepModal()">Indietro</button><button class="btn btn-secondary btn-sm" onclick="saveAndPreview()">Salva e prova</button>
+    <button class="btn btn-primary btn-sm" type="button" onclick="saveStepModal()">
+      <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Salva passaggio
+    </button>
+  </div>
+</dialog>
+
+
+</div>
+
+<details class="editor-media-library" id="editorMediaDetails">
+  <summary><svg class="icon" aria-hidden="true"><use href="#i-folder"></use></svg>Libreria media del corso <span id="editorMediaCount" class="media-count-pill">0</span></summary>
+  <div id="editorMediaPanel" class="editor-media-panel"></div>
+</details>
+</div>
+<details class="editor-advanced"><summary>Pacchetti, file e strumenti</summary>
+<div class="editor-advanced-body">
+  <div class="portable-pkg-box">
+    <h4>Pacchetto modulo portabile (.radura.zip)</h4>
+    <p>Include il singolo modulo e tutti i file multimediali caricati dal dispositivo (immagini, audio, video, sottotitoli VTT e allegati). Puoi importarlo in un altro browser senza accedere ai file originali.</p>
+    <div class="btn-bar">
+      <button class="btn btn-primary btn-sm" type="button" onclick="exportPortableModulePackage()">
+        <svg class="icon" aria-hidden="true"><use href="#i-package"></use></svg>Esporta modulo (.radura.zip)
+      </button>
+      <button class="btn btn-secondary btn-sm" type="button" onclick="triggerImportPackage()">
+        <svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg>Importa pacchetto (.radura.zip)
+      </button>
+      <input type="file" id="lmsPackageInput" accept=".zip,.radura.zip,application/zip" style="display:none" onchange="importPortableModulePackage(event)">
+    </div>
+  </div>
+  <hr class="advanced-sep">
+  <h4>Catalogo JSON storico</h4>
+  <div class="btn-bar">
+    <button class="btn btn-secondary btn-sm" type="button" onclick="exportCoursesJSON()">
+      <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>Esporta courses.json
+    </button>
+    <button class="btn btn-secondary btn-sm" type="button" onclick="triggerImportJSON()">
+      <svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg>Importa JSON
+    </button>
+    <input type="file" id="lmsFileInput" accept=".json,application/json" style="display:none" onchange="importCoursesFromFile(event)">
+    <button class="btn btn-secondary btn-sm" type="button" onclick="handleResetCourses()">
+      <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>Ripristina catalogo
+    </button>
+  </div>
+  <p>Le bozze restano in questo browser; i file multimediali locali vengono archiviati in <strong>IndexedDB</strong> (non nel <code>localStorage</code>) per non esaurire la quota di testo. Per integrare un corso nel sito pubblico esporta <code>courses.json</code>, copia eventuali file statici in <code>moduli-formativi/</code>, aggiorna <code>file_sito.txt</code> e rigenera con <code>genera.py</code>.</p>
+  <p class="editor-advanced-note">
+    <strong>Limiti <code>file://</code> vs HTTP:</strong> aprendo il sito tramite server locale (<code>http://127.0.0.1</code>) o web, bozze, IndexedDB e import/export pacchetti funzionano in modo stabile per origine. Aprendo <code>lms.html</code> direttamente come file locale (<code>file://</code>), alcuni browser isolano o disattivano IndexedDB e impediscono la lettura automatica di <code>courses.json</code>: in quel caso usa il pacchetto <code>.radura.zip</code> o un server HTTP locale.
+  </p>
+  <p id="scormTarget"></p>
+  <p class="editor-advanced-note">
+    Il pacchetto <strong>SCORM 1.2</strong> è sperimentale e distinto dal pacchetto <code>.radura.zip</code>: esporta solo la struttura HTML/JSON senza incorporare file audio o video locali e non è stato certificato su LMS aziendali esterni. Il log <strong>xAPI</strong> è simulato in locale per scopi dimostrativi.
+  </p>
+  <div class="btn-bar">
+    <button class="btn btn-secondary btn-sm" type="button" onclick="exportScorm12Package()">
+      <svg class="icon" aria-hidden="true"><use href="#i-award"></use></svg>Esporta SCORM 1.2 sperimentale (.zip)
+    </button>
+    <button class="btn btn-secondary btn-sm" type="button" onclick="exportXApiLog()">
+      <svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg>Scarica log xAPI simulato
+    </button>
+  </div>
+  <div class="editor-media-guide">
+    <strong>File statici del portfolio:</strong> in alternativa al caricamento diretto dal dispositivo, puoi copiare audio, video, immagini o PDF in <code>portfolio_topografico/moduli-formativi/<span id="editorMediaFolderHint">id-corso</span>/</code> e inserire il percorso relativo nelle opzioni avanzate del passaggio.
+  </div>
+</div>
+</details>
         </div>
-        <div class="footer-col">
-          <h3 data-i18n="footer.explore">Esplora</h3>
-          <ul>
-            <li><a href="chi-sono.html" data-i18n="nav.about">Chi sono</a></li>
-            <li><a href="lms.html" data-i18n="nav.lms">Piattaforma LMS</a></li>
-            <li><a href="progetti.html" data-i18n="footer.projects">Casi studio &amp; progetti</a></li>
-            <li><a href="profilo.html" data-i18n="nav.cv">Curriculum</a></li>
-            <li><a href="lms.html" onclick="setLmsMode('editor'); return false;"><svg class="icon" aria-hidden="true"><use href="#i-sliders"></use></svg>Sandbox Authoring</a></li>
-            <li><a href="#" onclick="handleResetCourses(); return false;"><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>Ripristina Corsi Demo</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h3 data-i18n="footer.contacts">Contatti</h3>
-          <ul>
-            <li><a href="mailto:alberto.bedeschi97@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg>alberto.bedeschi97@gmail.com</a></li>
-            <li><a href="tel:+393405888657"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg>340 588 8657</a></li>
-            <li><a href="https://www.linkedin.com/in/alberto-bedeschi" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg>LinkedIn</a></li>
-            <li><span><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg><span data-i18n="footer.location">Reggio Emilia · Automunito</span></span></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-copy">
-        <span>© <span data-year>2026</span> Alberto Bedeschi</span>
-        <span data-i18n="footer.tagline">Spazio professionale e didattico</span>
-      </div>
-    </div>
-  </footer>
 
-  <script src="main.js?v=20261119"></script>
-  <script src="i18n.js?v=20261119"></script>
-  <script src="lms_engine.js?v=20261119"></script>
-</body>
-</html>
+
+</div></div></section>
+<footer class="app-foot shell">
+<span><span data-en="Local browser storage · Simulated xAPI">Dati locali in questo browser · xAPI simulato</span></span>
+<button class="motion" aria-pressed="false"><span data-en="Reduce motion">Riduci movimento</span></button>
+<a class="small-portfolio" href="index.html#lab"><span data-en="Back to portfolio">Torna al portfolio</span> <svg aria-hidden="true" class="pic"><use href="#ab-out"/></svg></a>
+<a href="radura.html"><span data-en="The project">Il progetto</span> <svg aria-hidden="true" class="pic"><use href="#ab-out"/></svg></a>
+</footer></main>
+<script id="covers" type="application/json">{"corso-clark-mayer": {"art": "book", "name": ["Clark & Mayer", "Clark & Mayer"], "desc": ["Come ridurre il carico cognitivo quando si progetta una lezione multimediale.", "Reduce cognitive load when designing multimedia lessons."], "original": "Scienza dell'Apprendimento Digitale & Principi di Clark & Mayer"}, "corso-dinosauri-learning-object": {"featured": true, "art": "dino", "name": ["Dai fossili alle piume", "Fossils to feathers"], "desc": ["Un viaggio nell’evoluzione dei dinosauri per la scuola primaria.", "Explore dinosaur evolution in this module for primary school children."], "original": "Dai Fossili alle Piume · Dinosauri ed Evoluzione"}, "corso-ai-prompting": {"art": "ai", "name": ["Lavorare con l’IA", "Working with AI"], "desc": ["Come scrivere un prompt, verificare una risposta e proteggere i dati al lavoro.", "Write prompts, check answers and protect workplace data."], "original": "Lavorare con l'AI: Prompting Efficace e Sicuro"}}</script>
+<!-- Certificate Print Modal Dialog -->
+<dialog class="ui-dialog sm" id="certModal" aria-labelledby="certModalTitle">
+  <div class="ui-dialog-head">
+    <h2 id="certModalTitle">Attestato dimostrativo</h2>
+    <button type="button" class="icon-btn btn-sm" onclick="closeCertModal()" aria-label="Chiudi finestra">
+      <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+    </button>
+  </div>
+  <div class="ui-dialog-body" id="certModalBody">
+    <!-- Injected by JS -->
+  </div>
+  <div class="ui-dialog-foot">
+    <button class="btn btn-secondary btn-sm" type="button" onclick="closeCertModal()">Chiudi</button>
+    <button type="button" class="btn btn-primary btn-sm" onclick="printCertificate()">
+      <svg class="icon" aria-hidden="true"><use href="#i-printer"></use></svg>Apri attestato A4
+    </button>
+  </div>
+</dialog>
+
+<!-- Progress & Journal Modal -->
+<dialog class="ui-dialog" id="analyticsModal" aria-labelledby="analyticsModalTitle">
+  <div class="ui-dialog-head">
+    <h2 id="analyticsModalTitle">Progressi e diario di studio</h2>
+    <button type="button" class="icon-btn btn-sm" onclick="closeAnalyticsModal()" aria-label="Chiudi finestra">
+      <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+    </button>
+  </div>
+  <div class="ui-dialog-body" id="analyticsModalBody">
+    <!-- Populated dynamically by JS -->
+  </div>
+  <div class="ui-dialog-foot">
+    <button class="btn btn-secondary btn-sm" type="button" onclick="handleResetStudyProgress()">Azzera solo progressi</button>
+    <button class="btn btn-secondary btn-sm" onclick="closeAnalyticsModal()">Chiudi</button>
+    <button class="btn btn-primary btn-sm" type="button" onclick="exportXApiLog()">
+      <svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg>Esporta log xAPI simulato
+    </button>
+  </div>
+</dialog>
+
+<script src="main.js"></script>
+<script src="lms_engine.js"></script>
+</body></html>

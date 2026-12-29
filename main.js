@@ -57,7 +57,20 @@
     bulb: '<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/>',
     star: '<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2-6.2 3.2L7 14.2 2 9.3l6.9-1z"/>',
     globe: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>',
-    linkedin: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>'
+    linkedin: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
+    headphones: '<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>',
+    list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+    image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>',
+    paperclip: '<path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>',
+    undo: '<path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/>',
+    compass: '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
+    grip: '<circle cx="9" cy="6" r="1.2"/><circle cx="15" cy="6" r="1.2"/><circle cx="9" cy="12" r="1.2"/><circle cx="15" cy="12" r="1.2"/><circle cx="9" cy="18" r="1.2"/><circle cx="15" cy="18" r="1.2"/>',
+    package: '<path d="M16.5 9.4 7.55 4.24M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96 12 12.01l8.73-5.05M12 22.08V12"/>',
+    bold: '<path d="M6 4h8a4 4 0 0 1 0 8H6zM6 12h9a4 4 0 0 1 0 8H6z"/>',
+    italic: '<path d="M19 4h-9M14 20H5M15 4 9 20"/>',
+    quote: '<path d="M3 21c3 0 7-1 7-8V5H4v8h4c0 4-2 5-5 5M14 21c3 0 7-1 7-8V5h-6v8h4c0 4-2 5-5 5"/>',
+    folder: '<path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+    subtitles: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M7 13h4M13 13h4M7 16h2M11 16h6"/>'
   };
 
   function injectSprite() {
@@ -162,7 +175,7 @@
   }
 
   /* ---------- 5. Toast ---------- */
-  function toast(message, type = 'success', duration = 3200) {
+  function toast(message, type = 'success', duration = 3200, action = null) {
     let region = document.querySelector('.toast-region');
     if (!region) {
       region = document.createElement('div');
@@ -174,10 +187,24 @@
     const iconName = type === 'error' ? 'alert' : type === 'info' ? 'info' : 'check-circle';
     const el = document.createElement('div');
     el.className = `toast ${type}`;
-    el.innerHTML = `${icon(iconName)}<span>${message}</span>`;
+    el.innerHTML = `${icon(iconName)}<span>${escapeHtml(message)}</span>`;
+    if (action && action.label && typeof action.onClick === 'function') {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'toast-action-btn';
+      btn.textContent = action.label;
+      btn.style.pointerEvents = 'auto';
+      btn.addEventListener('click', () => {
+        action.onClick();
+        el.remove();
+      });
+      el.appendChild(btn);
+      el.style.pointerEvents = 'auto';
+    }
     region.appendChild(el);
     setTimeout(() => {
       el.classList.add('is-leaving');
+      setTimeout(()=>el.remove(),500);
       el.addEventListener('animationend', () => el.remove(), { once: true });
     }, duration);
   }
@@ -283,7 +310,7 @@
       </div>
       <div class="ui-dialog-body">
         <p style="margin-bottom: 16px; font-size: 0.92rem; line-height: 1.6;">
-          ${escapeHtml(tr('contact.subtitle', 'Scegli il canale più comodo per te: rispondo rapidamente per opportunità in Instructional Design, E-Learning e Formazione HR (Reggio Emilia o remoto).'))}
+          ${escapeHtml(tr('contact.subtitle', 'Scegli il canale più comodo per te: rispondo rapidamente per opportunità in Instructional Design, Digital Learning e innovazione tecnologica (Reggio Emilia, remoto o ibrido).'))}
         </p>
         <div class="contact-modal-actions">
           <a href="${gmailUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">
@@ -297,7 +324,6 @@
           </a>
           <div class="contact-modal-subrow">
             <a href="mailto:${email}" class="btn btn-ghost btn-sm">${icon('external')} ${escapeHtml(tr('contact.mailto', 'App Mail predefinita'))}</a>
-            <a href="tel:+393405888657" class="btn btn-ghost btn-sm">${icon('phone')} ${escapeHtml(tr('contact.phone', 'Chiama 340 588 8657'))}</a>
           </div>
         </div>
       </div>

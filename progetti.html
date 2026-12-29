@@ -1,334 +1,205 @@
-<!DOCTYPE html>
-<html lang="it">
+<!doctype html>
+<html lang="it" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Casi studio &amp; esperienze sul campo | Alberto Bedeschi</title>
-  <meta name="description" content="Progettazione formativa, game-based learning e strumenti digitali: tirocinio in Skilla, percorso gamificato su Gamindo Builder, Mappa per la Prossimità con Accento e AI con NotebookLM.">
-  <meta name="author" content="Alberto Bedeschi">
-  <meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="it_IT">
-  <meta property="og:site_name" content="Alberto Bedeschi — Portfolio">
-  <meta property="og:title" content="Casi studio | Alberto Bedeschi">
-  <meta property="og:description" content="Tirocinio in Skilla, minigioco aziendale AI su Gamindo Builder, Mappa Digitale per Accento e Instructional Design con NotebookLM.">
-  <meta property="og:image" content="https://albib97.github.io/og-card.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://albib97.github.io/og-card.png">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://www.google.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="styles.css?v=20261119b">
-  <script>(function(){var d=document.documentElement,t;d.classList.add('js');try{t=localStorage.getItem('ab-theme')}catch(e){}if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t)})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Progetti · Alberto Bedeschi</title>
+<meta name="description" content="Progetti di Instructional Design, Digital Learning, IA applicata e Media Education di Alberto Bedeschi.">
+<meta name="theme-color" content="#0e211f">
+<meta property="og:title" content="Progetti · Alberto Bedeschi">
+<meta property="og:description" content="Progetti di Instructional Design, Digital Learning, IA applicata e Media Education di Alberto Bedeschi.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Alberto Bedeschi · Portfolio">
+<meta property="og:url" content="https://albib97.github.io/progetti.html">
+<meta property="og:image" content="https://albib97.github.io/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Progetti · Alberto Bedeschi">
+<meta name="twitter:description" content="Progetti di Instructional Design, Digital Learning, IA applicata e Media Education di Alberto Bedeschi.">
+<meta name="twitter:image" content="https://albib97.github.io/og-card.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script>
+try{if(localStorage.getItem('ab-theme')==='light')document.documentElement.dataset.theme='light'}catch{}
+</script>
+<!--PLAYER-->
+<link rel="stylesheet" href="design.css">
+<script src="portfolio.js" defer></script>
 </head>
-<body>
-  <a class="skip-link" href="#main">Salta al contenuto</a>
-
-  <header class="site-header">
-    <div class="container nav-wrapper">
-      <a href="index.html" class="brand" aria-label="Alberto Bedeschi, torna alla Home">
-        <span class="brand-mark" aria-hidden="true">AB</span>
-        <span class="brand-text">
-          <span class="brand-name">Alberto Bedeschi</span>
-          <span class="brand-role" data-i18n="brand.role">Progettista Formativo Digitale</span>
-        </span>
-      </a>
-      <nav id="site-nav" class="site-nav" aria-label="Navigazione principale">
-        <ul class="nav-menu">
-          <li><a href="index.html" data-i18n="nav.home">Home</a></li>
-          <li><a href="chi-sono.html" data-i18n="nav.about">Chi sono</a></li>
-          <li><a href="lms.html" data-i18n="nav.lms">Piattaforma LMS</a></li>
-          <li><a href="progetti.html" aria-current="page" data-i18n="nav.projects">Casi studio</a></li>
-          <li><a href="profilo.html" data-i18n="nav.cv">Curriculum</a></li>
-          <li><a href="mailto:alberto.bedeschi97@gmail.com" class="btn btn-primary btn-sm nav-cta" data-contact-trigger data-i18n="nav.cta">Scrivimi</a></li>
-        </ul>
-      </nav>
-      <div class="nav-actions">
-        <a href="https://www.linkedin.com/in/alberto-bedeschi" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Profilo LinkedIn" title="LinkedIn">
-          <svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg>
-        </a>
-        <button class="icon-btn lang-toggle" type="button" data-lang-toggle aria-label="Switch language to English" title="Switch language (IT / EN)">EN</button>
-        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Attiva tema scuro">
-          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
-          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
-        </button>
-        <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Apri menu">
-          <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main id="main">
-    <section class="page-intro">
-      <div class="container reveal">
-        <div class="intro-tag" data-i18n="proj.tag">Esperienze sul campo · Attività reali</div>
-        <h1 class="intro-title" data-i18n-html="proj.title">Casi studio &amp; <em>esperienze professionali</em></h1>
-        <p class="intro-lead" data-i18n="proj.lead">
-          Le attività svolte concretamente tra contesti aziendali EdTech e interventi territoriali nel terzo settore: dall'e-learning corporate e game-based learning alla geolocalizzazione dei servizi di prossimità.
-        </p>
-        <nav class="quick-jump" aria-label="Indice rapido dei casi studio">
-          <span class="quick-jump-label" data-i18n="proj.jump.label">Vai a:</span>
-          <a href="#case-skilla" class="quick-jump-pill" data-i18n="proj.jump.1">1. Tirocinio Skilla</a>
-          <a href="#case-gamindo-ai" class="quick-jump-pill is-featured" data-i18n="proj.jump.2">2. Minigioco AI (Gamindo)</a>
-          <a href="#case-accento" class="quick-jump-pill" data-i18n="proj.jump.3">3. Mappa Accento</a>
-          <a href="#case-notebooklm" class="quick-jump-pill" data-i18n="proj.jump.4">4. Metodo NotebookLM</a>
-        </nav>
-      </div>
-    </section>
-
-    <section class="section-tight">
-      <div class="container">
-
-        <!-- Caso 1: Skilla (allineato alla relazione ufficiale di fine tirocinio) -->
-        <article class="case-study reveal" id="case-skilla" aria-labelledby="title-case-skilla">
-          <div class="case-meta">
-            <span class="badge badge-green">Tirocinio curricolare · 300 ore</span>
-            <span class="badge">Skilla – Amicucci Formazione</span>
-            <span class="badge">14/04/2025 – 06/08/2025</span>
-            <span class="badge badge-terra"><svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>Giudizio: Ottimo</span>
-          </div>
-
-          <h2 class="case-title" id="title-case-skilla">Instructional design &amp; controllo qualità e-learning</h2>
-          <p class="case-lead">
-            Durante il tirocinio curricolare da 300 ore per la Laurea in Digital Education ho affiancato il team di produzione e instructional design di Skilla, realtà di riferimento nella formazione multimediale aziendale, partecipando al controllo qualità e alle fasi di rilascio dei corsi.
-          </p>
-
-          <div class="task-grid reveal-stagger">
-            <div class="task-card">
-              <span class="fact-icon"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg></span>
-              <h3>Revisione didattica &amp; storyboard</h3>
-              <p>Correzione di storyboard didattici e revisione pedagogico-linguistica dei prodotti e-learning prima della messa in produzione, verificando usabilità, chiarezza dei micro-contenuti e fluidità della fruizione.</p>
-            </div>
-            <div class="task-card">
-              <span class="fact-icon"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg></span>
-              <h3>Assessment &amp; accessibilità</h3>
-              <p>Stesura di test e quiz per la verifica dell'apprendimento; controllo dell'accessibilità dei contenuti digitali per garantire l'inclusione; predisposizione di materiali multimediali per traduzione e localizzazione.</p>
-            </div>
-            <div class="task-card">
-              <span class="fact-icon terra"><svg class="icon" aria-hidden="true"><use href="#i-message"></use></svg></span>
-              <h3>Supporto al tutor IA "Arianna"</h3>
-              <p>Partecipazione alle riunioni di team per l'ideazione di <em>Arianna</em> (tutor basato su IA generativa), con attività di controllo e feedback sulle risposte del chatbot e supporto operativo al team.</p>
-            </div>
-          </div>
-
-          <figure class="quote-card">
-            <blockquote>
-              <p>Ottimo. Il Tirocinante ha dimostrato un atteggiamento curioso, proattivo e un grande interesse per il settore lavorativo esplorato. Si è messo a disposizione del team con grande spirito collaborativo e ha contribuito alle fasi di progettazione dimostrando acume e creatività.</p>
-            </blockquote>
-            <figcaption>Dalla relazione di fine tirocinio · Tutor aziendale Chiara Moroni</figcaption>
-          </figure>
-        </article>
-
-        <!-- Caso 2: Game-Based Learning & Corporate AI Enablement -->
-        <article class="case-study reveal" id="case-gamindo-ai" aria-labelledby="title-case-gamindo-ai">
-          <div class="case-meta">
-            <span class="badge badge-green">Game-Based Learning · Corporate Training</span>
-            <span class="badge">AI Enablement &amp; GDPR</span>
-            <span class="badge badge-terra">3 Livelli · 26 Blocchi Interattivi</span>
-            <span class="badge">Gamindo Builder Live</span>
-          </div>
-
-          <h2 class="case-title" id="title-case-gamindo-ai">Lavorare con l'AI: Prompting Efficace e Sicuro (Percorso Gamificato)</h2>
-          <p class="case-lead">
-            Progettazione didattica e sviluppo con <strong>Gamindo Builder</strong> di un percorso di <strong>microlearning gamificato</strong> pensato per una popolazione aziendale trasversale: come superare l'effetto <em>"click &amp; sleep"</em> alternando pillole formative, sfide lessicali, casi situazionali su <em>Shadow AI</em> e <em>allucinazioni</em> e uno scenario decisionale complesso.
-          </p>
-
-          <div class="case-grid">
-            <div>
-              <h3 class="case-subtitle">Architettura didattica &amp; meccaniche di gioco</h3>
-              <ul class="feature-list">
-                <li><strong>1° Livello · Le 4 regole d'oro (Blocchi 1–10):</strong> scoperta attiva della <em>"Formula dei 4 Mattoni"</em> (<strong>Contesto, Ruolo, Formato, Vincoli</strong>) tramite sfide <em>Indovina la parola</em>, griglia di lettere <em>Squares</em> e riordino logico <em>Sequenze</em>.</li>
-                <li><strong>2° Livello · Quando condividere dati? (Blocchi 11–21):</strong> sondaggio di autovalutazione, evidenze scientifiche (studio <em>Harvard Business School &amp; MIT</em> sul rischio del pilota automatico) e 5 micro-casi aziendali <em>Vero o Falso</em> (Martina, Luca, Sara, Francesco, Sofia) su GDPR, anonimizzazione e <em>Grounding</em>.</li>
-                <li><strong>3° Livello · Mettiti alla prova! (Blocchi 22–26 · 3 Vite ❤️):</strong> verifica finale con vincolo di 3 vite, <em>Cruciverba</em> di riepilogo a 5 voci e <em>Scenario decisionale</em> finale per l'ufficio Acquisti.</li>
-              </ul>
-
-              <div class="cta-row" style="margin-top: 1.25rem;">
-                <a href="https://go.gamindo.com/?cd=OU5MQXY7KD-PA_01OX-aN-A_010DHYHHIMEMOPH7Q0ANPNIM76H7DCA94-HY9Q8P-aPQL8AN-aOWOPaG56OXSUFI.1F8" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-                  <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg>Gioca a schermo intero
-                </a>
-                <a href="moduli-formativi/corso-ai-prompting/storyboard-ai-prompting.html" class="btn btn-secondary btn-sm">
-                  <svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>Leggi lo Storyboard (26 blocchi)
-                </a>
-                <a href="lms.html?course=corso-ai-prompting" class="btn btn-secondary btn-sm">
-                  <svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg>Versione Micro-LMS
-                </a>
-              </div>
-
-              <div class="case-metrics" aria-label="Metriche del modulo gamificato">
-                <div class="case-metric-card">
-                  <span class="case-metric-val">3 Livelli</span>
-                  <span class="case-metric-lbl">Progressione guidata</span>
-                </div>
-                <div class="case-metric-card">
-                  <span class="case-metric-val">26 Blocchi</span>
-                  <span class="case-metric-lbl">Micro-alternanza attiva</span>
-                </div>
-                <div class="case-metric-card">
-                  <span class="case-metric-val">7 Meccaniche</span>
-                  <span class="case-metric-lbl">Word game, swipe &amp; scenari</span>
-                </div>
-                <div class="case-metric-card">
-                  <span class="case-metric-val">~8–10 min</span>
-                  <span class="case-metric-lbl">Fruizione mobile-first</span>
-                </div>
-              </div>
-
-              <div class="case-highlight-box">
-                <p>
-                  🎯 <strong>Logica di gamification:</strong> vite illimitate con <em>ripetizione degli errori</em> nei livelli 1–2 per creare uno spazio sicuro; <strong>3 vite</strong> nel livello finale per verificare la padronanza reale.
-                </p>
-              </div>
-            </div>
-
-            <div>
-              <div class="map-embed gamindo-embed">
-                <div class="map-embed-header">
-                  <span><svg class="icon" aria-hidden="true"><use href="#i-award"></use></svg>Gamindo Player · Lavorare con l'AI</span>
-                  <span class="map-live"><span class="status-dot" aria-hidden="true"></span>Giocabile Live</span>
-                </div>
-                <iframe
-                  src="https://go.gamindo.com/?cd=OU5MQXY7KD-PA_01OX-aN-A_010DHYHHIMEMOPH7Q0ANPNIM76H7DCA94-HY9Q8P-aPQL8AN-aOWOPaG56OXSUFI.1F8"
-                  title="Percorso gamificato realizzato con Gamindo Builder: Lavorare con l'AI - Prompting Efficace e Sicuro"
-                  allow="fullscreen; autoplay"
-                  allowfullscreen
-                  loading="lazy"></iframe>
-              </div>
-              <p class="map-caption">Gioco reale integrato da Gamindo Builder: clicca su «Inizia» qui sopra per esplorare la mappa dei livelli e le sfide interattive.</p>
-            </div>
-          </div>
-        </article>
-
-        <!-- Caso 3: Accento & mappa reale -->
-        <article class="case-study reveal" id="case-accento" aria-labelledby="title-case-accento">
-          <div class="case-meta">
-            <span class="badge badge-green">Educativa territoriale</span>
-            <span class="badge">Accento Società Cooperativa Sociale</span>
-            <span class="badge">Reggio Emilia · Apr 2026 – Lug 2026</span>
-          </div>
-
-          <h2 class="case-title" id="title-case-accento">Mappa digitale per la prossimità &amp; database delle risorse</h2>
-          <p class="case-lead">
-            Nel lavoro di educativa domiciliare e territoriale a Reggio Emilia con Accento ho collaborato a stretto contatto con i Servizi Sociali e l'équipe multidisciplinare per supportare famiglie e minori, affiancando all'intervento relazionale la riorganizzazione degli strumenti informativi.
-          </p>
-
-          <div class="case-grid">
-            <div>
-              <h3 class="case-subtitle">Cosa ho realizzato</h3>
-              <ul class="feature-list">
-                <li><strong>Mappa territoriale interattiva (Google My Maps):</strong> ideazione e realizzazione del prototipo georeferenziato per individuare a colpo d'occhio poli educativi, spazi compiti, centri pomeridiani e punti di supporto specialistico a Reggio Emilia.</li>
-                <li><strong>Database territoriale su NotebookLM:</strong> strutturazione di una base documentale interrogabile per consultare rapidamente convenzioni, protocolli e riferimenti dei servizi territoriali.</li>
-                <li><strong>Gestione documentale &amp; privacy:</strong> aggiornamento della documentazione ufficiale (DOS) su Google Drive nel rispetto del GDPR e rendicontazione oraria sul gestionale Gecos.</li>
-              </ul>
-              <a href="https://www.google.com/maps/d/viewer?mid=1H5ibKeztsp4rp8qBSioGRGZP5wwkFGs&amp;ll=44.69945068522319%2C10.632194000000013&amp;z=12" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">
-                <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg>Apri la mappa a schermo intero
-              </a>
-            </div>
-
-            <div>
-              <div class="map-embed">
-                <div class="map-embed-header">
-                  <span><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg>Risorse educative · Reggio Emilia</span>
-                  <span class="map-live"><span class="status-dot" aria-hidden="true"></span>Live</span>
-                </div>
-                <iframe
-                  src="https://www.google.com/maps/d/embed?mid=1H5ibKeztsp4rp8qBSioGRGZP5wwkFGs&amp;ll=44.69945068522319%2C10.632194000000013&amp;z=12"
-                  title="Mappa interattiva delle risorse educative di Reggio Emilia realizzata con Google My Maps"
-                  loading="lazy"
-                  allowfullscreen></iframe>
-              </div>
-              <p class="map-caption">Mappa reale navigabile: puoi zoomare e cliccare sui punti di interesse.</p>
-            </div>
-          </div>
-        </article>
-
-        <!-- Caso 4: NotebookLM & AI-Assisted Instructional Design -->
-        <article class="case-study reveal" id="case-notebooklm" aria-labelledby="title-case-notebooklm">
-          <div class="case-meta">
-            <span class="badge badge-green">AI &amp; Instructional Design</span>
-            <span class="badge">Knowledge Grounding</span>
-            <span class="badge badge-terra">NotebookLM &amp; RAG Didattico</span>
-            <span class="badge">Metodologia &amp; Sperimentazione</span>
-          </div>
-
-          <h2 class="case-title" id="title-case-notebooklm">AI-Assisted Instructional Design &amp; Knowledge Grounding con NotebookLM</h2>
-          <p class="case-lead">
-            Come trasformare manuali istituzionali e basi documentali complesse in percorsi di microlearning ad alto valore pedagogico, riducendo al minimo il rischio di allucinazioni e vincolando la generazione dei contenuti a fonti primarie certificate.
-          </p>
-
-          <div class="task-grid reveal-stagger">
-            <div class="task-card">
-              <span class="fact-icon"><svg class="icon" aria-hidden="true"><use href="#i-target"></use></svg></span>
-              <h3>Source Grounding &amp; Riduzione delle Allucinazioni</h3>
-              <p>Alimentazione di NotebookLM esclusivamente con documenti istituzionali, protocolli dei Servizi Sociali e testi scientifici accreditati. L'AI risponde citando puntualmente i passaggi originari, assicurando totale attendibilità pedagogica e conformità normativa.</p>
-            </div>
-            <div class="task-card">
-              <span class="fact-icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></span>
-              <h3>Dalla Teoria al Microlearning Attivo</h3>
-              <p>Progettazione di prompt didattici per estrarre obiettivi formativi secondo la Tassonomia di Bloom, sintetizzando corposi dossier in pillole da 2-3 minuti: flashcard di richiamo attivo, dilemmi decisionali a bivi e spunti di riflessione metacognitiva.</p>
-            </div>
-            <div class="task-card">
-              <span class="fact-icon terra"><svg class="icon" aria-hidden="true"><use href="#i-award"></use></svg></span>
-              <h3>Integrazione Diretta nell'LMS</h3>
-              <p>I micro-moduli generati confluiscono nel file <code>courses.json</code> del prototipo LMS, arricchiti da tracciamenti xAPI simulati e fruibili in mobilità senza dipendere da infrastrutture pesanti o backend esterni.</p>
-            </div>
-          </div>
-
-          <div class="case-highlight-box">
-            <p>
-              💡 <strong>Sperimentazione applicata:</strong> La metodologia di progettazione didattica è la stessa adottata come riferimento per strutturare le pillole formative evidence-based e i Learning Object multimediali nella <a href="lms.html">Piattaforma LMS</a>.
-            </p>
-          </div>
-        </article>
-
-        <div class="cta-row center mt-lg reveal">
-          <a href="lms.html" class="btn btn-primary">Prova il prototipo LMS <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
-          <a href="profilo.html" class="btn btn-secondary">Leggi il curriculum</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-inner">
-        <div class="footer-brand">
-          <span class="brand-mark" aria-hidden="true">AB</span>
-          <h2>Alberto Bedeschi</h2>
-          <p data-i18n="footer.bio">Progettista formativo digitale e studente magistrale in Teorie e Metodi del Digital Learning (LM-93).</p>
-        </div>
-        <div class="footer-col">
-          <h3 data-i18n="footer.explore">Esplora</h3>
-          <ul>
-            <li><a href="chi-sono.html" data-i18n="nav.about">Chi sono</a></li>
-            <li><a href="lms.html" data-i18n="nav.lms">Piattaforma LMS</a></li>
-            <li><a href="progetti.html" data-i18n="footer.projects">Casi studio &amp; progetti</a></li>
-            <li><a href="profilo.html" data-i18n="nav.cv">Curriculum</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h3 data-i18n="footer.contacts">Contatti</h3>
-          <ul>
-            <li><a href="mailto:alberto.bedeschi97@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg>alberto.bedeschi97@gmail.com</a></li>
-            <li><a href="tel:+393405888657"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg>340 588 8657</a></li>
-            <li><a href="https://www.linkedin.com/in/alberto-bedeschi" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg>LinkedIn</a></li>
-            <li><span><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg><span data-i18n="footer.location">Reggio Emilia · Automunito</span></span></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-copy">
-        <span>© <span data-year>2026</span> Alberto Bedeschi</span>
-        <span data-i18n="footer.tagline">Spazio professionale e didattico</span>
-      </div>
-    </div>
-  </footer>
-
-  <script src="main.js?v=20261119"></script>
-  <script src="i18n.js?v=20261119"></script>
-</body>
-</html>
+<body class="selva">
+<a class="jump" href="#main"><span data-en="Skip to content">Vai al contenuto</span></a>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="ab-out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></symbol>
+<symbol id="ab-download" viewBox="0 0 24 24"><path d="M12 2V15m-6-6 6 6 6-6M3 16v5h18v-5"/></symbol>
+<symbol id="ab-down" viewBox="0 0 24 24"><path d="M12 3v17M5 13l7 7 7-7"/></symbol>
+<symbol id="ab-up" viewBox="0 0 24 24"><path d="M12 21V4m7 7-7-7-7 7"/></symbol>
+<symbol id="ab-moon" viewBox="0 0 24 24"><path d="M20.9 14.2A9.1 9.1 0 0 1 9.8 3.1a9.1 9.1 0 1 0 11.1 11.1Z"/></symbol>
+<symbol id="ab-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></symbol>
+<symbol id="ab-menu" viewBox="0 0 24 24"><path d="M2 7h20M2 16h20"/></symbol>
+<symbol id="ab-list" viewBox="0 0 24 24"><path d="M7 5h15M7 12h15M7 19h15M2 5h.5M2 12h.5M2 19h.5"/></symbol>
+<symbol id="ab-tree" viewBox="0 0 24 24"><path d="M12 22V6m0 8L5 9m7 9 7-7"/><circle cx="5" cy="7" r="2"/><circle cx="12" cy="4" r="2"/><circle cx="19" cy="9" r="2"/></symbol>
+<symbol id="ab-close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+<symbol id="ab-bazzite" viewBox="0 0 48 48">
+ <path d="M17 14h14c6 0 9 4 11 15 1 7-2 11-7 7l-6-6H19l-6 6c-5 4-8 0-7-7 2-11 5-15 11-15Z"/>
+ <path d="M13 22h8m-4-4v8m13-3h.5m4-4h.5" stroke-width="2.3"/><path d="M21 19h6"/>
+</symbol>
+<symbol id="ab-notes" viewBox="0 0 48 48">
+ <path d="M26 39H11V10h21v9M16 10V6h20v14M16 17h10m-10 5h6m-6 5h4"/>
+ <circle cx="31" cy="29" r="7.5"/><path d="m36.5 34.5 6 6"/>
+</symbol>
+<symbol id="ab-audio" viewBox="0 0 48 48">
+ <path d="M7 30v-7a17 17 0 0 1 34 0v7M7 26q0-3 3-3h4v15h-3q-4 0-4-5Zm34 0q0-3-3-3h-4v15h3q4 0 4-5Z"/>
+ <path d="M20 24v8m4-13v18m4-14v10"/>
+</symbol>
+<symbol id="ab-book" viewBox="0 0 48 48">
+ <path d="M24 15Q17 9 7 11v23q10-2 17 4 7-6 17-4V11q-10-2-17 4v23M12 17q4-.4 8 2m-8 4q4-.4 8 2m8-6q4-2.4 8-2m-8 8q4-2.4 8-2"/>
+</symbol>
+<symbol id="ab-dino" viewBox="0 0 48 48">
+ <path d="M6 42 32 16M14 34C11 25 14 19 21 12S37 5 41 7c1 9-2 15-6 19l-8 1 4 3q-7 6-17 4ZM22 26v-8m4 4 8-1"/>
+</symbol>
+<symbol id="ab-ai" viewBox="0 0 48 48">
+ <path d="M38 23v6a5 5 0 0 1-5 5H20L9 41l2-8a5 5 0 0 1-4-5V15a5 5 0 0 1 5-5h11"/>
+ <path d="M33 4c1.4 7 2.3 8 9 9-6.7 1-7.6 2-9 9-1.3-7-2.2-8-9-9 6.8-1 7.7-2 9-9ZM15 20h8m-8 6h12"/>
+</symbol>
+<symbol id="ab-skilla" viewBox="0 0 48 48">
+ <rect x="5" y="8" width="38" height="27" rx="4"/><path d="M16 41h16m-8-6v6M17 21l5 5 10-10"/>
+</symbol>
+<symbol id="ab-map" viewBox="0 0 48 48">
+ <path d="m13 16-8 4v21l12-5 14 5 12-5V15l-8 3M17 26v10m14-10v15"/>
+ <path d="M32 13c0 6-8 13-8 13s-8-7-8-13a8 8 0 0 1 16 0Z"/><circle cx="24" cy="13" r="2.7"/>
+</symbol>
+</defs></svg>
+<header class="mast">
+<div class="bar">
+<a class="identity" href="index.html"><span class="mark" aria-hidden="true">AB</span>Alberto Bedeschi</a>
+<nav id="links" aria-label="Menu">
+<a href="index.html#innovazione">AI &amp; Innovation</a>
+<a href="index.html#lab">Learning Lab</a>
+<a href="index.html#progetti"><span data-en="Projects">Progetti</span></a>
+<a href="index.html#percorso"><span data-en="About">Percorso</span></a>
+<a href="index.html#contatti"><span data-en="Contact">Contatti</span></a>
+<a class="cv" href="Alberto_Bedeschi_CV.pdf" download><span data-en="CV (IT)">Scarica CV</span> <svg aria-hidden="true" class="pic"><use href="#ab-download"/></svg></a>
+</nav>
+<div class="tools">
+<button id="lang" lang="en" aria-label="English">EN</button>
+<button id="theme" data-label="Tema scuro|Dark mode" aria-label="Tema scuro" aria-pressed="false"><svg aria-hidden="true" class="pic"><use href="#ab-moon"/></svg> <svg aria-hidden="true" class="pic"><use href="#ab-sun"/></svg></button>
+<button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg aria-hidden="true" class="pic"><use href="#ab-menu"/></svg> <svg aria-hidden="true" class="pic"><use href="#ab-close"/></svg></button>
+</div></div></header>
+<main id="main" class="standalone"><section id="progetti" class="chapter work" aria-labelledby="tit-progetti">
+<div class="wrap">
+<p class="eyebrow"><span data-en="07 cases">07 casi</span></p>
+<h1 id="tit-progetti"><span data-en="Selected">Progetti</span> <em><span data-en="work">selezionati</span></em></h1>
+<div class="trials">
+<details class="quick-lab"><summary class="underline"><span data-en="Radura LMS · Courses and editor (IT)">Radura LMS · Corsi ed editor</span> <svg aria-hidden="true" class="pic"><use href="#ab-down"/></svg></summary><div><a class="underline" href="lms.html?course=corso-dinosauri-learning-object"><span data-en="Fossils to feathers">Dai fossili alle piume</span><svg aria-hidden="true" class="pic"><use href="#ab-out"/></svg></a><a class="underline" href="lms.html?course=corso-clark-mayer"><span data-en="Clark &amp; Mayer">Clark &amp; Mayer</span><svg aria-hidden="true" class="pic"><use href="#ab-out"/></svg></a><a class="underline" href="lms.html?course=corso-ai-prompting"><span data-en="Working with AI">Lavorare con l’IA</span><svg aria-hidden="true" class="pic"><use href="#ab-out"/></svg></a><a class="underline" href="lms.html?edit=1"><span data-en="Course editor">Editor dei corsi</span><svg aria-hidden="true" class="pic"><use href="#ab-out"/></svg></a></div></details>
+</div>
+<div class="cases" id="project-list">
+<details class="case" id="case-lms">
+  <summary><span class="thumb book" aria-hidden="true"><svg class="glyph" viewBox="0 0 48 48"><use href="#ab-book"/></svg></span>
+  <span class="case-text"><span class="caption"><span data-en="Personal prototype · Digital Learning">Prototipo personale · Digital Learning</span></span><strong><span data-en="Radura LMS">Radura LMS</span></strong>
+  <span class="blurb"><span data-en="A lab to create and take short courses">Un laboratorio per creare e seguire corsi brevi</span></span></span><span class="plus" aria-hidden="true"></span></summary>
+  <div class="expanded"><p><span data-en="I designed a local workspace for creating and taking short courses, leading its instructional design, accessibility and checks with support from AI agents. Explore three modules, starting with “Fossils to feathers”, or edit a lesson in the Author Studio.">Ho progettato un ambiente locale per creare e seguire corsi brevi, guidandone struttura didattica, accessibilità e verifiche con il supporto di agenti IA. Puoi esplorare tre corsi, a partire da «Dai fossili alle piume», o modificare una lezione nello Studio autore.</span></p><div class="actions"><a class="underline" href="radura.html"><span data-en="View project">Scopri il progetto</span><svg aria-hidden="true" class="pic"><use href="#ab-out"/></svg></a><a class="underline" href="lms.html"><span data-en="Open Radura LMS">Apri Radura LMS</span><svg aria-hidden="true" class="pic"><use href="#ab-out"/></svg></a><a class="underline" href="lms.html?edit=1"><span data-en="Try the editor">Prova l’editor</span><svg aria-hidden="true" class="pic"><use href="#ab-out"/></svg></a></div></div></details>
+<details class="case" id="case-skilla">
+  <summary><span class="thumb skilla" aria-hidden="true"><svg class="glyph" viewBox="0 0 48 48"><use href="#ab-skilla"/></svg></span>
+  <span class="case-text"><span class="caption"><span data-en="Curricular internship · 300 hours">Tirocinio curriculare · 300 ore</span></span><strong><span data-en="Skilla – Amicucci Formazione">Skilla – Amicucci Formazione</span></strong>
+  <span class="blurb"><span data-en="Instructional review, accessibility and chatbot testing.">Revisione didattica, accessibilità e test su un chatbot formativo.</span></span></span><span class="plus" aria-hidden="true"></span></summary>
+  <div class="expanded"><p><span data-en="During a supervised 300-hour internship, I reviewed e-learning storyboards and content, wrote quizzes, checked accessibility and prepared materials for translation. I also tested prompt variations to evaluate chatbot course suggestions and joined team discussions shaping the AI tutor Arianna.">In un tirocinio supervisionato di 300 ore ho revisionato storyboard e contenuti e-learning, scritto quiz, controllato l’accessibilità e preparato materiali per le traduzioni. Ho inoltre testato varianti di prompt per valutare i corsi proposti da un chatbot e partecipato alle riunioni del team per l’ideazione del tutor IA Arianna.</span></p><div class="actions"><a class="underline" href="index.html#percorso"><span data-en="Experience and education">Esperienze e studi</span><svg aria-hidden="true" class="pic"><use href="#ab-out"/></svg></a></div></div></details>
+<details class="case" id="case-notebooklm">
+  <summary><span class="thumb notes" aria-hidden="true"><svg class="glyph" viewBox="0 0 48 48"><use href="#ab-notes"/></svg></span>
+  <span class="case-text"><span class="caption"><span data-en="Accento · Personal use of NotebookLM">Accento · Uso personale di NotebookLM</span></span><strong><span data-en="Searching documents with NotebookLM">Cercare nei documenti con NotebookLM</span></strong>
+  <span class="blurb"><span data-en="How do you trace the source behind a service requirement?">Come risalire alla fonte che stabilisce l’accesso a un servizio?</span></span></span><span class="plus" aria-hidden="true"></span></summary>
+  <div class="expanded"><p><span data-en="While working at Accento, I used NotebookLM personally to organise procedures and agreements and quickly trace service requirements. For this site I built a separate demo with fictional data and simulated answers to show why checking exceptions in the original source matters.">Durante il lavoro in Accento ho usato NotebookLM a livello personale per organizzare protocolli e convenzioni e risalire rapidamente ai requisiti dei servizi. Per il portfolio ho costruito una demo distinta con dati inventati e risposte simulate, per mostrare perché controllare le eccezioni nella fonte originale è decisivo.</span></p><div class="actions"><button class="pill primary" data-verify aria-haspopup="dialog"><span data-en="Check the source">Prova la verifica</span></button></div></div></details>
+<details class="case" id="case-gamindo-ai">
+  <summary><span class="thumb ai" aria-hidden="true"><svg class="glyph" viewBox="0 0 48 48"><use href="#ab-ai"/></svg></span>
+  <span class="case-text"><span class="caption"><span data-en="Personal project · Instructional Design">Progetto personale · Instructional Design</span></span><strong><span data-en="Working with AI">Lavorare con l’IA</span></strong>
+  <span class="blurb"><span data-en="A three-level micro-course on using and evaluating AI at work.">Un micro-corso in tre livelli per usare e valutare l’IA al lavoro.</span></span></span><span class="plus" aria-hidden="true"></span></summary>
+  <div class="expanded"><p><span data-en="Built with Gamindo Builder for a job application, this three-level module covers prompt writing, critical verification of outputs and data privacy. The 26-block storyboard documents the instructional design, activities and feedback.">Realizzato con Gamindo Builder per una candidatura, il percorso affronta scrittura dei prompt, verifica critica delle risposte e tutela dei dati in tre livelli. Lo storyboard in 26 blocchi documenta scelte didattiche, attività e feedback.</span></p><div class="actions"><a class="underline" href="moduli-formativi/corso-ai-prompting/storyboard-ai-prompting.html"><span data-en="Storyboard · 26 blocks (IT)">Storyboard · 26 blocchi</span><svg aria-hidden="true" class="pic"><use href="#ab-out"/></svg></a><a class="underline" href="moduli-formativi/corso-ai-prompting/gioco-interattivo.html"><span data-en="Gamindo course (IT)">Percorso Gamindo</span><svg aria-hidden="true" class="pic"><use href="#ab-out"/></svg></a></div></div></details>
+<details class="case" id="case-bazzite">
+  <summary><span class="thumb bazzite" aria-hidden="true"><svg class="glyph" viewBox="0 0 48 48"><use href="#ab-bazzite"/></svg></span>
+  <span class="case-text"><span class="caption"><span data-en="Collaboration · AI-assisted development">Collaborazione · Sviluppo assistito da IA</span></span><strong><span data-en="Bazzite Companion">Bazzite Companion</span></strong>
+  <span class="blurb"><span data-en="An app to control a Linux PC remotely.">Un’app per gestire un PC Linux a distanza.</span></span></span><span class="plus" aria-hidden="true"></span></summary>
+  <div class="expanded"><p><span data-en="A shared project where my collaborator originated the idea and led technical development. I proposed features, contributed to AI-assisted prototyping with Antigravity and supported my co-author with GitHub and coding agents.">Progetto condiviso in cui idea iniziale e guida tecnica sono del coautore. Ho proposto funzionalità, contribuito alla prototipazione assistita da agenti con Antigravity e affiancato il collaboratore nell’uso di GitHub e degli strumenti IA.</span></p><div class="actions"><a class="underline" href="https://github.com/marcog1995/bazzite-companion"><span data-en="View on GitHub">Codice su GitHub</span><svg aria-hidden="true" class="pic"><use href="#ab-out"/></svg></a></div></div></details>
+<details class="case" id="case-voce">
+  <summary><span class="thumb audio" aria-hidden="true"><svg class="glyph" viewBox="0 0 48 48"><use href="#ab-audio"/></svg></span>
+  <span class="case-text"><span class="caption"><span data-en="AI experimentation · Work in progress">Sperimentazione IA · In sviluppo</span></span><strong><span data-en="A text-to-speech reader for Linux">Lettore vocale per Linux</span></strong>
+  <span class="blurb"><span data-en="An experiment to revisit study materials away from the screen.">Un esperimento per riascoltare i materiali universitari lontano dallo schermo.</span></span></span><span class="plus" aria-hidden="true"></span></summary>
+  <div class="expanded"><p><span data-en="With support from AI agents, I’m experimenting with a study reader that splits texts into sections for Gemini speech synthesis, saving audio locally for repeat listening. End-to-end playback is still under testing.">Con il supporto di agenti IA sto sperimentando un lettore per la magistrale che suddivide i testi in sezioni per la sintesi vocale con Gemini, salvando l’audio in locale per riascoltarlo senza rigenerarlo. L’intera pipeline di riproduzione è ancora in fase di verifica.</span></p><div class="actions"></div></div></details>
+<details class="case" id="case-accento">
+  <summary><span class="thumb map" aria-hidden="true"><svg class="glyph" viewBox="0 0 48 48"><use href="#ab-map"/></svg></span>
+  <span class="case-text"><span class="caption"><span data-en="Accento · Local resource mapping">Accento · Digitalizzazione territoriale</span></span><strong><span data-en="Mapping local education services">Una mappa per i servizi educativi</span></strong>
+  <span class="blurb"><span data-en="An interactive view of educational resources in Reggio Emilia.">Le risorse educative di Reggio Emilia raccolte in una mappa interattiva.</span></span></span><span class="plus" aria-hidden="true"></span></summary>
+  <div class="expanded"><p><span data-en="As a community educator, I mapped local services in Reggio Emilia with Google My Maps to locate nearby resources more quickly when planning family support.">Durante il lavoro di educatore territoriale ho mappato con Google My Maps i servizi locali di Reggio Emilia, così da individuare più rapidamente le risorse vicine alle famiglie nella progettazione degli interventi.</span></p><div class="actions"><a class="underline" href="https://www.google.com/maps/d/viewer?mid=1H5ibKeztsp4rp8qBSioGRGZP5wwkFGs&amp;ll=44.69945068522319%2C10.632194000000013&amp;z=12"><span data-en="Open the map (IT)">Consulta la mappa</span><svg aria-hidden="true" class="pic"><use href="#ab-out"/></svg></a></div></div></details>
+</div>
+<button type="button" class="more-cases underline" aria-controls="project-list" aria-expanded="false" hidden><span><span data-en="3 more projects">Altri 3 progetti</span></span><span><span data-en="Show fewer">Mostra meno</span></span><svg aria-hidden="true" class="pic"><use href="#ab-down"/></svg></button>
+</div></section>
+</main><dialog id="source-check" aria-labelledby="source-title">
+<div class="doc-top"><p class="eyebrow"><span data-en="AI and documents">IA e documenti</span></p>
+<button class="round exit" aria-label="Chiudi" data-label="Chiudi|Close"><svg aria-hidden="true" class="pic"><use href="#ab-close"/></svg></button></div>
+<h2 id="source-title"><span data-en="From question to source">Dalla domanda alla fonte</span></h2>
+<p class="fiction"><span data-en="Local demo with fictional documents. Search uses keywords and AI responses are simulated.">Demo locale con documenti inventati. La ricerca usa parole chiave e le risposte IA sono simulate.</span></p>
+<div class="modes" role="group" aria-label="Demo">
+<button class="find-mode" aria-pressed="true"><span data-en="Search">Cerca</span></button>
+<button class="test-mode" aria-pressed="false"><span data-en="Check an answer">Verifica una risposta</span></button></div>
+<div class="finder">
+<label for="query"><span data-en="What would you like to know?">Che cosa vuoi sapere?</span></label>
+<form class="querybar" role="search">
+<input type="search" autocomplete="off" id="query" maxlength="160" placeholder="Sala, software, computer…">
+<button class="pill primary" type="submit"><span data-en="Search">Cerca</span></button></form>
+<div class="samples"><button><span data-en="Meeting room">Sala riunioni</span></button><button><span data-en="New software">Nuovo software</span></button><button><span data-en="Laptop">Portatile</span></button></div>
+<div class="hitcount" role="status" aria-live="polite"></div>
+<div class="extracts">
+<article data-terms="prenotare sala riunione riunioni incontro ritardo anticipo venerdi eccezione deroga meeting room book booking late">
+<h3><span data-en="Room bookings">Prenotazione delle sale</span></h3>
+<p><span data-en="Submit the request two working days in advance. If you are late, you can ask for an exception.">Invia la richiesta due giorni lavorativi prima. In caso di ritardo, puoi chiedere un’eccezione.</span></p>
+<details><summary><span data-en="Read the staff guide · § 4">Leggi la guida interna · § 4</span></summary>
+<blockquote><span data-en="Requests must be submitted at least two working days in advance. For late requests the manager may grant an exception if the room is available.">Le richieste si inviano almeno due giorni lavorativi prima. Per le richieste tardive il responsabile può concedere una deroga, se la sala è libera.</span></blockquote></details>
+<button class="underline check-room"><span data-en="Compare three AI answers">Confronta tre risposte IA</span> <svg aria-hidden="true" class="pic"><use href="#ab-out"/></svg></button>
+</article>
+<article data-terms="installare programma licenze strumenti software prova nuovo install evaluate license trial tool app">
+<h3><span data-en="Evaluating new software">Valutazione di un nuovo software</span></h3>
+<p><span data-en="Before the trial, describe the task and how you will measure the result. IT approval is required.">Prima della prova indica l’attività da migliorare e come misurerai il risultato. Serve la conferma del referente IT.</span></p>
+<details><summary><span data-en="Read the IT procedure · § 2">Leggi la procedura IT · § 2</span></summary>
+<blockquote><span data-en="The trial request must specify a use case and an evaluation criterion. The IT contact authorises activation for up to 14 days.">La richiesta di prova deve indicare un caso d’uso e un criterio di valutazione. Il referente IT autorizza l’attivazione per un massimo di 14 giorni.</span></blockquote></details>
+</article>
+<article data-terms="pc laptop computer portatile da remoto trasferta prestito restituzione dispositivo device borrow work equipment remote travel">
+<h3><span data-en="Laptop loans">Prestito di un portatile</span></h3>
+<p><span data-en="Check availability with IT before arranging collection. The standard loan period is five working days.">Verifica la disponibilità con il supporto IT prima di fissare il ritiro. La durata ordinaria è di cinque giorni lavorativi.</span></p>
+<details><summary><span data-en="Read the equipment rules · § 7">Leggi il regolamento attrezzature · § 7</span></summary>
+<blockquote><span data-en="Loan laptops can be collected once IT confirms availability. Return them within five working days unless an extension is granted in writing.">I portatili in prestito si ritirano dopo la conferma di disponibilità del supporto IT. Vanno restituiti entro cinque giorni lavorativi salvo proroga scritta.</span></blockquote></details>
+</article>
+</div>
+<p class="nohit" hidden><span data-en="No source found. Try “room”, “software” or “laptop”.">Nessuna fonte trovata. Prova con «sala», «software» o «portatile».</span></p>
+</div>
+<div class="review" hidden>
+<p><span data-en="A colleague wants to book the meeting room for Friday. Today is Thursday. What would you tell them?">Un collega vuole prenotare la sala riunioni per venerdì. Oggi è giovedì. Che cosa gli rispondi?</span></p>
+<blockquote><strong><span data-en="Staff guide · § 4">Guida interna · § 4</span></strong>
+<span data-en="Requests must be submitted at least two working days in advance. ">Le richieste si inviano almeno due giorni lavorativi prima. </span><mark><span data-en="For late requests the manager may grant an exception if the room is available.">Per le richieste tardive il responsabile può concedere una deroga, se la sala è libera.</span></mark></blockquote>
+<p class="prompt"><span data-en="Select the answer best supported by the text.">Scegli la risposta meglio sostenuta dal testo.</span></p>
+<div class="answers">
+<button aria-pressed="false"><span data-en="“Yes, you can book it if the room is available.”">«Sì, puoi prenotare se la sala è libera.»</span></button>
+<button aria-pressed="false"><span data-en="“No, the booking deadline has passed.”">«No, il termine per prenotare è scaduto.»</span></button>
+<button aria-pressed="false"><span data-en="“The deadline has passed. If the room is available, you can ask the manager for an exception.”">«Il termine è passato. Se la sala è libera, puoi chiedere una deroga al responsabile.»</span></button>
+</div>
+<div class="explanation" role="status">
+<p hidden><span data-en="Approval is missing. Availability is just one of the two conditions.">Manca l’autorizzazione. La disponibilità della sala è solo una delle due condizioni.</span></p>
+<p hidden><span data-en="The deadline has passed, but the guide allows an exception. Read the second sentence again.">Il termine è scaduto, ma il testo prevede un’eccezione. Rileggi la seconda frase.</span></p>
+<p hidden><span data-en="Yes. This answer distinguishes the rule from the exception and states who decides. When checking AI output, verify exceptions and responsibilities in the original text.">Esatto. La risposta distingue la regola dalla deroga e indica chi può decidere. Quando valuti una risposta IA, controlla eccezioni e responsabilità nel testo originale.</span></p>
+</div>
+<div class="actions"><button type="button" class="underline again"><span data-en="Start over">Ricomincia</span></button><a class="underline" href="#case-notebooklm"><span data-en="Read the Accento case">Leggi il caso Accento</span> <svg aria-hidden="true" class="pic"><use href="#ab-out"/></svg></a></div>
+</div>
+</dialog>
+<footer id="contatti" class="contact">
+<div class="wrap">
+<div><p class="eyebrow"><span data-en="Contact">Contatti</span></p>
+<h2><span data-en="Let’s talk">Parliamone</span><em>.</em></h2>
+<p><span data-en="I’m looking for roles in Instructional Design and Digital Learning, with room for technological innovation, digitalisation and applied AI, preferably remote or hybrid.">Cerco opportunità come Instructional Designer e nel Digital Learning, con spazio per innovazione tecnologica, digitalizzazione e IA applicata, preferibilmente da remoto o in modalità ibrida.</span></p>
+</div>
+<div class="addresses">
+<a class="underline" href="mailto:alberto.bedeschi97@gmail.com">alberto.bedeschi97@gmail.com <svg aria-hidden="true" class="pic"><use href="#ab-out"/></svg></a>
+<a class="underline" href="https://www.linkedin.com/in/alberto-bedeschi">LinkedIn <svg aria-hidden="true" class="pic"><use href="#ab-out"/></svg></a>
+<a class="underline" href="Alberto_Bedeschi_CV.pdf" download><span data-en="Download CV in Italian">Scarica il CV in PDF</span> <svg aria-hidden="true" class="pic"><use href="#ab-download"/></svg></a>
+</div>
+<div class="colophon"><span>© Alberto Bedeschi</span><button class="motion" aria-pressed="false"><span data-en="Reduce motion">Riduci movimento</span></button>
+<a href="#main"><span data-en="Back to top">Torna su</span> <svg aria-hidden="true" class="pic"><use href="#ab-up"/></svg></a></div>
+</div>
+</footer></body></html>
