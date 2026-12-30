@@ -233,7 +233,9 @@
     );
   }
 
+  // La demo autore usa soltanto il catalogo distribuito e i file della sessione.
   function storageRead(key) {
+    if (authorDemoMode) return { ok: true, value: null };
     try {
       const value = localStorage.getItem(key);
       return { ok: true, value, error: null, unavailable: false };
@@ -243,6 +245,7 @@
   }
 
   function storageWrite(key, value) {
+    if (authorDemoMode) return { ok: true, skipped: true };
     try {
       localStorage.setItem(key, value);
       return { ok: true, error: null, quotaExceeded: false, unavailable: false };
@@ -253,6 +256,7 @@
   }
 
   function storageRemove(key) {
+    if (authorDemoMode) return { ok: true, skipped: true };
     try {
       localStorage.removeItem(key);
       return { ok: true, error: null };
@@ -923,6 +927,7 @@
   // ARCHIVIO MEDIA LOCALE (INDEXEDDB, ZERO BINARI IN LOCALSTORAGE)
   // =========================================================
   function openMediaDb() {
+    if (authorDemoMode) return null;
     if (mediaDbPromise) return mediaDbPromise;
     mediaDbPromise = new Promise((resolve) => {
       if (typeof indexedDB === 'undefined') {
@@ -1030,7 +1035,7 @@
             const tx = db.transaction(MEDIA_STORE_NAME, 'readwrite');
             tx.objectStore(MEDIA_STORE_NAME).put(record);
             tx.oncomplete = () => resolve(true);
-            tx.onerror = () => resolve(false);
+            tx.onabort = tx.onerror = () => resolve(false);
           } catch {
             resolve(false);
           }
@@ -1597,7 +1602,9 @@
     if (originBar && originLabel && originDot) {
       originBar.dataset.origin = authorDemoMode ? 'demo' : catalogOrigin;
       if (authorDemoMode) {
-        originLabel.textContent = 'Demo isolata · Modifiche temporanee (non salva nel browser)';
+        originLabel.textContent = 'Demo · Bozze e progressi personali separati';
+      } else if (authorOpen && courses[activeCourseIndex] && collectCourseMediaRefs(courses[activeCourseIndex]).some(r => getMediaMeta(r.uri)?.inMemoryOnly)) {
+        originLabel.textContent = 'File temporanei. Esporta il pacchetto prima di uscire.';
       } else if (catalogOrigin === 'draft_saved') {
         originLabel.textContent = lastSavedTimeLabel
           ? `Bozza salvata in questo browser alle ${lastSavedTimeLabel}`
@@ -1638,6 +1645,7 @@
   }
 
   window.undoEditorAction = function () {
+    if (stepDirty || metaDirty || document.querySelector('dialog:modal')) return;
     if (!editorUndoStack.length) {
       showToast('Nessuna modifica da annullare.', 'info');
       return;
@@ -1656,7 +1664,7 @@
     currentStepIndex = selectedPreviewStepIndex;
     metaDirty = false;
     stepDirty = false;
-    if (el('stepEditModal').open) el('stepEditModal').close();
+    if (el('stepEditModal').open) closeStepModal(true);
     const saved = saveCourses();
     renderCourseSelector();
     renderEditorUI();
@@ -1746,7 +1754,7 @@
 
   function reportSaveOutcome(saved, successMessage, unsavedMessage) {
     if (saved.ok) {
-      showToast(successMessage, 'success');
+      showToast(saved.demo ? 'Modifica temporanea. Esporta il pacchetto prima di uscire.' : successMessage, 'success');
     } else {
       const reason = saved.quotaExceeded ? 'spazio del browser esaurito' : 'archiviazione locale non disponibile';
       showToast(`${unsavedMessage} (${reason}). Esporta il JSON per non perdere il lavoro.`, 'error', 5600);
@@ -1760,6 +1768,9 @@
     const params = new URLSearchParams(location.search);
     authorDemoMode = params.get('edit') === '1' && params.get('demo') === '1';
 
+    for (const action of ['handleResetCourses', 'exportXApiLog']) {
+      document.querySelector('[onclick="' + action + '()"]').hidden = authorDemoMode;
+    }
     await hydrateMediaStore();
     loadProgress();
 
@@ -1920,7 +1931,7 @@
   };
   window.editModule=function(i){
     activeCourseIndex=i;
-    currentStepIndex=0;
+    selectedPreviewStepIndex=currentStepIndex=0;
     authorOpen=true;
     sanitizeCourseUrlParam(courses[i].id);
     renderEditorUI();
@@ -1958,7 +1969,8 @@
       if(e.persisted && currentMode==='library')location.reload();
     });
     addEventListener('beforeunload',event=>{
-      if(stepDirty||metaDirty||catalogOrigin==='unsaved_memory'){
+      const volatile = !authorDemoMode && courses.some(c => collectCourseMediaRefs(c).some(r => getMediaMeta(r.uri)?.inMemoryOnly));
+      if(stepDirty||metaDirty||volatile||catalogOrigin==='unsaved_memory'){
         event.preventDefault();
         event.returnValue=true;
       }
@@ -2737,7 +2749,7 @@
 
     if (step.transcript) {
       html += `
-        <details class="step-transcript">
+        <details class="step-transcript"${isMediaMissing(step.audioUrl) || (step.type === 'audio' && !step.audioUrl) ? ' open' : ''}>
           <summary>Trascrizione testuale</summary>
           <div class="step-transcript-body">${lessonMarkup(step.transcript)}</div>
         </details>
@@ -2809,11 +2821,11 @@
         </div>
         <audio id="${audioId}" src="${escapeHtml(resolvedAudio)}" controls preload="metadata" class="audio-lesson-el">${trackTag}</audio>
         <div class="media-missing-note audio-error-note" id="${audioId}_err" hidden role="status">
-          File audio non disponibile: <code>${escapeHtml(audioUrl)}</code>. Verifica che il file sia caricato o presente nella cartella del corso.
+          Audio non disponibile. Puoi proseguire con i materiali qui sotto.
         </div>
         <div class="audio-speed-row" role="group" aria-label="Velocità di riproduzione">
           <span>Velocità:</span>
-          ${[0.85, 1, 1.25, 1.5].map(rate => `<button type="button" class="audio-speed-btn${rate === 1 ? ' is-active' : ''}" data-audio-id="${audioId}" data-rate="${rate}">${String(rate).replace('.', ',')}×</button>`).join('')}
+          ${[0.85, 1, 1.25, 1.5].map(rate => `<button type="button" class="audio-speed-btn${rate === 1 ? ' is-active' : ''}" aria-pressed="${rate === 1}" data-audio-id="${audioId}" data-rate="${rate}">${String(rate).replace('.', ',')}×</button>`).join('')}
           ${resolvedCaptions ? '<span class="media-ext-pill">Sottotitoli VTT</span>' : ''}
           ${isExt ? '<span class="media-ext-pill">Risorsa esterna</span>' : ''}
         </div>
@@ -2827,12 +2839,14 @@
       const durEl = document.getElementById(audio.id + '_dur');
       const errEl = document.getElementById(audio.id + '_err');
       audio.addEventListener('loadedmetadata', () => {
-        const formatted = formatSeconds(audio.duration);
+        const formatted = formatSeconds(Math.floor(audio.duration) || audio.duration);
         if (durEl && formatted) durEl.textContent = formatted;
         if (errEl) errEl.hidden = true;
       });
       audio.addEventListener('error', () => {
         if (errEl) errEl.hidden = false;
+        const transcript = container.querySelector('.step-transcript');
+        if (transcript) transcript.open = true;
       });
     });
 
@@ -2842,7 +2856,10 @@
         if (!audio) return;
         const rate = parseFloat(btn.dataset.rate) || 1;
         audio.playbackRate = rate;
-        btn.parentElement.querySelectorAll('.audio-speed-btn').forEach(b => b.classList.toggle('is-active', b === btn));
+        btn.parentElement.querySelectorAll('.audio-speed-btn').forEach(b => {
+          b.classList.toggle('is-active', b === btn);
+          b.setAttribute('aria-pressed', String(b === btn));
+        });
       });
     });
 
@@ -3003,7 +3020,7 @@
             <div class="video-placeholder-icon"><svg class="icon" aria-hidden="true"><use href="#i-headphones"></use></svg></div>
             <div>
               <strong>Audio narrato non ancora collegato</strong>
-              <p>Copia la registrazione (es. <code>.mp3</code> o <code>.m4a</code>) in <code>portfolio_topografico/moduli-formativi/${escapeHtml(course.id)}/</code> e indica il percorso nell’Editor.</p>
+              <p>Puoi continuare con i materiali disponibili. Chi crea la lezione può caricare il file dallo Studio autore.</p>
             </div>
           </div>
         `;
@@ -3013,8 +3030,8 @@
       }
       stepHTML += renderStepMediaExtras(step, `step_${currentStepIndex}`);
       stepHTML += isStepAlreadyDone
-        ? `<div class="unlock-banner ok"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg><div><strong>Ascolto completato.</strong> Puoi riascoltare la traccia o continuare.</div></div>`
-        : (freeExploreMode ? '' : `<div class="unlock-banner"><svg class="icon" aria-hidden="true"><use href="#i-headphones"></use></svg><div>Al termine dell’ascolto, premi il pulsante in basso per proseguire.</div></div>`);
+        ? `<div class="unlock-banner ok"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg><div><strong>Passaggio completato.</strong> Puoi riascoltare la traccia o continuare.</div></div>`
+        : (freeExploreMode ? '' : `<div class="unlock-banner"><svg class="icon" aria-hidden="true"><use href="#i-headphones"></use></svg><div>Dopo l’ascolto o la lettura, prosegui con il pulsante in basso.</div></div>`);
     }
 
     // ---- TEXT ----
@@ -3625,7 +3642,7 @@
       if (!uri) return;
       if (isMediaUri(uri)) {
         if (isMediaMissing(uri)) {
-          badges.push({ text: labelMissing, tone: 'danger' });
+          badges.push({ text: labelMissing, tone: 'danger', missing: true });
           hasWarning = true;
         } else {
           hasLocalMedia = true;
@@ -3647,7 +3664,8 @@
         hasWarning = true;
       } else {
         checkMediaRef(step.audioUrl, 'Audio mancante', 'Audio locale');
-        if (!step.transcript && !step.captionsUrl) {
+        if (!isMediaUri(step.audioUrl)) badges.push({ text: 'Audio collegato', tone: 'link' });
+        if (!String(step.transcript || '').trim()) {
           badges.push({ text: 'Senza trascrizione', tone: 'warn' });
         }
         if (step.captionsUrl) checkMediaRef(step.captionsUrl, 'Sottotitoli mancanti', 'VTT attivo');
@@ -3676,7 +3694,7 @@
     if (Array.isArray(step.attachments) && step.attachments.length > 0) {
       const anyMissing = step.attachments.some(a => a && isMediaUri(a.url) && isMediaMissing(a.url));
       if (anyMissing) {
-        badges.push({ text: 'Allegato mancante', tone: 'danger' });
+        badges.push({ text: 'Allegato mancante', tone: 'danger', missing: true });
         hasWarning = true;
       } else if (step.attachments.some(a => a && isMediaUri(a.url))) {
         hasLocalMedia = true;
@@ -3684,9 +3702,15 @@
       }
     }
 
-    if (!hasWarning && !badges.some(b => b.tone === 'warn')) {
+    if ((step.type === 'quiz' && step.question === 'Domanda di verifica sul contenuto appena ascoltato:') ||
+        (Array.isArray(step.options) && step.options.some(o => o.text === 'Risposta corretta' || o.text === 'Alternativa plausibile da rivedere'))) {
+      badges.push({ text: 'Rivedi il modello', tone: 'warn' });
+    }
+    if (!hasWarning && !badges.some(b => b.tone === 'warn' || b.tone === 'link')) {
       badges.unshift({ text: 'Pronta', tone: 'ok' });
     }
+    const priority = b => Number(b.tone === 'danger' || b.tone === 'warn');
+    badges.sort((a,b) => priority(b) - priority(a));
     return { badges, hasWarning, hasLocalMedia };
   }
 
@@ -3893,12 +3917,14 @@
 
   function findUnusedMediaIds() {
     const used = new Set();
-    courses.forEach(c => {
-      collectCourseMediaRefs(c).forEach(r => {
-        const id = extractMediaId(r.uri);
-        if (id) used.add(id);
-      });
-    });
+    // Conserva i media necessari per annullare una modifica o un’importazione.
+    const retain = list => list?.forEach(c => collectCourseMediaRefs(c).forEach(r => {
+      if (r.isLocal) used.add(extractMediaId(r.uri));
+    }));
+    retain(courses);
+    editorUndoStack.forEach(snapshot => retain(snapshot.courses));
+    retain(previousCatalogSnapshot);
+    retain(lastPersistedCoursesSnapshot);
     const unused = [];
     for (const id of mediaObjectUrlCache.keys()) {
       if (!used.has(id)) unused.push(id);
@@ -3906,15 +3932,47 @@
     return unused;
   }
 
+  function renderPackageReview(course, refs) {
+    const notes = [];
+    const files = refs.filter(r => r.isLocal && !r.missing);
+    if (!Array.isArray(course.objectives) || !course.objectives.some(o => String(o?.text || '').trim())) notes.push('Aggiungi un obiettivo nei dettagli del corso.');
+    else if (course.objectives.some(o => o?.text === 'Descrivere i concetti essenziali presentati nel modulo.')) notes.push('Personalizza l’obiettivo del modello.');
+    course.steps.forEach((step, i) => {
+      const flags = getStepReadiness(step).badges.filter(b => b.tone === 'warn' || (b.tone === 'danger' && !b.missing));
+      if (flags.length) notes.push(`${i+1}. ${cleanTitle(step)} · ${flags.map(b => b.text).join(', ')}`);
+    });
+    const links = refs.filter(r => !r.isLocal);
+    const warnings = notes.length + refs.filter(r => r.missing).length;
+    for (const ref of refs) {
+      if (ref.missing || !ref.isLocal) {
+        const where = ref.usages.map(u => u.idx < 0 ? 'Corso' : '#' + (u.idx + 1)).join(', ');
+        notes.push(`${where} · ${ref.name} · ${ref.missing ? 'File assente' : 'Solo collegamento'}.`);
+      }
+    }
+    const count = files.length;
+    const summary = warnings ? warnings + (warnings === 1 ? ' avviso' : ' avvisi')
+      : links.length ? links.length + (links.length === 1 ? ' file collegato' : ' file collegati')
+      : count + (count === 1 ? ' file incluso' : ' file inclusi');
+    el('reviewSummary').textContent = 'Prima di esportare · ' + summary;
+    el('reviewBody').innerHTML = (notes.length
+      ? '<ul>' + notes.map(n => '<li>' + escapeHtml(n) + '</li>').join('') + '</ul>'
+      : '') + (refs.length > count ? '<p>Solo i file caricati dal dispositivo viaggiano con il modulo.</p>' : '')
+      + '<p>' + count + ' file nel pacchetto. Note e progressi restano nel browser. Puoi esportare anche una bozza.</p>';
+    el('reviewSummary').parentElement.dataset.warnings = String(warnings > 0);
+  }
+
   function renderEditorMediaLibrary(course) {
     const panel = document.getElementById('editorMediaPanel');
     const countEl = document.getElementById('editorMediaCount');
     if (!panel || !course) return;
     const refs = collectCourseMediaRefs(course);
+    renderPackageReview(course, refs);
     const unusedIds = findUnusedMediaIds();
     if (countEl) countEl.textContent = String(refs.length);
 
-    const storageNote = mediaDbAvailable
+    const storageNote = authorDemoMode || refs.some(r => getMediaMeta(r.uri)?.inMemoryOnly)
+      ? '<p class="form-hint">I file temporanei si perdono alla ricarica. Esporta il pacchetto per conservarli.</p>'
+      : mediaDbAvailable
       ? `<p class="form-hint">I file caricati dal dispositivo sono salvati in <strong>IndexedDB</strong> (fuori da <code>localStorage</code>) e inclusi automaticamente nell’esportazione <code>.radura.zip</code>.</p>`
       : `<p class="media-missing-note">IndexedDB non è disponibile in questo contesto: i file caricati restano solo in memoria finché non esporti il pacchetto <code>.radura.zip</code>.</p>`;
 
@@ -3926,7 +3984,9 @@
             : `<span class="media-lib-icon"><svg class="icon" aria-hidden="true"><use href="#i-${r.kind === 'audio' ? 'headphones' : r.kind === 'video' ? 'video' : r.kind === 'captions' ? 'subtitles' : 'paperclip'}"></use></svg></span>`;
           const status = r.missing
             ? '<span class="readiness-pill is-danger">Mancante</span>'
-            : (r.isLocal ? '<span class="readiness-pill is-local">Locale (IndexedDB)</span>' : '<span class="readiness-pill is-ok">Percorso / Esterno</span>');
+            : (r.isLocal ? (getMediaMeta(r.uri)?.inMemoryOnly
+              ? '<span class="readiness-pill is-warn">Solo in memoria</span>'
+              : '<span class="readiness-pill is-local">In questo browser</span>') : '<span class="readiness-pill is-ok">Percorso / Esterno</span>');
           const sizeTxt = r.size ? formatFileSize(r.size) : '';
           const usesTxt = r.usages.map(u => u.idx >= 0 ? `#${u.idx + 1}` : 'Corso').join(', ');
           return `
@@ -3963,12 +4023,21 @@
     const file = event.target.files?.[0];
     event.target.value = '';
     if (!file || !pendingReplaceTargetUri) return;
+    if (!file.size) {
+      showToast('File vuoto. La risorsa precedente è ancora collegata.', 'error');
+      return;
+    }
+    const course = courses[activeCourseIndex];
     const id = extractMediaId(pendingReplaceTargetUri);
     pendingReplaceTargetUri = null;
-    if (!id) return;
-    await putMediaAsset(file, { id, name: file.name, mime: file.type, kind: inferMediaKind(file.type, file.name) });
+    if (!id || !course) return;
+    const stored = await putMediaAsset(file, { name: file.name, mime: file.type, kind: inferMediaKind(file.type, file.name) });
+    if (courses[activeCourseIndex] !== course) return;
+    pushEditorUndo('Sostituisci file');
+    rewriteMediaUrisInCourse(course, new Map([[id, stored.id]]));
+    const saved = saveCourses();
     renderEditorUI();
-    showToast(`Risorsa sostituita con "${file.name}" (${formatFileSize(file.size)}).`, 'success');
+    reportSaveOutcome(saved, stored.persisted ? 'File sostituito in questo modulo.' : 'File temporaneo. Esporta il pacchetto.', 'File sostituito solo in memoria');
   };
 
   window.reuseMediaInSelectedStep = function (uri, kind) {
@@ -4124,6 +4193,10 @@
   window.reorderStepTo = function (fromIdx, toIdx) {
     const course = courses[activeCourseIndex];
     if (!course || !course.steps[fromIdx] || toIdx < 0 || toIdx >= course.steps.length || fromIdx === toIdx) return;
+    if (stepDirty || metaDirty) {
+      showToast('Salva le modifiche prima di riordinare.', 'info');
+      return;
+    }
     const movedTitle = cleanTitle(course.steps[fromIdx]);
     pushEditorUndo(`Sposta "${movedTitle}"`);
     const [moved] = course.steps.splice(fromIdx, 1);
@@ -4255,6 +4328,7 @@
   window.addNewStepDirectly = function (type) {
     const course = courses[activeCourseIndex];
     if (!course || !VALID_STEP_TYPES.includes(type)) return;
+    pushEditorUndo('Aggiungi attività');
     const stepNum = course.steps.length + 1;
 
     const newStep = {
@@ -4356,6 +4430,7 @@
 
     if (!result || !result.title) return;
     pushEditorUndo(`Crea modulo "${result.title}"`);
+    selectedPreviewStepIndex = 0;
     const newId = makeUniqueCourseId(result.title);
 
     let steps;
@@ -4435,7 +4510,8 @@
     if (!course) return;
     const ok = window.ui ? await window.ui.confirm({
       title: 'Elimina modulo dalla bozza',
-      message: `Vuoi eliminare "${escapeHtml(course.title)}" dalla bozza locale? Il file originale <code>courses.json</code> non verrà toccato.`,
+      message: authorDemoMode ? 'Rimuovere il modulo dalla demo temporanea?'
+        : `Vuoi eliminare "${escapeHtml(course.title)}" dalla bozza locale? Il file originale <code>courses.json</code> non verrà toccato.`,
       confirmText: 'Elimina modulo',
       danger: true
     }) : confirm(`Eliminare "${course.title}"?`);
@@ -4459,6 +4535,7 @@
   };
 
   window.handleResetCourses = async function () {
+    if (authorDemoMode) return;
     let choice = null;
     if (window.ui && window.ui.dialog) {
       choice = await window.ui.dialog({
@@ -4618,7 +4695,7 @@
 
     if (saved.ok || authorDemoMode) {
       const warnNote = validation.warnings.length > 0 ? ` (${validation.warnings.length} avvisi sulle risorse)` : '';
-      showToast(`Importati ${courses.length} moduli nella bozza locale${warnNote}.`, 'success', 4800);
+      showToast(`Importati ${courses.length} moduli ${authorDemoMode ? 'nella demo temporanea' : 'nella bozza locale'}${warnNote}.`, 'success', 4800);
     } else {
       const reason = saved.quotaExceeded ? 'spazio del browser esaurito' : 'archiviazione non disponibile';
       showToast(`File valido caricato SOLO in memoria (${reason}). La versione precedente non è stata sovrascritta.`, 'error', 6200);
@@ -4696,8 +4773,8 @@
   }
 
   window.exportPortableModulePackage = async function () {
-    const course = courses[activeCourseIndex];
-    if (!course) return;
+    if (!courses[activeCourseIndex]) return;
+    const course = deepClone(courses[activeCourseIndex]);
     ensureCourseStepIds(course);
 
     const mediaRefs = collectCourseMediaRefs(course);
@@ -4748,10 +4825,11 @@
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 5000);
 
+    const linked = mediaRefs.filter(r => !r.isLocal).length;
     const note = missingLocal.length
       ? ` Attenzione: ${missingLocal.length} risors${missingLocal.length === 1 ? 'a mancante non inclusa' : 'e mancanti non incluse'}.`
       : '';
-    showToast(`Pacchetto esportato: ${slug}.radura.zip (${mediaManifest.length} file media inclusi).${note}`, missingLocal.length ? 'info' : 'success', 5400);
+    showToast(`Pacchetto esportato: ${slug}.radura.zip (${mediaManifest.length} file media inclusi).${note}${linked ? ' Percorsi e link esclusi dai file.' : ''}`, missingLocal.length || linked ? 'info' : 'success', 5400);
   };
 
   window.triggerImportPackage = function () {
@@ -4806,6 +4884,8 @@
       }
       const importedCourse = validation.courses[0];
       const mediaList = Array.isArray(pkg.media) ? pkg.media : [];
+      const declared = new Set(mediaList.map(m => m.id));
+      if (declared.size !== mediaList.length) throw new Error('ID multimediale ripetuto nel pacchetto.');
       for (const m of mediaList) {
         if (!entries.has(m.file)) {
           throw new Error(`File multimediale dichiarato ma assente nel pacchetto: ${m.file}`);
@@ -4843,11 +4923,8 @@
       for (const m of mediaList) {
         const bytes = entries.get(m.file);
         const blob = new Blob([bytes], { type: m.mime || 'application/octet-stream' });
-        const targetId = (mode === 'copy')
-          ? undefined
-          : (m.id && /^[A-Za-z0-9_-]{3,80}$/.test(m.id) ? m.id : undefined);
+        // Un ID del pacchetto può appartenere anche a un’altra bozza o a un'istantanea.
         const stored = await putMediaAsset(blob, {
-          id: targetId,
           name: m.name,
           mime: m.mime,
           kind: m.kind
@@ -4856,6 +4933,11 @@
         if (stored.persisted) persistedCount++;
       }
 
+      // Un riferimento mancante non deve agganciare per caso un file di un altro corso.
+      for (const ref of collectCourseMediaRefs(importedCourse)) {
+        const id = extractMediaId(ref.uri);
+        if (id && !declared.has(id)) idMap.set(id, generateUniqueStepId(null, 'file-assente'));
+      }
       rewriteMediaUrisInCourse(importedCourse, idMap);
 
       if (mode === 'copy') {
@@ -5088,7 +5170,7 @@ q('p').onclick=()=>{if(i>0){i--;r()}};q('x').onclick=()=>{if(i<C.steps.length-1)
     updateLivePreviewFromModal();
   };
 
-  function describeMediaStatus(uri) {
+  window.describeMediaStatus = function (uri) {
     const clean = String(uri || '').trim();
     if (!clean) return 'Nessun file collegato.';
     if (isMediaUri(clean)) {
@@ -5096,21 +5178,44 @@ q('p').onclick=()=>{if(i>0){i--;r()}};q('x').onclick=()=>{if(i<C.steps.length-1)
       if (!meta) return '⚠ Risorsa locale mancante in questo browser.';
       return `✓ ${meta.name} (${formatFileSize(meta.size)}${meta.inMemoryOnly ? ' · solo memoria' : ' · IndexedDB'})`;
     }
-    return `Percorso / link: ${clean}`;
+    return 'Solo collegamento. Il file resta fuori dal pacchetto.';
+  };
+
+  async function storePickedFile(picker, file, options) {
+    // Impedisce di confermare l’attività mentre IndexedDB sta ancora scrivendo.
+    const actions = picker.closest('.media-picker-row');
+    const remove = actions?.querySelector('button');
+    const focused = document.activeElement === picker;
+    picker.disabled = true;
+    if (remove) remove.disabled = true;
+    try {
+      return await putMediaAsset(file, options);
+    } finally {
+      picker.disabled = false;
+      if (remove) remove.disabled = false;
+      if (focused && picker.isConnected && document.activeElement === document.body) picker.focus();
+    }
   }
 
   window.pickModalMediaFile = async function (event, targetInputId, kind) {
     const file = event.target.files?.[0];
     event.target.value = '';
     if (!file) return;
+    if (!file.size) {
+      showStepModalError('Il file è vuoto. Scegline un altro o salva la bozza senza file.');
+      return;
+    }
+    const picker = event.target;
     if (kind === 'video' && file.size > 15 * 1024 * 1024) {
       showToast(`Video grande (${formatFileSize(file.size)}): assicurati di avere spazio nel browser o usa un link esterno.`, 'info', 5200);
     }
-    const stored = await putMediaAsset(file, {
+    const stored = await storePickedFile(picker, file, {
       name: file.name,
       mime: file.type || (kind === 'captions' ? 'text/vtt' : undefined),
       kind
     });
+    if (!picker.isConnected) return;
+    el('stepModalError').hidden = true;
     const inp = document.getElementById(targetInputId);
     if (inp) inp.value = stored.uri;
     const st = document.getElementById(targetInputId + '_status');
@@ -5140,11 +5245,14 @@ q('p').onclick=()=>{if(i>0){i--;r()}};q('x').onclick=()=>{if(i<C.steps.length-1)
     const file = event.target.files?.[0];
     event.target.value = '';
     if (!file) return;
-    const stored = await putMediaAsset(file, {
+    const picker = event.target;
+    const stored = await storePickedFile(picker, file, {
       name: file.name,
       mime: file.type,
       kind: 'attachment'
     });
+    if (!picker.isConnected) return;
+    el('stepModalError').hidden = true;
     const ta = document.getElementById('m_attachments');
     if (ta) {
       const label = file.name.replace(/\.[^.]+$/, '') || file.name;
@@ -5156,12 +5264,23 @@ q('p').onclick=()=>{if(i>0){i--;r()}};q('x').onclick=()=>{if(i<C.steps.length-1)
     showToast(`Allegato aggiunto: ${file.name} (${formatFileSize(file.size)}).`, 'success');
   };
 
+  function watchPreview(node, inputId, label) {
+    node.addEventListener('error', () => {
+      if (!node.isConnected) return;
+      const status = el(inputId + '_status');
+      status.textContent = label + ' non disponibile. Controlla il percorso o carica un altro file.';
+      status.classList.add('file-error');
+    });
+  }
+
   window.updateModalImagePreview = function (url) {
+    el('m_imageUrl_status')?.classList.remove('file-error');
     const box = document.getElementById('modalImagePreview');
     if (!box) return;
     const resolved = resolveMediaUrl(url);
     if (resolved && isSafeResourceUrl(url) && !isMediaMissing(url)) {
       box.innerHTML = `<img src="${escapeHtml(resolved)}" alt="Anteprima immagine" style="max-width:100%;max-height:180px;border-radius:8px;margin-top:8px;display:block;">`;
+      watchPreview(box.querySelector('img'), 'm_imageUrl', 'Immagine');
     } else if (isMediaMissing(url)) {
       box.innerHTML = `<p class="media-missing-note">File immagine mancante nell’archivio locale.</p>`;
     } else {
@@ -5184,19 +5303,19 @@ q('p').onclick=()=>{if(i>0){i--;r()}};q('x').onclick=()=>{if(i<C.steps.length-1)
 
     const buildFilePickerBlock = (inputId, label, kind, accept, currentVal, placeholder, previewId = '') => `
       <div class="media-picker-box">
-        <span class="form-label">${escapeHtml(label)}</span>
+        <label class="form-label" for="${inputId}">${escapeHtml(label)}</label>
         <div class="media-picker-row">
           <label class="btn btn-secondary btn-xs media-upload-btn">
             <svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg>Carica dal dispositivo
-            <input type="file" accept="${accept}" style="display:none" onchange="pickModalMediaFile(event, '${inputId}', '${kind}')">
+            <input type="file" accept="${accept}" aria-label="Carica dal dispositivo · ${escapeHtml(label)}" aria-describedby="${inputId}_status" onchange="pickModalMediaFile(event, '${inputId}', '${kind}')">
           </label>
           <button type="button" class="btn btn-danger-ghost btn-xs" onclick="clearModalMediaField('${inputId}', '${kind}')">Rimuovi</button>
         </div>
-        <span class="form-hint media-status-line" id="${inputId}_status">${escapeHtml(describeMediaStatus(currentVal))}</span>
+        <span class="form-hint media-status-line" role="status" id="${inputId}_status">${escapeHtml(describeMediaStatus(currentVal))}</span>
         ${previewId ? `<div id="${previewId}" class="video-preview"></div>` : ''}
         <details class="path-fallback">
           <summary>Oppure indica un percorso o link</summary>
-          <input type="text" class="form-input" id="${inputId}" placeholder="${escapeHtml(placeholder)}" value="${escapeHtml(currentVal || '')}" oninput="${kind === 'audio' ? 'updateModalAudioPreview(this.value);' : kind === 'video' ? 'updateModalVideoPreview(this.value);' : kind === 'image' ? 'updateModalImagePreview(this.value);' : ''} document.getElementById('${inputId}_status').textContent=this.value.trim()?('Percorso: '+this.value.trim()):'Nessun file collegato.';">
+          <input type="text" class="form-input" id="${inputId}" placeholder="${escapeHtml(placeholder)}" value="${escapeHtml(currentVal || '')}" oninput="${kind === 'audio' ? 'updateModalAudioPreview(this.value);' : kind === 'video' ? 'updateModalVideoPreview(this.value);' : kind === 'image' ? 'updateModalImagePreview(this.value);' : ''} document.getElementById('${inputId}_status').textContent=describeMediaStatus(this.value);">
         </details>
       </div>
     `;
@@ -5369,7 +5488,7 @@ q('p').onclick=()=>{if(i>0){i--;r()}};q('x').onclick=()=>{if(i<C.steps.length-1)
     // Risorsa visiva & allegati disponibili su tutti i tipi di passaggio
     fieldsHTML += `
       <details class="modal-extras" ${(step.imageUrl || step.attachments?.length) ? 'open' : ''}>
-        <summary>Immagine, trascrizione e materiali allegati</summary>
+        <summary>${step.type === 'audio' ? 'Immagine, testo alternativo e allegati' : 'Immagine, trascrizione e materiali allegati'}</summary>
         <div class="modal-extras-body">
           ${buildFilePickerBlock('m_imageUrl', 'Immagine / infografica / slide', 'image', 'image/*', step.imageUrl || '', `${folder}slide-01.png`, 'modalImagePreview')}
           <div class="form-row-2">
@@ -5392,7 +5511,7 @@ q('p').onclick=()=>{if(i>0){i--;r()}};q('x').onclick=()=>{if(i<C.steps.length-1)
               <label class="form-label" for="m_attachments">Allegati scaricabili</label>
               <label class="btn btn-secondary btn-xs media-upload-btn">
                 <svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg>Aggiungi file
-                <input type="file" style="display:none" onchange="pickModalAttachmentFile(event)">
+                <input type="file" onchange="pickModalAttachmentFile(event)">
               </label>
             </div>
             <textarea class="form-input" id="m_attachments" placeholder="Dispensa PDF | ${escapeHtml(folder)}dispensa.pdf">${escapeHtml(attachmentsToLines(step.attachments))}</textarea>
@@ -5419,6 +5538,10 @@ q('p').onclick=()=>{if(i>0){i--;r()}};q('x').onclick=()=>{if(i<C.steps.length-1)
       modal.scrollIntoView({block:'nearest'});
     }
 
+    // Ricaricando si ritrova l’attività salvata, mai i campi scartati.
+    const url = new URL(location.href);
+    url.searchParams.set('activity', idx + 1);
+    history.replaceState(null, '', url);
     if (step.type === 'video' && step.videoUrl) updateModalVideoPreview(step.videoUrl);
     if ((step.type === 'audio' || step.type === 'text') && step.audioUrl) updateModalAudioPreview(step.audioUrl);
     if (step.imageUrl) updateModalImagePreview(step.imageUrl);
@@ -5426,11 +5549,13 @@ q('p').onclick=()=>{if(i>0){i--;r()}};q('x').onclick=()=>{if(i<C.steps.length-1)
   };
 
   window.updateModalAudioPreview = function (url) {
+    el('m_audioUrl_status')?.classList.remove('file-error');
     const elPrev = document.getElementById('modalAudioPreview');
     if (!elPrev) return;
     const resolved = resolveMediaUrl(url);
     if (resolved && isSafeResourceUrl(url) && !isMediaMissing(url)) {
       elPrev.innerHTML = `<audio src="${escapeHtml(resolved)}" controls preload="metadata" style="width:100%;margin-top:8px;"></audio>`;
+      watchPreview(elPrev.querySelector('audio'), 'm_audioUrl', 'Audio');
     } else if (isMediaMissing(url)) {
       elPrev.innerHTML = `<p class="media-missing-note">File audio mancante nell’archivio locale.</p>`;
     } else {
@@ -5527,6 +5652,7 @@ q('p').onclick=()=>{if(i>0){i--;r()}};q('x').onclick=()=>{if(i<C.steps.length-1)
     stepDirty=false;
     modal.close();
     el('stepEditFields').replaceChildren();
+    el('editorStepsList').children[currentEditingStepIndex]?.querySelector('.step-row-title')?.focus();
     document.querySelector('.step-row.editing')?.classList.remove('editing');
     const url=new URL(location.href);
     if(url.searchParams.has('activity')){
@@ -5553,6 +5679,9 @@ q('p').onclick=()=>{if(i>0){i--;r()}};q('x').onclick=()=>{if(i<C.steps.length-1)
   }
 
   window.saveStepModal = function () {
+    if (el('stepEditFields').querySelector('input[type=file]:disabled')) {
+      return showStepModalError('Caricamento in corso. Attendi prima di salvare.');
+    }
     if (currentEditingStepIndex === null) return;
     const course = courses[activeCourseIndex];
     const step = course && deepClone(course.steps[currentEditingStepIndex]);

@@ -384,3 +384,30 @@ html.quiet .radura *{animation:none!important;transition:none!important}
  .step-drag-handle{display:none}
  .work-head-actions{width:100%;justify-content:flex-start}
 }
+
+/* Lezione narrata · controllo facoltativo e caricamento da tastiera */
+.radura .package-review{margin:12px 0 0;background:none;border:0}
+.radura .package-review summary{display:flex;align-items:center;gap:12px;min-height:44px;font:700 .96rem var(--sans);color:var(--accent)}
+.package-review summary::before{content:'+';font-size:1.35rem}
+.package-review[open] summary::before{content:'−'}
+.package-review[data-warnings=true] summary,.radura .file-error{color:var(--terra);font-weight:bold}
+#reviewBody{font-size:.94rem;color:var(--text-muted);padding:4px 0 8px;line-height:1.5}
+#reviewBody ul{padding-left:1.3em;margin:0 0 8px}
+.package-review+.metadata{margin-top:0}
+.media-upload-btn{position:relative;min-height:44px}
+.media-upload-btn input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.media-upload-btn:focus-within{outline:3px solid var(--terra);outline-offset:3px}
+.player .audio-duration-badge{white-space:nowrap;overflow-wrap:normal}
+.player .audio-lesson-head{flex-wrap:wrap;gap:6px}
+.player .audio-speed-btn{min-height:44px;min-width:44px}
+.player .readiness-pill.is-link{color:var(--text-muted);border:1px solid var(--border)}
+@media(max-width:480px){
+ .player .audio-lesson-card{padding:12px}
+ .player .audio-speed-row{gap:4px}
+ .player .audio-speed-row>span:first-child{width:100%}
+ .player .audio-speed-btn{padding-inline:6px}
+ .player .media-ext-pill{margin:4px 0 0}
+ .editor-preview-head{flex-wrap:wrap}
+ #stepEditModal .ui-dialog-foot .btn{flex:auto}
+ #stepEditModal .ui-dialog-foot .btn-primary{flex-grow:2}
+}

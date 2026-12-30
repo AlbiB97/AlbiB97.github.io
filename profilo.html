@@ -50,12 +50,14 @@ try{if(localStorage.getItem('ab-theme')==='dark')document.documentElement.datase
 <nav id="links" aria-label="Menu">
 <a href="index.html#innovazione">AI &amp; Innovation</a>
 <a href="index.html#lab">Learning Lab</a>
+<a href="index.html#media-education">Media Education</a>
 <a href="index.html#progetti"><span data-en="Projects">Progetti</span></a>
 <a href="index.html#percorso"><span data-en="About">Percorso</span></a>
 <a href="index.html#contatti"><span data-en="Contact">Contatti</span></a>
 <a class="cv" href="Alberto_Bedeschi_CV.pdf" download><span data-en="CV (IT)">Scarica CV</span> <svg aria-hidden="true" class="pic"><use href="#ab-download"/></svg></a>
 </nav>
 <div class="tools">
+<a class="contact-link" href="index.html#contatti" aria-label="Contatti" data-label="Contatti|Contact"><svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></a>
 <button id="lang" lang="en" aria-label="English">EN</button>
 <button id="theme" data-label="Tema scuro|Dark mode" aria-label="Tema scuro" aria-pressed="false"><svg aria-hidden="true" class="pic"><use href="#ab-moon"/></svg> <svg aria-hidden="true" class="pic"><use href="#ab-sun"/></svg></button>
 <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg aria-hidden="true" class="pic"><use href="#ab-menu"/></svg> <svg aria-hidden="true" class="pic"><use href="#ab-close"/></svg></button>
@@ -70,16 +72,34 @@ try{if(localStorage.getItem('ab-theme')==='dark')document.documentElement.datase
 <p><span data-en="I test my ideas by building prototypes. In the Radura LMS course “Working with AI”, for example, learners write a prompt, assess it against four criteria and compare it with a worked example.">Metto alla prova le mie idee costruendo prototipi. Nel corso «Lavorare con l’IA» di Radura LMS, per esempio, chi studia scrive una richiesta per un assistente IA, la valuta con quattro criteri e la confronta con un esempio commentato.</span></p>
 <a class="underline" href="scheda_tesi_hikikomori.html"><span data-en="Thesis summary on social withdrawal (IT)">Le idee della tesi sul ritiro sociale</span> <svg aria-hidden="true" class="pic"><use href="#ab-out"/></svg></a>
 </div></div>
+<section class="workshops" aria-labelledby="laboratori">
+<p class="eyebrow"><span data-en="Media education · Proposals for social cooperatives">Media Education · Proposte per cooperative sociali</span></p>
+<h3 id="laboratori" tabindex="-1"><span data-en="Workshops for educators">Laboratori per équipe educative</span></h3>
+<p><span data-en="I’m available to design and lead workshops with education teams. We can adapt these two proposals together to suit the age of the young people and the situations educators encounter.">Sono disponibile a progettare e condurre incontri con le équipe. Queste due proposte sono un punto di partenza da adattare insieme, in base all’età dei ragazzi e alle situazioni che gli educatori incontrano.</span></p>
+<details class="topic" id="due-feed">
+<summary><span data-en="Why do we see different posts?">Perché vediamo post diversi?</span><span class="plus" aria-hidden="true"></span></summary>
+<div>
+<p><span data-en="Two teenagers open the same app. One sees mostly sports clips, the other mostly news. What can we infer about how the platform selects content?">Due ragazzi aprono lo stesso social. Uno vede quasi solo video di sport, l’altro soprattutto notizie. Che cosa possiamo dedurre su come la piattaforma sceglie i contenuti?</span></p>
+<p><span data-en="We compare two fictional feeds, separate observations from assumptions and look for alternative explanations. Each group drafts a question for young people and identifies the evidence needed to test its hypothesis.">Confrontiamo due feed inventati, separiamo le osservazioni dalle ipotesi e cerchiamo spiegazioni alternative. Alla fine ogni gruppo prepara una domanda da proporre ai ragazzi e indica quali informazioni servirebbero per verificare la propria ipotesi.</span></p>
+</div></details>
+<details class="topic" id="gioco-dialogo">
+<summary><span data-en="How can a video game start a conversation?">Come si apre un dialogo a partire da un videogioco?</span><span class="plus" aria-hidden="true"></span></summary>
+<div>
+<p><span data-en="“When I play with my team, people want me there because I bring everyone together.” We start with this fictional comment from a teenager who has stopped going to the youth centre.">«Quando gioco con la mia squadra, mi cercano perché so tenere unito il gruppo.» Partiamo da questa frase immaginaria di un ragazzo che ha smesso di frequentare il centro giovani.</span></p>
+<p><span data-en="In pairs, we try two ways of responding. Which questions leave room for the teenager’s story? The team creates a short conversation guide about friendships, belonging and daily life without assuming that time spent gaming explains withdrawal.">A coppie proviamo due modi di rispondere. Quali domande lasciano spazio al racconto? L’équipe costruisce una breve traccia di colloquio su amicizie, appartenenza e vita quotidiana, evitando di dedurre le cause del ritiro dal tempo passato a giocare.</span></p>
+</div></details>
+<a class="underline" href="#contatti"><span data-en="Discuss a workshop">Parliamo di un laboratorio</span> <svg aria-hidden="true" class="pic"><use href="#ab-down"/></svg></a>
+</section>
 <details class="design-note" id="dietro-le-quinte">
-<summary><span data-en="How I designed this portfolio">Come ho progettato questo portfolio</span></summary>
+<summary><span data-en="How I designed this portfolio">Come ho progettato questo portfolio</span><span class="plus" aria-hidden="true"></span></summary>
 <div>
 <p><span data-en="I started with my photographs of the Reggio Emilia Apennines. I wanted people to explore the landscape by following the branches of a tree and still be able to reach a lesson in seconds. In the Learning Lab you can switch between tree and list views to open the same three courses.">Sono partito dalle mie foto dell’Appennino reggiano. Volevo che si potesse esplorare il paesaggio seguendo i rami di un albero, ma anche raggiungere una lezione in pochi secondi. Nel Learning Lab puoi passare dall’albero all’elenco e aprire gli stessi tre corsi.</span></p>
 <p><span data-en="I chose the visual direction, content and interactions. I used Codex and Antigravity to build the site and automate navigation tests with a keyboard, different viewport sizes and reduced motion.">Ho scelto la direzione visiva, i contenuti e le interazioni. Ho usato Codex e Antigravity per realizzare il sito e automatizzare le prove di navigazione con tastiera, schermi di diverse dimensioni e movimento ridotto.</span></p>
 <a class="underline" href="index.html#lab"><span data-en="Explore the Learning Lab">Esplora il Learning Lab</span> <svg aria-hidden="true" class="pic"><use href="#ab-out"/></svg></a>
 </div>
 </details>
-<div class="history" id="curriculum">
-<div><h3><span data-en="Experience">Esperienza</span></h3>
+<div class="history">
+<div><h3 id="curriculum" tabindex="-1"><span data-en="Experience">Esperienza</span></h3>
 <article><p class="caption"><span data-en="April – July 2026">Aprile – luglio 2026</span></p><h4>Accento</h4>
 <p><span data-en="Community educator in Reggio Emilia. Supporting families and social services, mapping local resources with Google My Maps and using NotebookLM personally to consult procedures and agreements.">Educatore territoriale a Reggio Emilia. Affiancamento di famiglie e servizi sociali, mappatura delle risorse locali con Google My Maps e uso personale di NotebookLM per consultare protocolli e convenzioni.</span></p></article>
 <article><p class="caption"><span data-en="April – August 2025">Aprile – agosto 2025</span></p><h4>Skilla</h4>
@@ -96,7 +116,7 @@ try{if(localStorage.getItem('ab-theme')==='dark')document.documentElement.datase
 <div class="wrap">
 <div><p class="eyebrow"><span data-en="Contact">Contatti</span></p>
 <h2><span data-en="Let’s talk">Parliamone</span><em>.</em></h2>
-<p><span data-en="I’m looking for a junior role in instructional design or digital learning, ideally remote or hybrid. I’m also interested in helping people use AI in their daily work.">Cerco un ruolo junior in Instructional Design o Digital Learning, preferibilmente da remoto o in modalità ibrida. Mi interessa anche aiutare le persone a usare l’IA nel lavoro quotidiano.</span></p>
+<p><span data-en="I’m looking for a junior role in instructional design or digital learning, ideally remote or hybrid. I’m also interested in helping people use AI in their daily work. I’m open to leading workshops for social cooperatives.">Cerco un ruolo junior in Instructional Design o Digital Learning, preferibilmente da remoto o in modalità ibrida. Mi interessa anche aiutare le persone a usare l’IA nel lavoro quotidiano. Valuto collaborazioni come formatore con cooperative sociali.</span></p>
 </div>
 <div class="addresses">
 <a class="underline" href="mailto:alberto.bedeschi97@gmail.com">alberto.bedeschi97@gmail.com <svg aria-hidden="true" class="pic"><use href="#ab-out"/></svg></a>

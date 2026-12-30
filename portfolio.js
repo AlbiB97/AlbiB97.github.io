@@ -51,6 +51,10 @@
   }
   lang.onclick=()=>{translate(root.lang!=='en');write('lang',root.lang)};
   if(document.body.classList.contains('radura')){
+    // Only the project card opts into this return path. Keep direct visits on the Lab.
+    if(new URLSearchParams(location.search).get('from')==='case-lms'){
+      all('.player-back,.small-portfolio').forEach(link=>link.hash='case-lms');
+    }
     const quietButton=$('.motion'),pref=matchMedia('(prefers-reduced-motion: reduce)');
     function motionState(){
       root.classList.toggle('quiet',pref.matches||read('quiet')==='1');
@@ -88,9 +92,22 @@
     };
     cases.addEventListener('beforematch',()=>expandProjects(true));
   }
-  function followCase(){
+  // Keep the summary and the first action together on short screens.
+  for(const detail of all('.case,.design-note,.quick-lab')){
+    detail.addEventListener('toggle',()=>{
+      if(!detail.open)return;
+      const title=detail.querySelector('summary').getBoundingClientRect();
+      if(title.bottom<=0 || title.top>=innerHeight)return;
+      const top=$('.mast').offsetHeight+12;
+      const overflow=detail.getBoundingClientRect().bottom-innerHeight+12;
+      if(overflow>0 && title.top>top){
+        window.scrollBy({top:Math.min(overflow,title.top-top),behavior:'instant'});
+      }
+    });
+  }
+  function followDetail(){
     const el=document.getElementById(location.hash.slice(1));
-    if(el?.matches('details.case')){
+    if(el?.matches('details.case,details.topic')){
       if(projects.indexOf(el)>=4)expandProjects(true);
 
       el.open=true;
@@ -99,10 +116,10 @@
     }
   }
   document.addEventListener('click',e=>{
-    const a=e.target.closest('a[href^="#case-"]');
-    if(a&&location.hash===a.hash)followCase();
+    const a=e.target.closest('a[href^="#case-"],.media a[href^="#"]');
+    if(a&&location.hash===a.hash)followDetail();
   });
-  window.addEventListener('hashchange',followCase);
+  window.addEventListener('hashchange',followDetail);
   const source=$('#source-check');
   if(source){
     const choices=all('#source-check .answers button'), responses=all('.explanation p');
@@ -137,7 +154,7 @@
     all('[data-verify]').forEach(btn=>btn.onclick=()=>{
       query.placeholder=root.lang==='it'?'Sala, software, portatile…':'Room, software, laptop…';
       query.value=samples[0].textContent;
-      mode(false);find();source.showModal();source.scrollTop=0;
+      mode(true);find();source.showModal();source.scrollTop=0;
     });
     query.oninput=find;
     $('.querybar').onsubmit=e=>{e.preventDefault();find();query.blur()};
@@ -162,20 +179,21 @@
   function showStep(index){
     if(index===current)return;
     previous.hidden=!index;
-    previous.href=index===2?'#innovazione':'#inizio';
-    next.href=['#innovazione','#lab','#progetti'][index];
+    previous.href='#'+stops[Math.max(0,index-1)];
+    next.href='#'+(stops[index+1]||'progetti');
     captions.forEach((v,i)=>{v.hidden=i!==index});
     ticks.forEach((v,i)=>v.classList.toggle('here',i===index));
     current=index;
   }
-  const stops=['inizio','innovazione','lab'], parts=[...stops,'progetti','percorso','contatti'].map(id=>document.getElementById(id)).filter(Boolean);
+  const stops=['inizio','innovazione','lab','media-education'], last=stops.length-1;
+  const parts=[...stops,'progetti','percorso','contatti'].map(id=>document.getElementById(id)).filter(Boolean);
   const clamp=v=>Math.min(1,Math.max(0,v)),ease=t=>t*t*(3-2*t);
   let frame=0;
   // Anchor links retain browser history and native scrolling. Give the camera
   // its own duration so that a short jump still follows a visible arc.
   const poses = {
-    wide:[[0,0,1],[-28.7,-24,1.76],[-86,-6,1.91]],
-    small:[[0,0,1],[-29,-24,1.68],[-80,-4,1.8]]
+    wide:[[0,0,1],[-28.7,-24,1.76],[-86,-6,1.91],[-35,-49,1.5]],
+    small:[[0,0,1],[-29,-24,1.68],[-80,-4,1.8],[-34,-53,1.5]]
   };
   const groups=views.map(el=>el.querySelector('.gates,.points'));
   const orbit=$('.orbit'),stars=$('.sky-plane'),near=$('.near-plane');
@@ -255,7 +273,7 @@
     }
     const angle=manualAngle;
     const sweep=arc*(across?-1:1);
-    const yaw=angle+sweep*15+(position<=1?position*11:11-(position-1)*21);
+    const yaw=angle+sweep*15+(position<=1?position*11:position<=2?11-(position-1)*21:-10+(position-2)*16);
     const pitch=5*arc-5*exit+angle*.09;
     try{
       renderer.draw({yaw,pitch,tx,ty,scale,targets:targets[active]});
@@ -295,7 +313,7 @@
   }
   function draw(p,exit){
     const mix=(a,b,t)=>a+(b-a)*t;
-    let start=Math.min(1,Math.floor(p)),end=start+1;
+    let start=Math.min(last-1,Math.floor(p)),end=start+1;
     let u=.65*(p-start)+.35*ease(p-start);
     if(flight){
       const t=clamp((performance.now()-flight.start)/flight.duration);
@@ -311,8 +329,10 @@
       }
     }
     const small=portrait(), stopsXY=small?poses.small:poses.wide;
-    const pose=(v,i)=>mix(stopsXY[0][i],stopsXY[1][i],Math.min(v,1))+
-      Math.max(0,v-1)*(stopsXY[2][i]-stopsXY[1][i]);
+    const pose=(v,i)=>{
+      const j=Math.min(last-1,Math.floor(v));
+      return mix(stopsXY[j][i],stopsXY[j+1][i],v-j);
+    };
     const between=i=>mix(pose(start,i),pose(end,i),u);
     const arc=Math.sin(u*Math.PI)*Math.min(1,Math.abs(end-start));
     // Pull back around the fork. Compensate for zoom around the crown,
@@ -366,7 +386,7 @@
     if(atlas?.classList.contains('glide')){
       const rect=atlas.getBoundingClientRect(),h=head.offsetHeight;
       if(rect.bottom>h && rect.top<=innerHeight){
-        const p=2*clamp((h-rect.top)/Math.max(1,atlas.offsetHeight-camera.offsetHeight));
+        const p=last*clamp((h-rect.top)/Math.max(1,atlas.offsetHeight-camera.offsetHeight));
         const exit=ease(clamp((innerHeight-rect.bottom)/camera.offsetHeight));
         const id=draw(p,exit);
         if(rect.bottom>innerHeight*.42)active=id;
@@ -412,7 +432,7 @@
       if(oldStep && oldStep!==stepSize && !flight){
         const at=stops.indexOf(location.hash.slice(1));
         const loc=wasGliding?oldPosition:scrollY/oldStep;
-        if(scrollY<=2*oldStep+2 && (wasGliding||at>=0&&Math.abs(loc-at)<.2)){
+        if(scrollY<=last*oldStep+2 && (wasGliding||at>=0&&Math.abs(loc-at)<.2)){
           window.scrollTo({top:Math.round(loc*stepSize),behavior:'instant'});
         }
       }
@@ -440,7 +460,15 @@
     const observer=new ResizeObserver(motionPref);
     intros.forEach(el=>observer.observe(el));
   }
-  followCase();
+  followDetail();
+  // Native fragment navigation can clear focus after the deferred script.
+  // Restore it once, without overriding user focus or back-forward restoration.
+  window.addEventListener('pageshow',event=>{
+    if(event.persisted || !document.getElementById(location.hash.slice(1))?.matches('details.case,details.topic'))return;
+    requestAnimationFrame(()=>{
+      if(document.activeElement===document.body)followDetail();
+    });
+  },{once:true});
   if(atlas && 'IntersectionObserver' in window){
     new IntersectionObserver(([entry])=>{
       atlas.classList.toggle('paused',!entry.isIntersecting);

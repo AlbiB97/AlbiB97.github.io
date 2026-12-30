@@ -237,7 +237,7 @@ try{if(localStorage.getItem('ab-theme')==='dark')document.documentElement.datase
               <svg class="icon" aria-hidden="true"><use href="#i-compass"></use></svg>
               <div>
                 <strong>Demo isolata dello Studio autore</strong>
-                <p>Puoi modificare, riordinare e provare le attività liberamente: i progressi di studio e le bozze salvate nel browser non vengono toccati.</p>
+                <p>Modifiche e file si perdono se ricarichi o esci. Esporta il pacchetto prima di passare allo Studio locale.</p>
               </div>
             </div>
             <div class="lms-status-actions">
@@ -264,7 +264,7 @@ try{if(localStorage.getItem('ab-theme')==='dark')document.documentElement.datase
 
 
 <div id="authorList">
-<div class="welcome-line"><div><h1>Studio <i>autore</i><em>.</em></h1><p>Scegli un corso da modificare o inizia con un modello.</p></div>
+<div class="welcome-line"><div><h1>Studio <i>autore</i><em>.</em></h1><p>Per una lezione con audio e quiz scegli «Crea corso» e poi «Modulo vocale rapido».</p></div>
 <button class="btn btn-primary" onclick="handleCreateNewCourse()">＋ Crea corso</button></div>
 <div id="modules"></div>
 </div>
@@ -277,6 +277,10 @@ try{if(localStorage.getItem('ab-theme')==='dark')document.documentElement.datase
   </button>
   <button type="button" class="btn btn-primary" onclick="previewActiveCourse()"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>Anteprima studente</button>
 </div></div>
+<details class="package-review">
+  <summary id="reviewSummary">Prima di esportare</summary>
+  <div id="reviewBody"></div>
+</details>
 <details class="metadata"><summary>Dettagli e obiettivi del corso</summary>
           <!-- Course Metadata Card -->
           <div class="editor-card">
@@ -402,7 +406,7 @@ try{if(localStorage.getItem('ab-theme')==='dark')document.documentElement.datase
 <div class="editor-advanced-body">
   <div class="portable-pkg-box">
     <h4>Pacchetto modulo portabile (.radura.zip)</h4>
-    <p>Include il singolo modulo e tutti i file multimediali caricati dal dispositivo (immagini, audio, video, sottotitoli VTT e allegati). Puoi importarlo in un altro browser senza accedere ai file originali.</p>
+    <p>Il pacchetto include un modulo e i file caricati dal dispositivo. Percorsi e link restano riferimenti. Note e progressi restano nel browser.</p>
     <div class="btn-bar">
       <button class="btn btn-primary btn-sm" type="button" onclick="exportPortableModulePackage()">
         <svg class="icon" aria-hidden="true"><use href="#i-package"></use></svg>Esporta modulo (.radura.zip)
@@ -427,9 +431,9 @@ try{if(localStorage.getItem('ab-theme')==='dark')document.documentElement.datase
       <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>Ripristina catalogo
     </button>
   </div>
-  <p>Le bozze restano in questo browser; i file multimediali locali vengono archiviati in <strong>IndexedDB</strong> (non nel <code>localStorage</code>) per non esaurire la quota di testo. Per integrare un corso nel sito pubblico esporta <code>courses.json</code>, copia eventuali file statici in <code>moduli-formativi/</code>, aggiorna <code>file_sito.txt</code> e rigenera con <code>genera.py</code>.</p>
+  <p>Il JSON contiene i testi e i riferimenti di tutti i corsi. Per trasferire anche i file usa <code>.radura.zip</code>.</p>
   <p class="editor-advanced-note">
-    <strong>Limiti <code>file://</code> vs HTTP:</strong> aprendo il sito tramite server locale (<code>http://127.0.0.1</code>) o web, bozze, IndexedDB e import/export pacchetti funzionano in modo stabile per origine. Aprendo <code>lms.html</code> direttamente come file locale (<code>file://</code>), alcuni browser isolano o disattivano IndexedDB e impediscono la lettura automatica di <code>courses.json</code>: in quel caso usa il pacchetto <code>.radura.zip</code> o un server HTTP locale.
+    <strong>Studio locale.</strong> Usa lo stesso profilo, indirizzo e porta. Aprendo il file direttamente, il browser può limitare il salvataggio dei media.
   </p>
   <p id="scormTarget"></p>
   <p class="editor-advanced-note">
