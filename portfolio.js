@@ -285,9 +285,11 @@
   function interrupt(){
     if(flight){flight=null;queue()}
   }
-  function cleanHash(){
-    if(location.hash){
-      try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+  const normPath=p=>location.protocol!=='file:'?p.replace(/\/index\.html$/,'/'):p;
+  function cleanUrl(){
+    const path=normPath(location.pathname);
+    if(location.hash||path!==location.pathname){
+      try{history.replaceState(null,'',path+location.search)}catch{}
     }
   }
   document.addEventListener('click',ev=>{
@@ -303,7 +305,7 @@
       const to=stops.indexOf(id);
       if(to>=0&&atlas.classList.contains('glide')&&Math.abs(camera.getBoundingClientRect().top-head.offsetHeight)<=2){
         ev.preventDefault();
-        cleanHash();
+        cleanUrl();
         const distance=Math.abs(to-position);
         if(distance>=.08){
           flight={from:position,to,start:performance.now(),duration:Math.min(900,370+distance*315),focus:ev.detail===0};
@@ -316,13 +318,13 @@
     }
     if(followDetail(id)){
       ev.preventDefault();
-      cleanHash();
+      cleanUrl();
       return;
     }
     const target=document.getElementById(id);
     if(!target)return;
     ev.preventDefault();
-    cleanHash();
+    cleanUrl();
     target.scrollIntoView({block:'start'});
   });
   if(atlas){
@@ -484,6 +486,9 @@
     intros.forEach(el=>observer.observe(el));
   }
   followDetail();
+  if(location.protocol!=='file:'&&location.pathname.endsWith('/index.html')){
+    requestAnimationFrame(cleanUrl);
+  }
   // Native fragment navigation can clear focus after the deferred script.
   // Restore it once, without overriding user focus or back-forward restoration.
   window.addEventListener('pageshow',event=>{
