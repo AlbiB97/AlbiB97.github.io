@@ -371,7 +371,7 @@
     const density=!renderer&&devicePixelRatio<1.6?(small?1.9:1.55):1;
     const size=(density*100)+'%';
     if(tree.style.width!==size)tree.style.width=tree.style.height=size;
-    tree.style.transform='translate('+(tx/density)+'%,'+(ty/density)+'%) scale('+(scale/density)+')';
+    tree.style.transform='translate3d('+(tx/density)+'%,'+(ty/density)+'%,0) scale('+(scale/density)+')';
     position=mix(start,end,u);
     if(!renderer)depth(small,arc,across,exit);
 
@@ -450,11 +450,11 @@
       }
       const available=meter.offsetHeight;
       const shot=parseFloat(getComputedStyle(atlas).minHeight);
-      const glide=!quiet && !touchOnly.matches && available>=430 && available+1>=shot;
+      const glide=!quiet && available>=430 && available+1>=shot;
       atlas.classList.toggle('glide',glide);
       stepSize=$('#innovazione').offsetTop;
       if(glide)measureLinks();
-      if(oldStep && oldStep!==stepSize && !flight){
+      if(oldStep && oldStep!==stepSize && !flight && !touchOnly.matches){
         const at=stops.indexOf(location.hash.slice(1));
         const loc=wasGliding?oldPosition:scrollY/oldStep;
         if(scrollY<=last*oldStep+2 && (wasGliding||at>=0&&Math.abs(loc-at)<.2)){
@@ -504,6 +504,7 @@
 
     }).observe(atlas);
   }
-  window.addEventListener('resize',motionPref,{passive:true});
+  let lastWidth=innerWidth;
+  window.addEventListener('resize',()=>{if(touchOnly.matches&&innerWidth===lastWidth){queue();return}lastWidth=innerWidth;motionPref()},{passive:true});
   for(const name of ['scroll','pageshow','load'])window.addEventListener(name,queue,{passive:true});
 })();
