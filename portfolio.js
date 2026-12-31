@@ -171,7 +171,7 @@
   }
   const atlas=$('.atlas'),views=all('.view'),camera=$('.camera'),tree=$('.grove .fibres'),hills=$('.relief');
   const nav=all('#links a:not(.cv)'),head=$('.mast'),motion=$('.motion');
-  const system=matchMedia('(prefers-reduced-motion: reduce)'), narrow=matchMedia('(max-width:760px), (max-width:960px) and (max-aspect-ratio:4/5)'), touchOnly=matchMedia('(pointer: coarse) and (hover: none)');
+  const system=matchMedia('(prefers-reduced-motion: reduce)'), narrow=matchMedia('(max-width:760px), (max-width:960px) and (max-aspect-ratio:4/5)');
   const previous=$('.previous'), next=$('.rail .next'), captions=all('.next > span'),ticks=all('.ticks i');
   let current=-1;
   function showStep(index){
@@ -210,7 +210,7 @@
   }
   const grove=$('.grove');
   let renderer=null,drag=null,manualAngle=0,release=0;
-  if(grove&&window.createPortfolioTree&&!touchOnly.matches){
+  if(grove&&window.createPortfolioTree){
     try{renderer=window.createPortfolioTree(grove)}catch(error){console.warn('SVG fallback',error)}
     if(renderer){
       // Keep clicks on real links until a horizontal intent is clear.
@@ -371,7 +371,7 @@
     const density=!renderer&&devicePixelRatio<1.6?(small?1.9:1.55):1;
     const size=(density*100)+'%';
     if(tree.style.width!==size)tree.style.width=tree.style.height=size;
-    tree.style.transform='translate3d('+(tx/density)+'%,'+(ty/density)+'%,0) scale('+(scale/density)+')';
+    tree.style.transform='translate('+(tx/density)+'%,'+(ty/density)+'%) scale('+(scale/density)+')';
     position=mix(start,end,u);
     if(!renderer)depth(small,arc,across,exit);
 
@@ -454,7 +454,7 @@
       atlas.classList.toggle('glide',glide);
       stepSize=$('#innovazione').offsetTop;
       if(glide)measureLinks();
-      if(oldStep && oldStep!==stepSize && !flight && !touchOnly.matches){
+      if(oldStep && oldStep!==stepSize && !flight){
         const at=stops.indexOf(location.hash.slice(1));
         const loc=wasGliding?oldPosition:scrollY/oldStep;
         if(scrollY<=last*oldStep+2 && (wasGliding||at>=0&&Math.abs(loc-at)<.2)){
@@ -480,7 +480,6 @@
     document.getElementById(stops[views.indexOf(el)]).scrollIntoView({block:'start'});
   });
   system.addEventListener('change',motionPref);
-  touchOnly.addEventListener('change',motionPref);
   motionPref();
   if(atlas && 'ResizeObserver' in window){
     const observer=new ResizeObserver(motionPref);
@@ -504,7 +503,6 @@
 
     }).observe(atlas);
   }
-  let lastWidth=innerWidth;
-  window.addEventListener('resize',()=>{if(touchOnly.matches&&innerWidth===lastWidth){queue();return}lastWidth=innerWidth;motionPref()},{passive:true});
+  window.addEventListener('resize',motionPref,{passive:true});
   for(const name of ['scroll','pageshow','load'])window.addEventListener(name,queue,{passive:true});
 })();
