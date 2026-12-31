@@ -171,7 +171,7 @@
   }
   const atlas=$('.atlas'),views=all('.view'),camera=$('.camera'),tree=$('.grove .fibres'),hills=$('.relief');
   const nav=all('#links a:not(.cv)'),head=$('.mast'),motion=$('.motion');
-  const system=matchMedia('(prefers-reduced-motion: reduce)'), narrow=matchMedia('(max-width:760px), (max-width:960px) and (max-aspect-ratio:4/5)');
+  const system=matchMedia('(prefers-reduced-motion: reduce)'), narrow=matchMedia('(max-width:760px), (max-width:960px) and (max-aspect-ratio:4/5)'), touchOnly=matchMedia('(pointer: coarse) and (hover: none)');
   const previous=$('.previous'), next=$('.rail .next'), captions=all('.next > span'),ticks=all('.ticks i');
   let current=-1;
   function showStep(index){
@@ -210,7 +210,7 @@
   }
   const grove=$('.grove');
   let renderer=null,drag=null,manualAngle=0,release=0;
-  if(grove&&window.createPortfolioTree){
+  if(grove&&window.createPortfolioTree&&!touchOnly.matches){
     try{renderer=window.createPortfolioTree(grove)}catch(error){console.warn('SVG fallback',error)}
     if(renderer){
       // Keep clicks on real links until a horizontal intent is clear.
@@ -450,7 +450,7 @@
       }
       const available=meter.offsetHeight;
       const shot=parseFloat(getComputedStyle(atlas).minHeight);
-      const glide=!quiet && available>=430 && available+1>=shot;
+      const glide=!quiet && !touchOnly.matches && available>=430 && available+1>=shot;
       atlas.classList.toggle('glide',glide);
       stepSize=$('#innovazione').offsetTop;
       if(glide)measureLinks();
@@ -480,6 +480,7 @@
     document.getElementById(stops[views.indexOf(el)]).scrollIntoView({block:'start'});
   });
   system.addEventListener('change',motionPref);
+  touchOnly.addEventListener('change',motionPref);
   motionPref();
   if(atlas && 'ResizeObserver' in window){
     const observer=new ResizeObserver(motionPref);
