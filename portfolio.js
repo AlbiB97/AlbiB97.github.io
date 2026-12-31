@@ -105,21 +105,19 @@
       }
     });
   }
-  function followDetail(){
-    const el=document.getElementById(location.hash.slice(1));
+  function followDetail(id=location.hash.slice(1)){
+    const el=id&&document.getElementById(id);
     if(el?.matches('details.case,details.topic')){
       if(projects.indexOf(el)>=4)expandProjects(true);
 
       el.open=true;
       el.querySelector('summary').focus({preventScroll:true});
       el.scrollIntoView({behavior:'instant'});
+      return true;
     }
+    return false;
   }
-  document.addEventListener('click',e=>{
-    const a=e.target.closest('a[href^="#case-"],.media a[href^="#"]');
-    if(a&&location.hash===a.hash)followDetail();
-  });
-  window.addEventListener('hashchange',followDetail);
+  window.addEventListener('hashchange',()=>followDetail());
   const source=$('#source-check');
   if(source){
     const choices=all('#source-check .answers button'), responses=all('.explanation p');
@@ -287,22 +285,47 @@
   function interrupt(){
     if(flight){flight=null;queue()}
   }
-  if(atlas){
-    document.addEventListener('click',ev=>{
-      const a=ev.target.closest('a[href^="#"]');
-      if(!a||ev.defaultPrevented||ev.button||ev.altKey||ev.ctrlKey||ev.metaKey||ev.shiftKey)return;
+  function cleanHash(){
+    if(location.hash){
+      try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+    }
+  }
+  document.addEventListener('click',ev=>{
+    const a=ev.target.closest('a[href*="#"]');
+    if(!a||ev.defaultPrevented||ev.button||ev.altKey||ev.ctrlKey||ev.metaKey||ev.shiftKey)return;
+    if(a.origin!==location.origin)return;
+    const norm=p=>p.replace(/\/index\.html$/,'/');
+    if(norm(a.pathname)!==norm(location.pathname)||a.search!==location.search)return;
+    const id=a.hash.slice(1);
+    if(!id)return;
+    if(atlas){
       interrupt();
-      const to=stops.indexOf(a.hash.slice(1));
-      if(to<0||!atlas.classList.contains('glide')||Math.abs(camera.getBoundingClientRect().top-head.offsetHeight)>2)return;
-      const distance=Math.abs(to-position);
-      if(distance<.08)return;
-      ev.preventDefault();
-      if(location.hash!==a.hash){
-        try{history.pushState(null,'',a.hash)}catch{location.hash=a.hash;return}
+      const to=stops.indexOf(id);
+      if(to>=0&&atlas.classList.contains('glide')&&Math.abs(camera.getBoundingClientRect().top-head.offsetHeight)<=2){
+        ev.preventDefault();
+        cleanHash();
+        const distance=Math.abs(to-position);
+        if(distance>=.08){
+          flight={from:position,to,start:performance.now(),duration:Math.min(900,370+distance*315),focus:ev.detail===0};
+          queue();
+        }else if(ev.detail===0){
+          views[to].querySelector('h1,h2')?.focus({preventScroll:true});
+        }
+        return;
       }
-      flight={from:position,to,start:performance.now(),duration:Math.min(900,370+distance*315),focus:ev.detail===0};
-      queue();
-    });
+    }
+    if(followDetail(id)){
+      ev.preventDefault();
+      cleanHash();
+      return;
+    }
+    const target=document.getElementById(id);
+    if(!target)return;
+    ev.preventDefault();
+    cleanHash();
+    target.scrollIntoView({block:'start'});
+  });
+  if(atlas){
     window.addEventListener('popstate',interrupt);
     window.addEventListener('hashchange',()=>{
       if(flight&&location.hash!=='#'+stops[flight.to])interrupt();
