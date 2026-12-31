@@ -105,19 +105,21 @@
       }
     });
   }
-  function followDetail(id=location.hash.slice(1)){
-    const el=id&&document.getElementById(id);
+  function followDetail(){
+    const el=document.getElementById(location.hash.slice(1));
     if(el?.matches('details.case,details.topic')){
       if(projects.indexOf(el)>=4)expandProjects(true);
 
       el.open=true;
       el.querySelector('summary').focus({preventScroll:true});
       el.scrollIntoView({behavior:'instant'});
-      return true;
     }
-    return false;
   }
-  window.addEventListener('hashchange',()=>followDetail());
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href^="#case-"],.media a[href^="#"]');
+    if(a&&location.hash===a.hash)followDetail();
+  });
+  window.addEventListener('hashchange',followDetail);
   const source=$('#source-check');
   if(source){
     const choices=all('#source-check .answers button'), responses=all('.explanation p');
@@ -285,49 +287,22 @@
   function interrupt(){
     if(flight){flight=null;queue()}
   }
-  const normPath=p=>location.protocol!=='file:'?p.replace(/\/index\.html$/,'/'):p;
-  function cleanUrl(){
-    const path=normPath(location.pathname);
-    if(location.hash||path!==location.pathname){
-      try{history.replaceState(null,'',path+location.search)}catch{}
-    }
-  }
-  document.addEventListener('click',ev=>{
-    const a=ev.target.closest('a[href*="#"]');
-    if(!a||ev.defaultPrevented||ev.button||ev.altKey||ev.ctrlKey||ev.metaKey||ev.shiftKey)return;
-    if(a.origin!==location.origin)return;
-    const norm=p=>p.replace(/\/index\.html$/,'/');
-    if(norm(a.pathname)!==norm(location.pathname)||a.search!==location.search)return;
-    const id=a.hash.slice(1);
-    if(!id)return;
-    if(atlas){
-      interrupt();
-      const to=stops.indexOf(id);
-      if(to>=0&&atlas.classList.contains('glide')&&Math.abs(camera.getBoundingClientRect().top-head.offsetHeight)<=2){
-        ev.preventDefault();
-        cleanUrl();
-        const distance=Math.abs(to-position);
-        if(distance>=.08){
-          flight={from:position,to,start:performance.now(),duration:Math.min(900,370+distance*315),focus:ev.detail===0};
-          queue();
-        }else if(ev.detail===0){
-          views[to].querySelector('h1,h2')?.focus({preventScroll:true});
-        }
-        return;
-      }
-    }
-    if(followDetail(id)){
-      ev.preventDefault();
-      cleanUrl();
-      return;
-    }
-    const target=document.getElementById(id);
-    if(!target)return;
-    ev.preventDefault();
-    cleanUrl();
-    target.scrollIntoView({block:'start'});
-  });
   if(atlas){
+    document.addEventListener('click',ev=>{
+      const a=ev.target.closest('a[href^="#"]');
+      if(!a||ev.defaultPrevented||ev.button||ev.altKey||ev.ctrlKey||ev.metaKey||ev.shiftKey)return;
+      interrupt();
+      const to=stops.indexOf(a.hash.slice(1));
+      if(to<0||!atlas.classList.contains('glide')||Math.abs(camera.getBoundingClientRect().top-head.offsetHeight)>2)return;
+      const distance=Math.abs(to-position);
+      if(distance<.08)return;
+      ev.preventDefault();
+      if(location.hash!==a.hash){
+        try{history.pushState(null,'',a.hash)}catch{location.hash=a.hash;return}
+      }
+      flight={from:position,to,start:performance.now(),duration:Math.min(900,370+distance*315),focus:ev.detail===0};
+      queue();
+    });
     window.addEventListener('popstate',interrupt);
     window.addEventListener('hashchange',()=>{
       if(flight&&location.hash!=='#'+stops[flight.to])interrupt();
@@ -486,9 +461,6 @@
     intros.forEach(el=>observer.observe(el));
   }
   followDetail();
-  if(location.protocol!=='file:'&&location.pathname.endsWith('/index.html')){
-    requestAnimationFrame(cleanUrl);
-  }
   // Native fragment navigation can clear focus after the deferred script.
   // Restore it once, without overriding user focus or back-forward restoration.
   window.addEventListener('pageshow',event=>{
